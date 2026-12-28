@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://cammello98.github.io/Metriqa/sitemap.xml
+Sitemap: https://cammello98.github.io/CrystalOpticsStudio/sitemap.xml
