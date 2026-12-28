@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cammello98.github.io/Metriqa/sitemap.xml
