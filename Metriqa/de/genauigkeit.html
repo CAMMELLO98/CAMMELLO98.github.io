@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie genau ist Metriqa? Tests mit öffentlichen Bildern</title>
+<meta name="description" content="Metriqa im Vergleich mit öffentlichen Referenzbildern (BBBC): von zwei Personen gezählte Zellkerne, von Hand gezeichnete Wunden, eine Dosisreihe. Zahlen, Grenzen und Einstellungen.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/de/genauigkeit.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/precisione.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/precision.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/precision.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/genauigkeit.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/precisao.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/accuracy.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wie genau ist Metriqa?">
+<meta property="og:description" content="Metriqa im Vergleich mit öffentlichen Referenzbildern (BBBC): von zwei Personen gezählte Zellkerne, von Hand gezeichnete Wunden, eine Dosisreihe. Zahlen, Grenzen und Einstellungen.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/de/genauigkeit.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/de/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Sprachen">
+<a href="../accuracy.html" lang="en" hreflang="en">English</a>
+<a href="../it/precisione.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/precision.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/precision.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/genauigkeit.html" lang="de" hreflang="de" aria-current=page>Deutsch</a>
+<a href="../pt/precisao.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/accuracy.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Wie genau ist Metriqa?</h1>
+<p class=lead>Metriqa wurde mit öffentlichen Bildern verglichen, die andere schon ausgewertet hatten, aus der Broad Bioimage Benchmark Collection (BBBC). Standardeinstellungen, keine Korrektur von Hand.</p>
+<div class="scroll"><table><thead><tr><th>Bilder</th><th>Verglichen mit</th><th>Ergebnis</th></tr></thead><tbody>
+<tr><td>Zellkerne von Drosophila-Kc167-Zellen, 50 Bilder (BBBC002)</td><td>Zählung durch zwei Personen</td><td>Mittlere Abweichung von 12,4 % vom Mittel der beiden Personen, die untereinander um 19,7 % abweichen</td></tr>
+<tr><td>Wundheilungs-Assays, 24 Bilder (BBBC019, TScratch)</td><td>Von Hand gezeichnete offene Fläche</td><td>Mittlerer Fehler 1,9 Prozentpunkte; mittlere Überlappung (IoU) 0,86</td></tr>
+<tr><td>Wundheilungs-Assays, 54 Bilder (BBBC019, SN15)</td><td>Von Hand gezeichnete offene Fläche</td><td>Mittlerer Fehler 1,9 Prozentpunkte; mittlere Überlappung (IoU) 0,80</td></tr>
+<tr><td>Translokation von FOXO1A-GFP, 48 Wells (BBBC013)</td><td>Wortmannin-Dosen, mit Kontrollen</td><td>Verhältnis Zellkern / Zytoplasma von 0,71 ohne Wirkstoff bis 3,9 bei hohen Dosen; Rangkorrelation mit der Dosis 0,92; Z′ = 0,83</td></tr>
+</tbody></table></div>
+<h2>Wo Vorsicht geboten ist</h2>
+<ul>
+<li>Bei diesen Zellkernen zählt Metriqa mehr als die beiden Personen: insgesamt 3715 gegenüber 3446, etwa 8 % mehr. Liegen die Kerne dicht, sehen Sie sich die Umrisse an, bevor Sie die Zahl verwenden.</li>
+<li>Ist die Wunde fast geschlossen, ist die offene Fläche schwerer zu finden. Bei 6 der 54 SN15-Bilder liegt die Überlappung unter 0,5, und bei einem davon ist die gefundene Fläche an der falschen Stelle.</li>
+<li>Ihre Bilder sind anders als diese. Zählen Sie einige von Hand und vergleichen Sie: Nur dieser Test gilt für Ihre Arbeit.</li>
+</ul>
+<h2>Verwendete Einstellungen</h2>
+<p>Zellkerne: Vorlage <b>Kerne – DAPI / Hoechst</b>, Objekte am Rand behalten. Wunden: Plugin <b>Wundheilung (Scratch-Assay)</b>. Translokation: Plugin <b>Verhältnis Kern / Zytoplasma</b>. Die beiden Plugins gehören zu Pro. Die Tests wurden am 28. Dezember 2026 mit Version 1.1 wiederholt und ergaben dieselben Werte wie Version 1.0.</p>
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>
+<li>Ljosa V, Sokolnicki KL, Carpenter AE. Annotated high-throughput microscopy image sets for validation. <i>Nature Methods</i> 2012; 9: 637.</li>
+<li><a href="https://doi.org/10.5281/zenodo.25544151">Metriqa, Zenodo (10.5281/zenodo.25544151)</a></li>
+</ul>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-de">Metriqa aus dem Microsoft Store laden</a></p>
+<p class=note>Windows 10 und 11. Der Download ist kostenlos, der Pro-Teil ist freiwillig.</p>
+<h2>Weitere Anleitungen</h2>
+<ul class="guides">
+<li><a href="zellen-zaehlen-zaehlkammer.html">Zellen in der Zählkammer zählen</a><span>Vom Foto zu Zellen/mL und Viabilität mit Trypanblau.</span></li>
+<li><a href="kolonien-zaehlen-platte.html">Kolonien auf der Platte zählen</a><span>Vom Foto zu KBE/mL, mit ausplattiertem Volumen und Verdünnung.</span></li>
+<li><a href="alternative-zu-imagej.html">Eine Alternative zu ImageJ</a><span>Was anders ist, wann ImageJ besser passt, wo seine Befehle zu finden sind.</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>Nur für Forschungszwecke. Nicht für diagnostische Verfahren.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-de">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

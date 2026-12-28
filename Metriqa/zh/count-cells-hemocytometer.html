@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用照片进行血球计数板细胞计数：细胞数/mL 与活力</title>
+<meta name="description" content="如何根据照片对 Bürker、Neubauer、Thoma 或 Fuchs-Rosenthal 计数板中的细胞计数：公式、台盼蓝计算示例以及在 Metriqa 中的步骤。">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/zh/count-cells-hemocytometer.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/count-cells-hemocytometer.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contare-cellule-camera-di-burker.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/contar-celulas-camara-de-neubauer.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/compter-cellules-cellule-de-comptage.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/zellen-zaehlen-zaehlkammer.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/contar-celulas-camara-de-neubauer.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/count-cells-hemocytometer.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/count-cells-hemocytometer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="如何用照片进行血球计数板细胞计数">
+<meta property="og:description" content="如何根据照片对 Bürker、Neubauer、Thoma 或 Fuchs-Rosenthal 计数板中的细胞计数：公式、台盼蓝计算示例以及在 Metriqa 中的步骤。">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/zh/count-cells-hemocytometer.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/zh/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="语言">
+<a href="../count-cells-hemocytometer.html" lang="en" hreflang="en">English</a>
+<a href="../it/contare-cellule-camera-di-burker.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/contar-celulas-camara-de-neubauer.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/compter-cellules-cellule-de-comptage.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/zellen-zaehlen-zaehlkammer.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/contar-celulas-camara-de-neubauer.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/count-cells-hemocytometer.html" lang="zh-Hans" hreflang="zh-Hans" aria-current=page>中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>如何用照片进行血球计数板细胞计数</h1>
+<p class=lead>Metriqa 根据计数板的照片找到细胞，区分存活细胞和被台盼蓝染色的细胞，并给出每毫升细胞数和活力。先看计算方法，再看示例。</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">从 Microsoft Store 获取 Metriqa</a></p>
+<p class=note>适用于 Windows 10 和 11。本示例中的所有功能均免费。</p>
+<h2>计算方法</h2>
+<p class=formula>细胞数/mL = 计得细胞数 ÷（面积 mm² × 深度 mm）× 1000 × 稀释倍数</p>
+<p>Bürker、改良 Neubauer 和 Thoma 计数板的深度为 0.1 mm，Fuchs-Rosenthal 为 0.2 mm。面积 1 mm²、深度 0.1 mm 的大方格容积为 0.1 µL，这就是常说的“× 10,000”的由来。细胞悬液与台盼蓝按 1:1 混合时，稀释倍数为 2。</p>
+<h2>分步示例</h2>
+<p>图像为程序自带的 Bürker 计数板。它由计算机生成，因此正确答案是已知的：88 个细胞，其中 70 个存活，18 个无活力。</p>
+<ol class="steps">
+<li>在<b>图像</b>中点击<b>打开图像…</b>并选择您的照片。如要跟随本示例，请选择<b>示例</b> › <b>台盼蓝 – Bürker 计数板</b>。
+</li>
+<li>使用自己的照片时，在询问图像内容时选择<b>细胞活力 – 计数板（台盼蓝）</b>，并检查<b>像素尺寸</b>：计数面积取决于它。
+</li>
+<li>在<b>计数</b>的第 1 步中设置<b>计数板</b>、<b>稀释倍数</b>和<b>计数面积</b>。启用<b>去除网格线</b>后，计数板的线条不会干扰计数。
+<figure><a href="../img/zh/chamber_1.webp"><img src="../img/zh/chamber_1.webp" width="860" height="719" alt="Metriqa 第 1 步：计数板、稀释倍数和计数面积" loading=lazy></a></figure>
+</li>
+<li>在第 2 步中查看图像上的轮廓。如果有细胞遗漏或对象过多，请移动<b>灵敏度</b>。保持<b>分离相互接触的对象</b>开启。
+<figure><a href="../img/zh/chamber_2.webp"><img src="../img/zh/chamber_2.webp" width="860" height="719" alt="Metriqa 第 2 步：所找到细胞的轮廓和检测设置" loading=lazy></a></figure>
+</li>
+<li>在第 3 步中更正错误：删除、合并、分割或绘制细胞，或更改其类别。
+<figure><a href="../img/zh/chamber_3.webp"><img src="../img/zh/chamber_3.webp" width="1280" height="719" alt="Metriqa 第 3 步：在 Bürker 计数板中计得 88 个细胞，绿色为存活，红色为无活力" loading=lazy></a></figure>
+</li>
+<li>在<b>结果</b>中将表格导出为 Excel 或 CSV。方法段落已经写好，稍作修改即可使用。
+</li>
+</ol>
+<h2>结果</h2>
+<p>0.0675 mm² 内有 88 个细胞，稀释倍数为 2：</p>
+<p class=formula>88 ÷（0.0675 × 0.1）× 1000 × 2 = 2.61 × 10⁷ 个细胞/mL</p>
+<p>活力为 70 ÷ 88 = 79.5 %，即每毫升 2.07 × 10⁷ 个存活细胞。</p>
+<h2>如何得到可靠的计数</h2>
+<ul>
+<li>加入台盼蓝后 3–5 分钟内拍照：时间久了，存活细胞也会吸收染料。</li>
+<li>计数的细胞要足够多。仅随机误差就约为 10 %（100 个细胞）或 5 %（400 个细胞），因此请拍摄多个视野。</li>
+<li>被边缘切到的细胞需要统一规则。人工计数时，只计方格两条边上的细胞，不计另外两条边上的。在 Metriqa 中，对应选项为<b>排除边缘上的对象</b>。</li>
+<li>逐张计数免费。多张图像一起计数属于 Pro。</li>
+</ul>
+<h2>其他指南</h2>
+<ul class="guides">
+<li><a href="count-colonies-plate.html">平板菌落计数</a><span>从照片得到 CFU/mL，包括接种体积和稀释倍数。</span></li>
+<li><a href="imagej-alternative.html">ImageJ 的替代方案</a><span>有哪些不同，何时继续用 ImageJ，它的命令在哪里。</span></li>
+<li><a href="accuracy.html">准确度如何？</a><span>在已由人工分析的公开图像上的结果。</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>仅供科研使用，不得用于诊断。</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

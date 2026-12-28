@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quelle est la précision de Metriqa ? Essais sur des images publiques</title>
+<meta name="description" content="Metriqa comparé à des images publiques de référence (BBBC) : noyaux comptés par deux personnes, blessures tracées à la main, une série de doses. Chiffres, limites et réglages.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/fr/precision.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/precisione.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/precision.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/precision.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/genauigkeit.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/precisao.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/accuracy.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quelle est la précision de Metriqa ?">
+<meta property="og:description" content="Metriqa comparé à des images publiques de référence (BBBC) : noyaux comptés par deux personnes, blessures tracées à la main, une série de doses. Chiffres, limites et réglages.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/fr/precision.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/fr/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Langues">
+<a href="../accuracy.html" lang="en" hreflang="en">English</a>
+<a href="../it/precisione.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/precision.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/precision.html" lang="fr" hreflang="fr" aria-current=page>Français</a>
+<a href="../de/genauigkeit.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/precisao.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/accuracy.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Quelle est la précision de Metriqa ?</h1>
+<p class=lead>Metriqa a été comparé à des images publiques que d'autres personnes avaient déjà analysées, issues de la Broad Bioimage Benchmark Collection (BBBC). Réglages par défaut, aucune correction à la main.</p>
+<div class="scroll"><table><thead><tr><th>Images</th><th>Comparaison avec</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>Noyaux de cellules Kc167 de drosophile, 50 images (BBBC002)</td><td>Le comptage de deux personnes</td><td>Écart moyen de 12,4 % par rapport à la moyenne des deux personnes, qui diffèrent entre elles de 19,7 %</td></tr>
+<tr><td>Tests de cicatrisation, 24 images (BBBC019, TScratch)</td><td>Surface ouverte tracée à la main</td><td>Erreur moyenne de 1,9 point de pourcentage ; recouvrement moyen (IoU) 0,86</td></tr>
+<tr><td>Tests de cicatrisation, 54 images (BBBC019, SN15)</td><td>Surface ouverte tracée à la main</td><td>Erreur moyenne de 1,9 point de pourcentage ; recouvrement moyen (IoU) 0,80</td></tr>
+<tr><td>Translocation de FOXO1A-GFP, 48 puits (BBBC013)</td><td>Doses de wortmannine, avec témoins</td><td>Rapport noyau / cytoplasme de 0,71 sans produit à 3,9 aux fortes doses ; corrélation de rang avec la dose 0,92 ; Z′ = 0,83</td></tr>
+</tbody></table></div>
+<h2>Où faire attention</h2>
+<ul>
+<li>Sur ces noyaux, Metriqa compte plus que les deux personnes : 3715 au total contre 3446, environ 8 % de plus. Quand les noyaux sont serrés, regardez les contours avant d'utiliser le chiffre.</li>
+<li>Quand la blessure est presque refermée, la surface ouverte est plus difficile à trouver. Sur 6 des 54 images SN15 le recouvrement est inférieur à 0,5, et sur l'une d'elles la surface trouvée est au mauvais endroit.</li>
+<li>Vos images sont différentes de celles-ci. Comptez-en quelques-unes à la main et comparez : c'est le seul essai qui vaille pour votre travail.</li>
+</ul>
+<h2>Réglages utilisés</h2>
+<p>Noyaux : préréglage <b>Noyaux – DAPI / Hoechst</b>, en gardant les objets sur le bord. Blessures : plugin <b>Cicatrisation (scratch assay)</b>. Translocation : plugin <b>Rapport noyau / cytoplasme</b>. Les deux plugins font partie de Pro. Les essais ont été refaits avec la version 1.1 le 28 décembre 2026 et ont donné les mêmes résultats que la 1.0.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>
+<li>Ljosa V, Sokolnicki KL, Carpenter AE. Annotated high-throughput microscopy image sets for validation. <i>Nature Methods</i> 2012; 9: 637.</li>
+<li><a href="https://doi.org/10.5281/zenodo.25544151">Metriqa, Zenodo (10.5281/zenodo.25544151)</a></li>
+</ul>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-fr">Télécharger Metriqa sur le Microsoft Store</a></p>
+<p class=note>Windows 10 et 11. Le téléchargement est gratuit ; la partie Pro est facultative.</p>
+<h2>Autres guides</h2>
+<ul class="guides">
+<li><a href="compter-cellules-cellule-de-comptage.html">Compter des cellules en cellule de comptage</a><span>De la photo aux cellules/mL et à la viabilité au bleu trypan.</span></li>
+<li><a href="compter-colonies-boite.html">Compter les colonies sur boîte</a><span>De la photo aux UFC/mL, avec volume ensemencé et dilution.</span></li>
+<li><a href="alternative-a-imagej.html">Une alternative à ImageJ</a><span>Ce qui change, quand rester sur ImageJ, où trouver ses commandes.</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>Réservé à la recherche. Ne pas utiliser pour des procédures de diagnostic.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-fr">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

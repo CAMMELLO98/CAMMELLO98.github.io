@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accurate is Metriqa? Tests on public images</title>
+<meta name="description" content="Metriqa compared with public reference images (BBBC): nuclei counted by two people, scratch assays drawn by hand, a dose series. Numbers, limits and settings.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/precisione.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/precision.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/precision.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/genauigkeit.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/precisao.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/accuracy.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/accuracy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How accurate is Metriqa?">
+<meta property="og:description" content="Metriqa compared with public reference images (BBBC): nuclei counted by two people, scratch assays drawn by hand, a dose series. Numbers, limits and settings.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/accuracy.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Languages">
+<a href="accuracy.html" lang="en" hreflang="en" aria-current=page>English</a>
+<a href="it/precisione.html" lang="it" hreflang="it">Italiano</a>
+<a href="es/precision.html" lang="es" hreflang="es">Español</a>
+<a href="fr/precision.html" lang="fr" hreflang="fr">Français</a>
+<a href="de/genauigkeit.html" lang="de" hreflang="de">Deutsch</a>
+<a href="pt/precisao.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="zh/accuracy.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>How accurate is Metriqa?</h1>
+<p class=lead>Metriqa was compared with public images that people had already analysed, from the Broad Bioimage Benchmark Collection (BBBC). Default settings, no correction by hand.</p>
+<div class="scroll"><table><thead><tr><th>Images</th><th>Compared with</th><th>Result</th></tr></thead><tbody>
+<tr><td>Nuclei of Drosophila Kc167 cells, 50 images (BBBC002)</td><td>The count of two people</td><td>Mean difference of 12.4 % from the mean of the two people, who differ from each other by 19.7 %</td></tr>
+<tr><td>Scratch assays, 24 images (BBBC019, TScratch)</td><td>Open area drawn by hand</td><td>Mean error of 1.9 percentage points; mean overlap (IoU) 0.86</td></tr>
+<tr><td>Scratch assays, 54 images (BBBC019, SN15)</td><td>Open area drawn by hand</td><td>Mean error of 1.9 percentage points; mean overlap (IoU) 0.80</td></tr>
+<tr><td>Translocation of FOXO1A-GFP, 48 wells (BBBC013)</td><td>Doses of wortmannin, with controls</td><td>Nucleus / cytoplasm ratio from 0.71 without the drug to 3.9 at high doses; rank correlation with the dose 0.92; Z′ = 0.83</td></tr>
+</tbody></table></div>
+<h2>Where to be careful</h2>
+<ul>
+<li>On these nuclei Metriqa counts more than the two people: 3715 in total against 3446, about 8 % more. When nuclei are crowded, look at the outlines before using the number.</li>
+<li>When the scratch is almost closed, the open area is harder to find. In 6 of the 54 SN15 images the overlap is below 0.5, and in one of them the area found is in the wrong place.</li>
+<li>Your images are different from these. Count some of them by hand and compare: it is the only test that counts for your work.</li>
+</ul>
+<h2>Settings used</h2>
+<p>Nuclei: preset <b>Nuclei – DAPI / Hoechst</b>, with the objects on the border kept. Scratch assays: plugin <b>Wound healing (scratch assay)</b>. Translocation: plugin <b>Nucleus / cytoplasm ratio</b>. The two plugins are part of Pro. The tests were repeated with version 1.1 on 28 December 2026 and gave the same results as version 1.0.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>
+<li>Ljosa V, Sokolnicki KL, Carpenter AE. Annotated high-throughput microscopy image sets for validation. <i>Nature Methods</i> 2012; 9: 637.</li>
+<li><a href="https://doi.org/10.5281/zenodo.25544151">Metriqa, Zenodo (10.5281/zenodo.25544151)</a></li>
+</ul>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Get Metriqa from the Microsoft Store</a></p>
+<p class=note>Windows 10 and 11. Free to download, with an optional Pro part.</p>
+<h2>Other guides</h2>
+<ul class="guides">
+<li><a href="count-cells-hemocytometer.html">Count cells in a hemocytometer</a><span>From the photo to cells/mL and viability with trypan blue.</span></li>
+<li><a href="count-colonies-plate.html">Count colonies on a plate</a><span>From the photo to CFU/mL, with volume plated and dilution.</span></li>
+<li><a href="imagej-alternative.html">An alternative to ImageJ</a><span>What changes, when to stay with ImageJ, where to find its commands.</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>Research use only. Not for diagnostic procedures.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

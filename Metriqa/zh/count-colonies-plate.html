@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用照片进行平板菌落计数：CFU/mL</title>
+<meta name="description" content="如何根据照片对琼脂平板上的细菌菌落计数并计算 CFU/mL：公式、计算示例以及在 Windows 版 Metriqa 中的步骤。">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/zh/count-colonies-plate.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/count-colonies-plate.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contare-colonie-piastra.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/contar-colonias-placa.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/compter-colonies-boite.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/kolonien-zaehlen-platte.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/contar-colonias-placa.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/count-colonies-plate.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/count-colonies-plate.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="如何用照片进行平板菌落计数">
+<meta property="og:description" content="如何根据照片对琼脂平板上的细菌菌落计数并计算 CFU/mL：公式、计算示例以及在 Windows 版 Metriqa 中的步骤。">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/zh/count-colonies-plate.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/zh/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="语言">
+<a href="../count-colonies-plate.html" lang="en" hreflang="en">English</a>
+<a href="../it/contare-colonie-piastra.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/contar-colonias-placa.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/compter-colonies-boite.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/kolonien-zaehlen-platte.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/contar-colonias-placa.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/count-colonies-plate.html" lang="zh-Hans" hreflang="zh-Hans" aria-current=page>中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>如何用照片进行平板菌落计数</h1>
+<p class=lead>从上方拍摄平板。Metriqa 会找到平板，计数其中的菌落，分离相互接触的菌落，并计算 CFU/mL。</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">从 Microsoft Store 获取 Metriqa</a></p>
+<p class=note>适用于 Windows 10 和 11。本示例中的所有功能均免费。</p>
+<h2>计算方法</h2>
+<p class=formula>CFU/mL = 菌落数 ÷ 接种体积（mL）× 稀释倍数</p>
+<p>稀释以倍数表示：10⁻⁴ 稀释的倍数为 10,000。若 0.1 mL 该稀释液长出 120 个菌落，则 120 ÷ 0.1 × 10,000 = 1.2 × 10⁷ CFU/mL。</p>
+<h2>分步示例</h2>
+<p>图像为程序自带的平板。它由计算机生成，因此正确答案是已知的：120 个菌落。</p>
+<ol class="steps">
+<li>在<b>图像</b>中点击<b>打开图像…</b>并选择您的照片。如要跟随本示例，请选择<b>示例</b> › <b>琼脂上的菌落</b>。
+</li>
+<li>使用自己的照片时，在询问图像内容时选择<b>平板菌落（CFU）</b>。计数不需要像素尺寸。
+</li>
+<li>在<b>计数</b>的第 1 步中输入<b>接种体积</b>和<b>稀释倍数</b>。
+<figure><a href="../img/zh/colonies_1.webp"><img src="../img/zh/colonies_1.webp" width="860" height="719" alt="Metriqa 第 1 步：接种体积和稀释倍数" loading=lazy></a></figure>
+</li>
+<li>在第 2 步中检查轮廓。黄色圆圈是程序找到的平板：只计数圈内的对象。如有遗漏，请移动<b>灵敏度</b>。
+<figure><a href="../img/zh/colonies_2.webp"><img src="../img/zh/colonies_2.webp" width="1280" height="719" alt="Metriqa 第 2 步：找到的平板及其 120 个菌落" loading=lazy></a></figure>
+</li>
+<li>在第 3 步中更正错误：删除反光，分割融合在一起的两个菌落，绘制遗漏的菌落。
+</li>
+<li>在<b>结果</b>中将表格导出为 Excel 或 CSV。方法段落已经写好，稍作修改即可使用。
+</li>
+</ol>
+<h2>结果</h2>
+<p>0.1 mL 未稀释样品长出 120 个菌落：</p>
+<p class=formula>120 ÷ 0.1 × 1 = 1200 CFU/mL</p>
+<h2>如何得到可靠的计数</h2>
+<ul>
+<li>在深色哑光背景上从上方拍摄，并避免皿盖反光：反光看起来很像菌落。</li>
+<li>选择每个平板长出 30 至 300 个菌落的稀释度。过少时随机误差太大，过多时菌落会融合。</li>
+<li>对于印有网格的滤膜，请使用插件<b>菌落和噬菌斑（滴度）</b>，它会去除线条（Pro）。</li>
+<li>逐张计数免费。多张图像一起计数属于 Pro。</li>
+</ul>
+<h2>其他指南</h2>
+<ul class="guides">
+<li><a href="count-cells-hemocytometer.html">用血球计数板计数细胞</a><span>从照片得到每毫升细胞数和台盼蓝活力。</span></li>
+<li><a href="imagej-alternative.html">ImageJ 的替代方案</a><span>有哪些不同，何时继续用 ImageJ，它的命令在哪里。</span></li>
+<li><a href="accuracy.html">准确度如何？</a><span>在已由人工分析的公开图像上的结果。</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>仅供科研使用，不得用于诊断。</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>
