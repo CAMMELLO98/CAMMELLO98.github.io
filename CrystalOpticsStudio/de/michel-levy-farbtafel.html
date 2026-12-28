@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaktive Michel-Lévy-Farbtafel: so lesen Sie sie</title>
+<meta name="description" content="Interaktive Michel-Lévy-Farbtafel, auch zum Drucken: von der Interferenzfarbe zu Gangunterschied, Dicke und Doppelbrechung, in 4 Schritten.">
+<link rel="canonical" href="https://cammello98.github.io/CrystalOpticsStudio/de/michel-levy-farbtafel.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/CrystalOpticsStudio/de/michel-levy-farbtafel.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/CrystalOpticsStudio/es/tabla-michel-levy.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.html">
+<link rel="alternate" hreflang="pt" href="https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Interaktive Michel-Lévy-Farbtafel: so lesen Sie sie">
+<meta property="og:description" content="Interaktive Michel-Lévy-Farbtafel, auch zum Drucken: von der Interferenzfarbe zu Gangunterschied, Dicke und Doppelbrechung, in 4 Schritten.">
+<meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/de/michel-levy-farbtafel.html">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Michel-Lévy-Farbtafel: so lesen Sie sie", "headline": "Interaktive Michel-Lévy-Farbtafel: so lesen Sie sie", "description": "Interaktive Michel-Lévy-Farbtafel, auch zum Drucken: von der Interferenzfarbe zu Gangunterschied, Dicke und Doppelbrechung, in 4 Schritten.", "url": "https://cammello98.github.io/CrystalOpticsStudio/de/michel-levy-farbtafel.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "de", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main class="guide">
+<nav><a href="./" class="brand">Crystal Optics Studio</a> <a href="../michel-levy-chart.html" lang="en" hreflang="en">English</a> <a href="../it/tavola-michel-levy.html" lang="it" hreflang="it">Italiano</a> <a href="../de/michel-levy-farbtafel.html" lang="de" hreflang="de" aria-current=page>Deutsch</a> <a href="../es/tabla-michel-levy.html" lang="es" hreflang="es">Español</a> <a href="../fr/echelle-michel-levy.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/carta-michel-levy.html" lang="pt" hreflang="pt">Português</a> <a href="../zh/michel-levy-chart.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+<h1>Michel-Lévy-Farbtafel: so lesen Sie sie</h1>
+<p class="lead">Die Tafel verbindet drei Dinge: die Farbe zwischen gekreuzten Polarisatoren, die Dicke der Probe und ihre Doppelbrechung. Kennen Sie zwei davon, erhalten Sie das dritte.</p>
+<div class="chart" id="levy">
+<p class="mut">Klicken oder ziehen Sie auf der Tafel oder nutzen Sie die beiden Regler.</p>
+<canvas role="img" aria-label="Michel-Lévy-Farbtafel: Gangunterschied waagerecht, Dicke senkrecht, schräge Linien gleicher Doppelbrechung"></canvas>
+<div class="row">
+<label>Gangunterschied Γ: <span id="lgv"></span><input id="lg" type="range" min="0" max="2400" step="10" value="1080"></label>
+<label>Dicke d: <span id="ldv"></span><input id="ld" type="range" min="5" max="50" step="1" value="30"></label>
+</div>
+<div class="res"><div id="lsw"></div><div>
+<p>Farbe: <b id="lname"></b>, Ordnung <b id="lord"></b>. Doppelbrechung Δn = <b id="ldn"></b></p>
+<p>Häufige Minerale mit dieser Doppelbrechung: <b id="lmin"></b></p></div></div>
+</div>
+<script type="application/json" id="levy-data">{"table": "000000020304080b1011151c191e2721273229303c30384637404f3e48594550624c586b525f7359667c5f6d8465748b6b7b9371819a7788a17d8ea88294af889ab58da0bb92a5c197abc79cb0cca1b5d2a6bad6abbfdbafc4dfb4c8e3b8cde7bcd1ebc0d5eec4d8f1c8dcf4cce0f6cfe3f8d3e6fad6e9fcdaecfdddeefee0f1ffe2f3ffe5f5ffe8f7ffeaf9ffedfaffeffcfef1fdfdf3fefbf5fff9f6fff7f8fff5f9fff2fbffeffcffecfdffe9feffe5fffee1fffdddfffcd8fffbd3fff9cefff7c9fff6c3fff3bdfff1b7ffefb1ffecaafee9a3fde69cfce394fbe08cf9dc84f8d97cf6d573f5d16af3cc60f1c856efc34cecbe40eab933e7b424e5af0fe2a900dfa400dc9e00d89800d59100d18b00ce8400ca7d00c67600c26f1abe672cb95f3ab45746b04f51ab465ba63c65a1326e9b26779618809000888a00908400987d00a07600a76f00ae6800b46000bb5800c15000c74613cc3c23d12f2fd7203adb0244e0004de40055e8005eec0066ef006df20075f5007cf80083fa008afc0091fe0097ff009dff00a3ff00a9ff00afff00b4ff00baff00bfff00c4ff1bc8ff2dcdff3ad1fd46d6fc50daf959ddf762e1f46ae5f172e8ee79ebeb80eee787f0e38ef3de95f5da9bf7d5a1f9d0a7fbcbadfdc5b2febfb8ffb9bdffb3c2ffacc7ffa5ccff9ed0ff97d5ff8fd9ff87ddff7fe1ff76e5ff6ee9fe64ecfd5bf0fb50f3f946f6f83af9f52dfbf31cfef101ffee00ffeb00ffe800ffe500ffe100ffde00ffda00ffd600ffd20dffcd23ffc931ffc43effbf49ffba54ffb55dffb067ffaa70ffa478ff9e81ff9889ff9290ff8c98ff859fff7ea6ff77acff70b2fe69b9fb61bef85ac4f552c9f24aceee41d3eb39d8e730dce326e0de1ce4da10e7d503ead000edcb00f0c500f3bf02f5b90ff7b31bf8ac25faa62ffb9e38fc9740fd8e49fd8651fd7d58fd7360fd6867fc5c6efb4e75fa3e7cf92783f70089f50090f30096f1009cee00a1eb00a7e800ace500b1e200b6de00bbda00c0d600c5d200c9cd00cdc800d1c400d5bf00d8b900dcb400dfae00e2a900e5a300e89d00ea9700ed9100ef8b00f18500f27f00f47900f57321f76d3bf8684cf9635bf95e67fa5972fa567dfa5386fa518ffa4f97f94f9ff950a7f851aef754b5f657bbf45bc2f35fc8f164cdef69d3ed6ed8eb74dde97ae2e67fe6e485ebe18befde90f3db96f6d89bfad4a0fdd1a6ffcdabffcab0ffc6b4ffc2b9ffbebdffbac2ffb5c6ffb1caffadcdffa8d1ffa4d4ff9fd7ff9bdaff96ddff92dfff8de2ff89e4ff84e6ff80e7ff7be9ff77eaff73ebff70ecff6cecff69edff66edff64edff62edfe61ecfb60ecf75febf45feaf060e9ec61e7e862e6e464e4e066e2db69e0d66cded16fdbcc73d9c677d6c17ad3bb7ed0b582cdae86caa88ac7a18fc39a93c09297bc8a9bb9829fb57aa3b171a7ae67aaaa5daea651b2a345b59f35b99c20bc9900bf9600c39300c69000c88e00cb8b00ce8900d08800d38600d58500d78400d98400db8400dd8400de8500e08600e18700e38900e48b00e58d00e58f00e69200e79400e7971ae79a31e89d40e8a04de7a358e7a662e7a96be6ac74e6af7ce5b284e4b58be4b892e2bb98e1be9fe0c0a5dfc3abddc5b0dcc8b6dacabbd9ccc0d7cec4d5d0c9d3d1cdd1d3d1cfd4d5cdd5d9cad7ddc8d8e0c6d8e3c4d9e6c1dae9bfdaecbcdaeebadaf0b7daf3b5daf5b2daf6b0d9f8aed9f9abd8fba9d7fca6d6fda4d5fea2d4fea0d2ff9ed1ff9ccfff9aceff98ccff97cafe95c8fe94c7fd93c5fc92c3fc91c1fa90bef98fbcf88fbaf68fb8f58fb6f38fb4f18fb2ef8fb0ed90aeea91ace892abe593a9e394a7e095a6dd96a5da98a3d799a2d39ba1d09ca1cd9ea0c9a0a0c6a29fc2a49fbea69fbaa7a0b6a9a0b2aba1aeada1aaafa2a6b1a3a2b3a49eb5a599b7a795b9a891baaa8dbcab89bead85c0ae80c1b07dc3b279c4b375c6b571c7b76ec9b86bcaba68cbbc65ccbd63cdbf61cec05fcfc25ed0c35dd1c45dd2c65dd3c75ed3c85ed4c960d4ca61d5cb63d5cb66d5cc68d5cd6bd6cd6ed6cd71d6ce74d5ce78d5ce7bd5ce7fd5ce82d4ce86d4cd8ad4cd8ed3cd91d2cc95d2cb99d1cb9cd0caa0cfc9a3cfc8a7cec7aacdc6aeccc5b1cbc4b4c9c3b7c8c2bac7c1bdc6bfc0c5bec3c4bdc6c2bcc8c1bacbc0b9cdbeb8d0bdb7d2bcb6d4bab4d6b9b3d8b8b2dab6b1dbb5b0ddb4afdeb2afe0b1aee1b0ade2afade3aeace4adace5ababe6aaabe7aaabe7a9abe8a8abe8a7abe8a6abe8a6ace8a5ace8a5ade8a4ade8a4aee7a4afe7a3afe6a3b0e5a3b1e5a3b2e4a3b3e3a4b4e2a4b5e0a4b6dfa5b7dea5b8dca6b9dba6bad9a7bbd8a8bc", "step": 5, "lines": [0.005, 0.009, 0.015, 0.02, 0.025, 0.03, 0.036, 0.045, 0.06, 0.09, 0.172], "x": "Gangunterschied Γ (nm)", "y": "Dicke (µm)", "names": {"0": "Schwarz", "100": "Grau", "200": "Bläulich-Weiß", "250": "Weiß", "350": "Blassgelb", "400": "Gelb", "450": "Braunorange", "500": "Rot", "550": "Violett (empfindliche Farbe)", "600": "Blau", "700": "Himmelblau", "800": "Hellgrün", "900": "Gelb", "950": "Orange", "1000": "Kräftiges Rosa", "1100": "Violett", "1200": "Türkis", "1300": "Grün", "1400": "Gelbgrün", "1500": "Rosa", "1650": "Malve", "1800": "Grün", "2100": "Blassrosa"}, "none": "keines der 20 aus der Tabelle", "sep": ", ", "minerals": [["Quarz", 0.009, 0.009], ["Orthoklas", 0.005, 0.007], ["Mikroklin", 0.006, 0.008], ["Albit", 0.01, 0.011], ["Labradorit", 0.008, 0.009], ["Apatit", 0.001, 0.007], ["Orthopyroxen (Enstatit–Hypersthen)", 0.007, 0.02], ["Olivin (Forsterit, Fo₉₀)", 0.033, 0.038], ["Augit", 0.018, 0.033], ["Muskovit", 0.036, 0.049], ["Zirkon", 0.036, 0.065], ["Calcit", 0.172, 0.172], ["Dolomit", 0.179, 0.185], ["Titanit (Sphen)", 0.1, 0.192], ["Biotit", 0.03, 0.07], ["Hornblende", 0.014, 0.034], ["Turmalin", 0.015, 0.04], ["Chlorit", 0.0, 0.015], ["Epidot", 0.012, 0.049]]}</script>
+<p>Die schrägen Linien sind die Doppelbrechungen. Jede Farbe entspricht einem Gangunterschied, den Sie unten ablesen.</p>
+
+<h2>Die Formel</h2>
+<p class="formula">Γ = 1000 · Δn · d</p>
+<p>Γ ist der Gangunterschied in Nanometern, Δn die Doppelbrechung (die Differenz der beiden Brechungsindizes) und d die Dicke in Mikrometern.
+Beispiel: Ein Olivinkristall mit Δn 0,036 in einem 30 µm dicken Schliff ergibt Γ = 1000 · 0,036 · 30 = 1080 nm, ein Violett am Ende der zweiten Ordnung.</p>
+
+<h2>In 4 Schritten ablesen</h2>
+<ol>
+<li><b>Wählen Sie das Korn mit der höchsten Farbe.</b> Körner desselben Minerals zeigen verschiedene Farben, weil sie in verschiedenen Richtungen
+geschnitten sind. Nur das passend geschnittene Korn zeigt die volle Doppelbrechung, also den Wert aus den Tabellen.</li>
+<li><b>Drehen Sie den Tisch bis zur größten Helligkeit.</b> Sie liegt 45° neben der Stellung, in der das Korn dunkel wird. Beim Drehen ändert sich nur
+die Helligkeit, nicht die Farbe.</li>
+<li><b>Suchen Sie die Farbe auf der Tafel</b> und merken Sie sich ihre Ordnung.</li>
+<li><b>Gehen Sie nach oben oder unten bis zu Ihrer Dicke</b>, bei einem Dünnschliff meist 30 µm. Die schräge Linie durch diesen Punkt ist die
+Doppelbrechung.</li>
+</ol>
+
+<h2>Die Farben, Ordnung für Ordnung</h2>
+<p>Eine Ordnung ist 550 nm lang. Die letzte Spalte zeigt, welche Doppelbrechung diese Farbe in einem 30-µm-Schliff ergibt.</p>
+<div class="scroll"><table class="colours"><thead><tr><th colspan="2">Farbe</th><th>Gangunterschied Γ</th><th>Ordnung</th><th>Δn (30 µm)</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background:#000000"></span></td><th>Schwarz</th><td>0 nm</td><td>1</td><td>0,000</td></tr>
+<tr><td><span class="sw" style="background:#8294af"></span></td><th>Grau</th><td>100 nm</td><td>1</td><td>0,003</td></tr>
+<tr><td><span class="sw" style="background:#daecfd"></span></td><th>Bläulich-Weiß</th><td>200 nm</td><td>1</td><td>0,007</td></tr>
+<tr><td><span class="sw" style="background:#f3fefb"></span></td><th>Weiß</th><td>250 nm</td><td>1</td><td>0,008</td></tr>
+<tr><td><span class="sw" style="background:#fee9a3"></span></td><th>Blassgelb</th><td>350 nm</td><td>1</td><td>0,012</td></tr>
+<tr><td><span class="sw" style="background:#efc34c"></span></td><th>Gelb</th><td>400 nm</td><td>1</td><td>0,013</td></tr>
+<tr><td><span class="sw" style="background:#d18b00"></span></td><th>Braunorange</th><td>450 nm</td><td>1</td><td>0,015</td></tr>
+<tr><td><span class="sw" style="background:#a63c65"></span></td><th>Rot</th><td>500 nm</td><td>1</td><td>0,017</td></tr>
+<tr><td><span class="sw" style="background:#6800b4"></span></td><th>Violett (empfindliche Farbe)</th><td>550 nm</td><td>2</td><td>0,018</td></tr>
+<tr><td><span class="sw" style="background:#0055e8"></span></td><th>Blau</th><td>600 nm</td><td>2</td><td>0,020</td></tr>
+<tr><td><span class="sw" style="background:#3ad1fd"></span></td><th>Himmelblau</th><td>700 nm</td><td>2</td><td>0,023</td></tr>
+<tr><td><span class="sw" style="background:#c7ffa5"></span></td><th>Hellgrün</th><td>800 nm</td><td>2</td><td>0,027</td></tr>
+<tr><td><span class="sw" style="background:#ffe100"></span></td><th>Gelb</th><td>900 nm</td><td>2</td><td>0,030</td></tr>
+<tr><td><span class="sw" style="background:#ffb55d"></span></td><th>Orange</th><td>950 nm</td><td>2</td><td>0,032</td></tr>
+<tr><td><span class="sw" style="background:#ff77ac"></span></td><th>Kräftiges Rosa</th><td>1000 nm</td><td>2</td><td>0,033</td></tr>
+<tr><td><span class="sw" style="background:#ac25fa"></span></td><th>Violett</th><td>1100 nm</td><td>3</td><td>0,037</td></tr>
+<tr><td><span class="sw" style="background:#00b1e2"></span></td><th>Türkis</th><td>1200 nm</td><td>3</td><td>0,040</td></tr>
+<tr><td><span class="sw" style="background:#00f479"></span></td><th>Grün</th><td>1300 nm</td><td>3</td><td>0,043</td></tr>
+<tr><td><span class="sw" style="background:#d3ed6e"></span></td><th>Gelbgrün</th><td>1400 nm</td><td>3</td><td>0,047</td></tr>
+<tr><td><span class="sw" style="background:#ffa8d1"></span></td><th>Rosa</th><td>1500 nm</td><td>3</td><td>0,050</td></tr>
+<tr><td><span class="sw" style="background:#d16fdb"></span></td><th>Malve</th><td>1650 nm</td><td>4</td><td>0,055</td></tr>
+<tr><td><span class="sw" style="background:#00d784"></span></td><th>Grün</th><td>1800 nm</td><td>4</td><td>0,060</td></tr>
+<tr><td><span class="sw" style="background:#ff9ace"></span></td><th>Blassrosa</th><td>2100 nm</td><td>4</td><td>0,070</td></tr>
+</tbody></table></div>
+<p>Ab der vierten Ordnung bleiben vor allem Rosa und Grün, die bis zum <b>Weiß höherer Ordnung</b> verblassen, das für Calcit typisch ist.</p>
+
+<h2>Die Ordnung erkennen</h2>
+<p>Blau, Grün, Gelb und Rot kehren in jeder Ordnung wieder. So vermeiden Sie Fehler:</p>
+<ul>
+<li><b>Schauen Sie auf den Kornrand.</b> Wo der Kristall dünner wird, laufen die Farben bis Schwarz hinunter. Zählen Sie, wie oft Rotviolett kommt:
+Jedes Mal endet eine Ordnung.</li>
+<li><b>Achten Sie auf die Leuchtkraft.</b> Die zweite und dritte Ordnung haben die lebhaftesten Farben. Ab der vierten werden sie blass. Grau und
+Schwarz gibt es nur in der ersten.</li>
+<li><b>Setzen Sie das λ-Plättchen ein.</b> Es addiert oder subtrahiert 550 nm. Ein Grau erster Ordnung (150 nm) wird himmelblau (700 nm) oder gelb
+(400 nm). Weiß höherer Ordnung ändert sich kaum.</li>
+</ul>
+
+<h2>Die Dicke mit Quarz prüfen</h2>
+<p>Quarz hat immer Δn 0,009. In einem 30-µm-Schliff erreicht er höchstens 270 nm: Weiß mit einem Hauch Gelb. Erreicht der Quarz in Ihrem Schliff
+Blassgelb (350 nm), beträgt die Dicke 350 / (1000 · 0,009), also fast 40 µm: Der Schliff ist zu dick und alle anderen Farben sind nach oben
+verschoben.</p>
+
+<h2>Wenn die Tafel nicht reicht</h2>
+<ul>
+<li><b>Stark gefärbte Minerale.</b> Bei Biotit und Hornblende überdeckt die Eigenfarbe die Interferenzfarbe.</li>
+<li><b>Anomale Farben.</b> Chlorit und manche Epidote zeigen Blau- oder Brauntöne, die nicht auf der Tafel stehen, weil ihre Doppelbrechung stark von
+der Wellenlänge abhängt.</li>
+<li><b>Bildschirm und Lampe.</b> Diese Farben sind für ideales weißes Licht berechnet. Eine Halogenlampe macht sie wärmer, und jeder Bildschirm zeigt
+sie etwas anders.</li>
+</ul>
+
+<h2>Die Tafel zum Drucken</h2>
+<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="Michel-Lévy-Farbtafel: Gangunterschied waagerecht, Dicke senkrecht, schräge Linien gleicher Doppelbrechung" loading=lazy></a></figure>
+<p>Sie dürfen sie drucken und im Unterricht verwenden, wenn Sie das Programm nennen.</p>
+
+<aside class="get-box">
+<h2>Crystal Optics Studio</h2>
+<p>Im Programm gehen Sie von der Farbe aus, die Sie sehen, und erhalten Gangunterschied, Dicke und Doppelbrechung, auch mit anderen Lampen und mit eingesetzten Plättchen. Dieser Teil ist kostenlos.</p>
+<p><a class="get" href="https://apps.microsoft.com/detail/9NSJL70V56BL?cid=guide-de">Crystal Optics Studio kostenlos laden</a><br><span class="mut">Windows 10 und 11, aus dem Microsoft Store. Der Einstieg ist kostenlos.</span></p>
+</aside>
+
+<h2>Weitere Anleitungen</h2>
+<ul>
+<li><a href="minerale-duennschliff-bestimmen.html">Minerale im Dünnschliff bestimmen</a><br>Worauf Sie achten und in welcher Reihenfolge, mit einer Tabelle von 20 häufigen Mineralen.</li>
+<li><a href="interferenzbilder-optischer-charakter.html">Interferenzbilder und optischer Charakter</a><br>So erhalten Sie das Bild in der Konoskopie, unterscheiden ein- und zweiachsig und finden den Charakter mit dem λ-Plättchen.</li>
+<li><a href="fluessigkristalle-polarisationsmikroskop.html">Flüssigkristalle im Polarisationsmikroskop</a><br>Farben der Zellen, Tropfen mit Malteserkreuz, Schlierentextur und Klärpunkt.</li>
+</ul>
+
+<h2>Autor und Quellen</h2>
+<p class="mut">Brechungsindizes, Doppelbrechung und 2V sind typische, gerundete Bereiche aus Lehrbüchern der optischen Mineralogie (Nesse, <em>Introduction to Optical Mineralogy</em>; Deer, Howie und Zussman, <em>Rock-Forming Minerals</em>). Farben und Bilder sind mit Crystal Optics Studio berechnet, nicht fotografiert.</p>
+<p class="mut cite">So zitieren Sie das Programm: Fiorentini, L. (2026). <em>Crystal Optics Studio</em> (Version 2.5) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25544414">https://doi.org/10.5281/zenodo.25544414</a></p>
+<p class="mut"><a href="../../">Lorenzo Fiorentini</a> · <a href="../../LCOpticsStudio/privacy.html">Datenschutz</a></p>
+</main>
+<script src="../guide.js"></script>
+</body>
+</html>

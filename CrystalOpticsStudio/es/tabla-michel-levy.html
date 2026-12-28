@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabla de Michel-Lévy interactiva: cómo se lee</title>
+<meta name="description" content="Tabla de Michel-Lévy interactiva y para imprimir: del color de interferencia al retardo, el espesor y la birrefringencia. Cómo se lee en 4 pasos.">
+<link rel="canonical" href="https://cammello98.github.io/CrystalOpticsStudio/es/tabla-michel-levy.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/CrystalOpticsStudio/de/michel-levy-farbtafel.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/CrystalOpticsStudio/es/tabla-michel-levy.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.html">
+<link rel="alternate" hreflang="pt" href="https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tabla de Michel-Lévy interactiva: cómo se lee">
+<meta property="og:description" content="Tabla de Michel-Lévy interactiva y para imprimir: del color de interferencia al retardo, el espesor y la birrefringencia. Cómo se lee en 4 pasos.">
+<meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/es/tabla-michel-levy.html">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Tabla de Michel-Lévy: cómo se lee", "headline": "Tabla de Michel-Lévy interactiva: cómo se lee", "description": "Tabla de Michel-Lévy interactiva y para imprimir: del color de interferencia al retardo, el espesor y la birrefringencia. Cómo se lee en 4 pasos.", "url": "https://cammello98.github.io/CrystalOpticsStudio/es/tabla-michel-levy.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "es", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main class="guide">
+<nav><a href="./" class="brand">Crystal Optics Studio</a> <a href="../michel-levy-chart.html" lang="en" hreflang="en">English</a> <a href="../it/tavola-michel-levy.html" lang="it" hreflang="it">Italiano</a> <a href="../de/michel-levy-farbtafel.html" lang="de" hreflang="de">Deutsch</a> <a href="../es/tabla-michel-levy.html" lang="es" hreflang="es" aria-current=page>Español</a> <a href="../fr/echelle-michel-levy.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/carta-michel-levy.html" lang="pt" hreflang="pt">Português</a> <a href="../zh/michel-levy-chart.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+<h1>Tabla de Michel-Lévy: cómo se lee</h1>
+<p class="lead">La tabla relaciona tres cosas: el color que ves entre polarizadores cruzados, el espesor de la muestra y su birrefringencia. Si conoces dos, obtienes la tercera.</p>
+<div class="chart" id="levy">
+<p class="mut">Haz clic o arrastra sobre la tabla, o usa los dos deslizadores.</p>
+<canvas role="img" aria-label="Tabla de Michel-Lévy: retardo en horizontal, espesor en vertical, líneas oblicuas de igual birrefringencia"></canvas>
+<div class="row">
+<label>Retardo Γ: <span id="lgv"></span><input id="lg" type="range" min="0" max="2400" step="10" value="1080"></label>
+<label>Espesor d: <span id="ldv"></span><input id="ld" type="range" min="5" max="50" step="1" value="30"></label>
+</div>
+<div class="res"><div id="lsw"></div><div>
+<p>Color: <b id="lname"></b>, orden <b id="lord"></b>. Birrefringencia Δn = <b id="ldn"></b></p>
+<p>Minerales comunes con esta birrefringencia: <b id="lmin"></b></p></div></div>
+</div>
+<script type="application/json" id="levy-data">{"table": "000000020304080b1011151c191e2721273229303c30384637404f3e48594550624c586b525f7359667c5f6d8465748b6b7b9371819a7788a17d8ea88294af889ab58da0bb92a5c197abc79cb0cca1b5d2a6bad6abbfdbafc4dfb4c8e3b8cde7bcd1ebc0d5eec4d8f1c8dcf4cce0f6cfe3f8d3e6fad6e9fcdaecfdddeefee0f1ffe2f3ffe5f5ffe8f7ffeaf9ffedfaffeffcfef1fdfdf3fefbf5fff9f6fff7f8fff5f9fff2fbffeffcffecfdffe9feffe5fffee1fffdddfffcd8fffbd3fff9cefff7c9fff6c3fff3bdfff1b7ffefb1ffecaafee9a3fde69cfce394fbe08cf9dc84f8d97cf6d573f5d16af3cc60f1c856efc34cecbe40eab933e7b424e5af0fe2a900dfa400dc9e00d89800d59100d18b00ce8400ca7d00c67600c26f1abe672cb95f3ab45746b04f51ab465ba63c65a1326e9b26779618809000888a00908400987d00a07600a76f00ae6800b46000bb5800c15000c74613cc3c23d12f2fd7203adb0244e0004de40055e8005eec0066ef006df20075f5007cf80083fa008afc0091fe0097ff009dff00a3ff00a9ff00afff00b4ff00baff00bfff00c4ff1bc8ff2dcdff3ad1fd46d6fc50daf959ddf762e1f46ae5f172e8ee79ebeb80eee787f0e38ef3de95f5da9bf7d5a1f9d0a7fbcbadfdc5b2febfb8ffb9bdffb3c2ffacc7ffa5ccff9ed0ff97d5ff8fd9ff87ddff7fe1ff76e5ff6ee9fe64ecfd5bf0fb50f3f946f6f83af9f52dfbf31cfef101ffee00ffeb00ffe800ffe500ffe100ffde00ffda00ffd600ffd20dffcd23ffc931ffc43effbf49ffba54ffb55dffb067ffaa70ffa478ff9e81ff9889ff9290ff8c98ff859fff7ea6ff77acff70b2fe69b9fb61bef85ac4f552c9f24aceee41d3eb39d8e730dce326e0de1ce4da10e7d503ead000edcb00f0c500f3bf02f5b90ff7b31bf8ac25faa62ffb9e38fc9740fd8e49fd8651fd7d58fd7360fd6867fc5c6efb4e75fa3e7cf92783f70089f50090f30096f1009cee00a1eb00a7e800ace500b1e200b6de00bbda00c0d600c5d200c9cd00cdc800d1c400d5bf00d8b900dcb400dfae00e2a900e5a300e89d00ea9700ed9100ef8b00f18500f27f00f47900f57321f76d3bf8684cf9635bf95e67fa5972fa567dfa5386fa518ffa4f97f94f9ff950a7f851aef754b5f657bbf45bc2f35fc8f164cdef69d3ed6ed8eb74dde97ae2e67fe6e485ebe18befde90f3db96f6d89bfad4a0fdd1a6ffcdabffcab0ffc6b4ffc2b9ffbebdffbac2ffb5c6ffb1caffadcdffa8d1ffa4d4ff9fd7ff9bdaff96ddff92dfff8de2ff89e4ff84e6ff80e7ff7be9ff77eaff73ebff70ecff6cecff69edff66edff64edff62edfe61ecfb60ecf75febf45feaf060e9ec61e7e862e6e464e4e066e2db69e0d66cded16fdbcc73d9c677d6c17ad3bb7ed0b582cdae86caa88ac7a18fc39a93c09297bc8a9bb9829fb57aa3b171a7ae67aaaa5daea651b2a345b59f35b99c20bc9900bf9600c39300c69000c88e00cb8b00ce8900d08800d38600d58500d78400d98400db8400dd8400de8500e08600e18700e38900e48b00e58d00e58f00e69200e79400e7971ae79a31e89d40e8a04de7a358e7a662e7a96be6ac74e6af7ce5b284e4b58be4b892e2bb98e1be9fe0c0a5dfc3abddc5b0dcc8b6dacabbd9ccc0d7cec4d5d0c9d3d1cdd1d3d1cfd4d5cdd5d9cad7ddc8d8e0c6d8e3c4d9e6c1dae9bfdaecbcdaeebadaf0b7daf3b5daf5b2daf6b0d9f8aed9f9abd8fba9d7fca6d6fda4d5fea2d4fea0d2ff9ed1ff9ccfff9aceff98ccff97cafe95c8fe94c7fd93c5fc92c3fc91c1fa90bef98fbcf88fbaf68fb8f58fb6f38fb4f18fb2ef8fb0ed90aeea91ace892abe593a9e394a7e095a6dd96a5da98a3d799a2d39ba1d09ca1cd9ea0c9a0a0c6a29fc2a49fbea69fbaa7a0b6a9a0b2aba1aeada1aaafa2a6b1a3a2b3a49eb5a599b7a795b9a891baaa8dbcab89bead85c0ae80c1b07dc3b279c4b375c6b571c7b76ec9b86bcaba68cbbc65ccbd63cdbf61cec05fcfc25ed0c35dd1c45dd2c65dd3c75ed3c85ed4c960d4ca61d5cb63d5cb66d5cc68d5cd6bd6cd6ed6cd71d6ce74d5ce78d5ce7bd5ce7fd5ce82d4ce86d4cd8ad4cd8ed3cd91d2cc95d2cb99d1cb9cd0caa0cfc9a3cfc8a7cec7aacdc6aeccc5b1cbc4b4c9c3b7c8c2bac7c1bdc6bfc0c5bec3c4bdc6c2bcc8c1bacbc0b9cdbeb8d0bdb7d2bcb6d4bab4d6b9b3d8b8b2dab6b1dbb5b0ddb4afdeb2afe0b1aee1b0ade2afade3aeace4adace5ababe6aaabe7aaabe7a9abe8a8abe8a7abe8a6abe8a6ace8a5ace8a5ade8a4ade8a4aee7a4afe7a3afe6a3b0e5a3b1e5a3b2e4a3b3e3a4b4e2a4b5e0a4b6dfa5b7dea5b8dca6b9dba6bad9a7bbd8a8bc", "step": 5, "lines": [0.005, 0.009, 0.015, 0.02, 0.025, 0.03, 0.036, 0.045, 0.06, 0.09, 0.172], "x": "Retardo Γ (nm)", "y": "Espesor (µm)", "names": {"0": "negro", "100": "gris", "200": "blanco azulado", "250": "blanco", "350": "amarillo pálido", "400": "amarillo", "450": "naranja parduzco", "500": "rojo", "550": "violeta (tinte sensible)", "600": "azul", "700": "azul celeste", "800": "verde claro", "900": "amarillo", "950": "naranja", "1000": "rosa intenso", "1100": "violeta", "1200": "turquesa", "1300": "verde", "1400": "amarillo verdoso", "1500": "rosa", "1650": "malva", "1800": "verde", "2100": "rosa pálido"}, "none": "ninguno de los 20 de la tabla", "sep": ", ", "minerals": [["Cuarzo", 0.009, 0.009], ["Ortoclasa", 0.005, 0.007], ["Microclina", 0.006, 0.008], ["Albita", 0.01, 0.011], ["Labradorita", 0.008, 0.009], ["Apatito", 0.001, 0.007], ["Ortopiroxeno (enstatita–hiperstena)", 0.007, 0.02], ["Olivino (forsterita, Fo₉₀)", 0.033, 0.038], ["Augita", 0.018, 0.033], ["Moscovita", 0.036, 0.049], ["Circón", 0.036, 0.065], ["Calcita", 0.172, 0.172], ["Dolomita", 0.179, 0.185], ["Titanita (esfena)", 0.1, 0.192], ["Biotita", 0.03, 0.07], ["Hornblenda", 0.014, 0.034], ["Turmalina", 0.015, 0.04], ["Clorita", 0.0, 0.015], ["Epidota", 0.012, 0.049]]}</script>
+<p>Las líneas oblicuas son las birrefringencias. Cada color corresponde a un retardo, que se lee abajo.</p>
+
+<h2>La fórmula</h2>
+<p class="formula">Γ = 1000 · Δn · d</p>
+<p>Γ es el retardo en nanómetros, Δn la birrefringencia (la diferencia entre los dos índices de refracción) y d el espesor en micrómetros. Ejemplo: un
+cristal de olivino con Δn 0,036 en una lámina de 30 µm da Γ = 1000 · 0,036 · 30 = 1080 nm, un violeta al final del segundo orden.</p>
+
+<h2>Cómo se lee, en 4 pasos</h2>
+<ol>
+<li><b>Elige el grano con el color más alto.</b> Los granos de un mismo mineral tienen colores distintos porque están cortados en direcciones
+distintas. Solo el cortado en la dirección adecuada muestra la birrefringencia completa, la que aparece en las tablas.</li>
+<li><b>Gira la platina hasta la máxima luminosidad.</b> Está a 45° de la posición en la que el grano se apaga. Al girar cambia el brillo del color, no
+el color.</li>
+<li><b>Busca el color en la tabla</b> y anota a qué orden pertenece.</li>
+<li><b>Sube o baja hasta tu espesor</b>, normalmente 30 µm en una lámina delgada. La línea oblicua que pasa por ese punto es la birrefringencia.</li>
+</ol>
+
+<h2>Los colores, orden por orden</h2>
+<p>Un orden mide 550 nm. La última columna indica qué birrefringencia da ese color en una lámina de 30 µm.</p>
+<div class="scroll"><table class="colours"><thead><tr><th colspan="2">Color</th><th>Retardo Γ</th><th>Orden</th><th>Δn (30 µm)</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background:#000000"></span></td><th>negro</th><td>0 nm</td><td>1</td><td>0,000</td></tr>
+<tr><td><span class="sw" style="background:#8294af"></span></td><th>gris</th><td>100 nm</td><td>1</td><td>0,003</td></tr>
+<tr><td><span class="sw" style="background:#daecfd"></span></td><th>blanco azulado</th><td>200 nm</td><td>1</td><td>0,007</td></tr>
+<tr><td><span class="sw" style="background:#f3fefb"></span></td><th>blanco</th><td>250 nm</td><td>1</td><td>0,008</td></tr>
+<tr><td><span class="sw" style="background:#fee9a3"></span></td><th>amarillo pálido</th><td>350 nm</td><td>1</td><td>0,012</td></tr>
+<tr><td><span class="sw" style="background:#efc34c"></span></td><th>amarillo</th><td>400 nm</td><td>1</td><td>0,013</td></tr>
+<tr><td><span class="sw" style="background:#d18b00"></span></td><th>naranja parduzco</th><td>450 nm</td><td>1</td><td>0,015</td></tr>
+<tr><td><span class="sw" style="background:#a63c65"></span></td><th>rojo</th><td>500 nm</td><td>1</td><td>0,017</td></tr>
+<tr><td><span class="sw" style="background:#6800b4"></span></td><th>violeta (tinte sensible)</th><td>550 nm</td><td>2</td><td>0,018</td></tr>
+<tr><td><span class="sw" style="background:#0055e8"></span></td><th>azul</th><td>600 nm</td><td>2</td><td>0,020</td></tr>
+<tr><td><span class="sw" style="background:#3ad1fd"></span></td><th>azul celeste</th><td>700 nm</td><td>2</td><td>0,023</td></tr>
+<tr><td><span class="sw" style="background:#c7ffa5"></span></td><th>verde claro</th><td>800 nm</td><td>2</td><td>0,027</td></tr>
+<tr><td><span class="sw" style="background:#ffe100"></span></td><th>amarillo</th><td>900 nm</td><td>2</td><td>0,030</td></tr>
+<tr><td><span class="sw" style="background:#ffb55d"></span></td><th>naranja</th><td>950 nm</td><td>2</td><td>0,032</td></tr>
+<tr><td><span class="sw" style="background:#ff77ac"></span></td><th>rosa intenso</th><td>1000 nm</td><td>2</td><td>0,033</td></tr>
+<tr><td><span class="sw" style="background:#ac25fa"></span></td><th>violeta</th><td>1100 nm</td><td>3</td><td>0,037</td></tr>
+<tr><td><span class="sw" style="background:#00b1e2"></span></td><th>turquesa</th><td>1200 nm</td><td>3</td><td>0,040</td></tr>
+<tr><td><span class="sw" style="background:#00f479"></span></td><th>verde</th><td>1300 nm</td><td>3</td><td>0,043</td></tr>
+<tr><td><span class="sw" style="background:#d3ed6e"></span></td><th>amarillo verdoso</th><td>1400 nm</td><td>3</td><td>0,047</td></tr>
+<tr><td><span class="sw" style="background:#ffa8d1"></span></td><th>rosa</th><td>1500 nm</td><td>3</td><td>0,050</td></tr>
+<tr><td><span class="sw" style="background:#d16fdb"></span></td><th>malva</th><td>1650 nm</td><td>4</td><td>0,055</td></tr>
+<tr><td><span class="sw" style="background:#00d784"></span></td><th>verde</th><td>1800 nm</td><td>4</td><td>0,060</td></tr>
+<tr><td><span class="sw" style="background:#ff9ace"></span></td><th>rosa pálido</th><td>2100 nm</td><td>4</td><td>0,070</td></tr>
+</tbody></table></div>
+<p>A partir del cuarto orden quedan sobre todo rosas y verdes, que palidecen hasta el <b>blanco de orden alto</b>, típico de la calcita.</p>
+
+<h2>Cómo saber el orden</h2>
+<p>El azul, el verde, el amarillo y el rojo vuelven en cada orden. Para no equivocarte:</p>
+<ul>
+<li><b>Mira el borde del grano.</b> Donde el cristal se adelgaza, los colores bajan hasta el negro. Cuenta cuántas veces pasas por el rojo violáceo:
+cada vez termina un orden.</li>
+<li><b>Mira lo vivo que es.</b> El segundo y el tercer orden tienen los colores más vivos. A partir del cuarto se vuelven pálidos. El gris y el negro
+solo existen en el primero.</li>
+<li><b>Inserta la lámina λ.</b> Suma o resta 550 nm. Un gris de primer orden (150 nm) pasa a azul celeste (700 nm) o a amarillo (400 nm). El blanco de
+orden alto casi no cambia.</li>
+</ul>
+
+<h2>Comprobar el espesor con el cuarzo</h2>
+<p>El cuarzo siempre tiene Δn 0,009. En una lámina de 30 µm llega como máximo a 270 nm: blanco, con apenas un toque de amarillo. Si en tu lámina el
+cuarzo llega al amarillo pálido (350 nm), el espesor es 350 / (1000 · 0,009), casi 40 µm: la lámina es demasiado gruesa y todos los demás colores están
+desplazados hacia arriba.</p>
+
+<h2>Cuando la tabla no basta</h2>
+<ul>
+<li><b>Minerales muy coloreados.</b> En la biotita y la hornblenda el color propio tapa el de interferencia.</li>
+<li><b>Colores anómalos.</b> La clorita y algunas epidotas dan azules o pardos que no están en la tabla, porque su birrefringencia cambia mucho con la
+longitud de onda.</li>
+<li><b>Pantalla y lámpara.</b> Estos colores están calculados para una luz blanca ideal. Una lámpara halógena los hace más cálidos y cada pantalla los
+muestra a su manera.</li>
+</ul>
+
+<h2>La tabla para imprimir</h2>
+<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="Tabla de Michel-Lévy: retardo en horizontal, espesor en vertical, líneas oblicuas de igual birrefringencia" loading=lazy></a></figure>
+<p>Puedes imprimirla y usarla en clase, citando el programa.</p>
+
+<aside class="get-box">
+<h2>Crystal Optics Studio</h2>
+<p>En el programa partes del color que ves y obtienes retardo, espesor y birrefringencia, también con otras lámparas y con láminas insertadas. Esta parte es gratuita.</p>
+<p><a class="get" href="https://apps.microsoft.com/detail/9NSJL70V56BL?cid=guide-es">Descargar gratis Crystal Optics Studio</a><br><span class="mut">Windows 10 y 11, desde Microsoft Store. Se empieza gratis.</span></p>
+</aside>
+
+<h2>Otras guías</h2>
+<ul>
+<li><a href="identificar-minerales-lamina-delgada.html">Identificar minerales en lámina delgada</a><br>Qué mirar y en qué orden, con una tabla de 20 minerales comunes.</li>
+<li><a href="figuras-interferencia-signo-optico.html">Figuras de interferencia y signo óptico</a><br>Cómo obtener la figura en conoscopia, distinguir uniáxico y biáxico y hallar el signo con la lámina λ.</li>
+<li><a href="cristales-liquidos-microscopio-polarizador.html">Cristales líquidos al microscopio polarizador</a><br>Colores de las celdas, gotas con la cruz de Malta, textura schlieren y temperatura de aclaramiento.</li>
+</ul>
+
+<h2>Autor y fuentes</h2>
+<p class="mut">Los índices, las birrefringencias y 2V son intervalos típicos redondeados, tomados de textos de mineralogía óptica (Nesse, <em>Introduction to Optical Mineralogy</em>; Deer, Howie y Zussman, <em>Rock-Forming Minerals</em>). Los colores y las figuras están calculados con Crystal Optics Studio, no fotografiados.</p>
+<p class="mut cite">Para citar el programa: Fiorentini, L. (2026). <em>Crystal Optics Studio</em> (Version 2.5) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25544414">https://doi.org/10.5281/zenodo.25544414</a></p>
+<p class="mut"><a href="../../">Lorenzo Fiorentini</a> · <a href="../../LCOpticsStudio/privacy.html">Privacidad</a></p>
+</main>
+<script src="../guide.js"></script>
+</body>
+</html>
