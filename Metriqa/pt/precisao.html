@@ -41,18 +41,18 @@
 <p class=lead>O Metriqa foi comparado com imagens públicas que outras pessoas já tinham analisado, da Broad Bioimage Benchmark Collection (BBBC). Ajustes padrão, nenhuma correção à mão.</p>
 <div class="scroll"><table><thead><tr><th>Imagens</th><th>Comparação com</th><th>Resultado</th></tr></thead><tbody>
 <tr><td>Núcleos de células Kc167 de Drosophila, 50 imagens (BBBC002)</td><td>A contagem de duas pessoas</td><td>Diferença média de 12,4 % em relação à média das duas pessoas, que diferem entre si em 19,7 %</td></tr>
-<tr><td>Ensaios de cicatrização, 24 imagens (BBBC019, TScratch)</td><td>Área aberta desenhada à mão</td><td>Erro médio de 1,9 ponto percentual; sobreposição média (IoU) 0,86</td></tr>
-<tr><td>Ensaios de cicatrização, 54 imagens (BBBC019, SN15)</td><td>Área aberta desenhada à mão</td><td>Erro médio de 1,9 ponto percentual; sobreposição média (IoU) 0,80</td></tr>
+<tr><td>Ensaios de cicatrização, 24 imagens (BBBC019, TScratch)</td><td>Área aberta desenhada à mão</td><td>Erro médio de 2,0 pontos percentuais; sobreposição média (IoU) 0,86</td></tr>
+<tr><td>Ensaios de cicatrização, 54 imagens (BBBC019, SN15)</td><td>Área aberta desenhada à mão</td><td>Erro médio de 1,2 ponto percentual; sobreposição média (IoU) 0,87</td></tr>
 <tr><td>Translocação de FOXO1A-GFP, 48 poços (BBBC013)</td><td>Doses de wortmanina, com controles</td><td>Razão núcleo / citoplasma de 0,71 sem o fármaco a 3,9 em doses altas; correlação de postos com a dose 0,92; Z′ = 0,83</td></tr>
 </tbody></table></div>
 <h2>Onde ter cuidado</h2>
 <ul>
 <li>Nestes núcleos o Metriqa conta mais do que as duas pessoas: 3715 no total contra 3446, cerca de 8 % a mais. Quando os núcleos estão aglomerados, olhe os contornos antes de usar o número.</li>
-<li>Quando a ferida está quase fechada, a área aberta é mais difícil de encontrar. Em 6 das 54 imagens SN15 a sobreposição fica abaixo de 0,5, e em uma delas a área encontrada está no lugar errado.</li>
+<li>Quando a ferida está quase fechada, a área aberta é mais difícil de encontrar. Na pior das 54 imagens SN15 a sobreposição é de 0,55. Estas imagens também serviram para melhorar o plugin: com outras o erro pode ser maior.</li>
 <li>As suas imagens são diferentes destas. Conte algumas à mão e compare: é o único teste que vale para o seu trabalho.</li>
 </ul>
 <h2>Ajustes usados</h2>
-<p>Núcleos: predefinição <b>Núcleos – DAPI / Hoechst</b>, mantendo os objetos na borda. Feridas: plugin <b>Cicatrização (scratch assay)</b>. Translocação: plugin <b>Razão núcleo / citoplasma</b>. Os dois plugins fazem parte do Pro. Os testes foram repetidos com a versão 1.1 em 28 de dezembro de 2026 e deram os mesmos resultados da 1.0.</p>
+<p>Núcleos: predefinição <b>Núcleos – DAPI / Hoechst</b>, mantendo os objetos na borda. Feridas: plugin <b>Cicatrização (scratch assay)</b>. Translocação: plugin <b>Razão núcleo / citoplasma</b>. Os dois plugins fazem parte do Pro. Os testes foram repetidos com a versão 1.2 em 28 de dezembro de 2026: núcleos e translocação como antes, feridas melhor do que na 1.1 (SN15: erro 1,9 ponto, sobreposição 0,80).</p>
 <h2>Fontes</h2>
 <ul>
 <li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>

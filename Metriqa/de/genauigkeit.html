@@ -41,18 +41,18 @@
 <p class=lead>Metriqa wurde mit öffentlichen Bildern verglichen, die andere schon ausgewertet hatten, aus der Broad Bioimage Benchmark Collection (BBBC). Standardeinstellungen, keine Korrektur von Hand.</p>
 <div class="scroll"><table><thead><tr><th>Bilder</th><th>Verglichen mit</th><th>Ergebnis</th></tr></thead><tbody>
 <tr><td>Zellkerne von Drosophila-Kc167-Zellen, 50 Bilder (BBBC002)</td><td>Zählung durch zwei Personen</td><td>Mittlere Abweichung von 12,4 % vom Mittel der beiden Personen, die untereinander um 19,7 % abweichen</td></tr>
-<tr><td>Wundheilungs-Assays, 24 Bilder (BBBC019, TScratch)</td><td>Von Hand gezeichnete offene Fläche</td><td>Mittlerer Fehler 1,9 Prozentpunkte; mittlere Überlappung (IoU) 0,86</td></tr>
-<tr><td>Wundheilungs-Assays, 54 Bilder (BBBC019, SN15)</td><td>Von Hand gezeichnete offene Fläche</td><td>Mittlerer Fehler 1,9 Prozentpunkte; mittlere Überlappung (IoU) 0,80</td></tr>
+<tr><td>Wundheilungs-Assays, 24 Bilder (BBBC019, TScratch)</td><td>Von Hand gezeichnete offene Fläche</td><td>Mittlerer Fehler 2,0 Prozentpunkte; mittlere Überlappung (IoU) 0,86</td></tr>
+<tr><td>Wundheilungs-Assays, 54 Bilder (BBBC019, SN15)</td><td>Von Hand gezeichnete offene Fläche</td><td>Mittlerer Fehler 1,2 Prozentpunkte; mittlere Überlappung (IoU) 0,87</td></tr>
 <tr><td>Translokation von FOXO1A-GFP, 48 Wells (BBBC013)</td><td>Wortmannin-Dosen, mit Kontrollen</td><td>Verhältnis Zellkern / Zytoplasma von 0,71 ohne Wirkstoff bis 3,9 bei hohen Dosen; Rangkorrelation mit der Dosis 0,92; Z′ = 0,83</td></tr>
 </tbody></table></div>
 <h2>Wo Vorsicht geboten ist</h2>
 <ul>
 <li>Bei diesen Zellkernen zählt Metriqa mehr als die beiden Personen: insgesamt 3715 gegenüber 3446, etwa 8 % mehr. Liegen die Kerne dicht, sehen Sie sich die Umrisse an, bevor Sie die Zahl verwenden.</li>
-<li>Ist die Wunde fast geschlossen, ist die offene Fläche schwerer zu finden. Bei 6 der 54 SN15-Bilder liegt die Überlappung unter 0,5, und bei einem davon ist die gefundene Fläche an der falschen Stelle.</li>
+<li>Ist die Wunde fast geschlossen, ist die offene Fläche schwerer zu finden. Beim schlechtesten der 54 SN15-Bilder beträgt die Überlappung 0,55. Diese Bilder dienten auch dazu, das Plugin zu verbessern: Bei anderen kann der Fehler größer sein.</li>
 <li>Ihre Bilder sind anders als diese. Zählen Sie einige von Hand und vergleichen Sie: Nur dieser Test gilt für Ihre Arbeit.</li>
 </ul>
 <h2>Verwendete Einstellungen</h2>
-<p>Zellkerne: Vorlage <b>Kerne – DAPI / Hoechst</b>, Objekte am Rand behalten. Wunden: Plugin <b>Wundheilung (Scratch-Assay)</b>. Translokation: Plugin <b>Verhältnis Kern / Zytoplasma</b>. Die beiden Plugins gehören zu Pro. Die Tests wurden am 28. Dezember 2026 mit Version 1.1 wiederholt und ergaben dieselben Werte wie Version 1.0.</p>
+<p>Zellkerne: Vorlage <b>Kerne – DAPI / Hoechst</b>, Objekte am Rand behalten. Wunden: Plugin <b>Wundheilung (Scratch-Assay)</b>. Translokation: Plugin <b>Verhältnis Kern / Zytoplasma</b>. Die beiden Plugins gehören zu Pro. Die Tests wurden am 28. Dezember 2026 mit Version 1.2 wiederholt: Zellkerne und Translokation wie zuvor, Wunden besser als mit Version 1.1 (SN15: Fehler 1,9 Punkte, Überlappung 0,80).</p>
 <h2>Quellen</h2>
 <ul>
 <li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>

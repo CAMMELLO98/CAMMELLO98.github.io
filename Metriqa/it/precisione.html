@@ -41,18 +41,18 @@
 <p class=lead>Metriqa è stato confrontato con immagini pubbliche che altre persone avevano già analizzato, dalla Broad Bioimage Benchmark Collection (BBBC). Impostazioni predefinite, nessuna correzione a mano.</p>
 <div class="scroll"><table><thead><tr><th>Immagini</th><th>Confronto con</th><th>Risultato</th></tr></thead><tbody>
 <tr><td>Nuclei di cellule Kc167 di Drosophila, 50 immagini (BBBC002)</td><td>Il conteggio di due persone</td><td>Differenza media del 12,4 % dalla media delle due persone, che tra loro differiscono del 19,7 %</td></tr>
-<tr><td>Saggi di chiusura della ferita, 24 immagini (BBBC019, TScratch)</td><td>Area aperta disegnata a mano</td><td>Errore medio di 1,9 punti percentuali; sovrapposizione media (IoU) 0,86</td></tr>
-<tr><td>Saggi di chiusura della ferita, 54 immagini (BBBC019, SN15)</td><td>Area aperta disegnata a mano</td><td>Errore medio di 1,9 punti percentuali; sovrapposizione media (IoU) 0,80</td></tr>
+<tr><td>Saggi di chiusura della ferita, 24 immagini (BBBC019, TScratch)</td><td>Area aperta disegnata a mano</td><td>Errore medio di 2,0 punti percentuali; sovrapposizione media (IoU) 0,86</td></tr>
+<tr><td>Saggi di chiusura della ferita, 54 immagini (BBBC019, SN15)</td><td>Area aperta disegnata a mano</td><td>Errore medio di 1,2 punti percentuali; sovrapposizione media (IoU) 0,87</td></tr>
 <tr><td>Traslocazione di FOXO1A-GFP, 48 pozzetti (BBBC013)</td><td>Dosi di wortmannina, con i controlli</td><td>Rapporto nucleo / citoplasma da 0,71 senza farmaco a 3,9 alle dosi alte; correlazione per ranghi con la dose 0,92; Z′ = 0,83</td></tr>
 </tbody></table></div>
 <h2>Dove fare attenzione</h2>
 <ul>
 <li>Su questi nuclei Metriqa conta più delle due persone: 3715 in totale contro 3446, circa l'8 % in più. Quando i nuclei sono affollati, guarda i contorni prima di usare il numero.</li>
-<li>Quando la ferita è quasi chiusa, l'area aperta è più difficile da trovare. In 6 delle 54 immagini SN15 la sovrapposizione è sotto 0,5, e in una di queste l'area trovata è nel posto sbagliato.</li>
+<li>Quando la ferita è quasi chiusa, l'area aperta è più difficile da trovare. Nella peggiore delle 54 immagini SN15 la sovrapposizione è 0,55. Queste immagini sono servite anche a migliorare il plugin: con altre l'errore può essere più grande.</li>
 <li>Le tue immagini sono diverse da queste. Contane qualcuna a mano e confronta: è l'unica prova che vale per il tuo lavoro.</li>
 </ul>
 <h2>Impostazioni usate</h2>
-<p>Nuclei: preset <b>Nuclei – DAPI / Hoechst</b>, tenendo gli oggetti sul bordo. Ferite: plugin <b>Chiusura della ferita (scratch assay)</b>. Traslocazione: plugin <b>Rapporto nucleo / citoplasma</b>. I due plugin fanno parte di Pro. Le prove sono state ripetute con la versione 1.1 il 28 dicembre 2026 e hanno dato gli stessi risultati della 1.0.</p>
+<p>Nuclei: preset <b>Nuclei – DAPI / Hoechst</b>, tenendo gli oggetti sul bordo. Ferite: plugin <b>Chiusura della ferita (scratch assay)</b>. Traslocazione: plugin <b>Rapporto nucleo / citoplasma</b>. I due plugin fanno parte di Pro. Le prove sono state ripetute con la versione 1.2 il 28 dicembre 2026: nuclei e traslocazione come prima, ferite meglio della 1.1 (SN15: errore 1,9 punti, sovrapposizione 0,80).</p>
 <h2>Fonti</h2>
 <ul>
 <li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>

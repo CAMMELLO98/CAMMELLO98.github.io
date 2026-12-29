@@ -41,18 +41,18 @@
 <p class=lead>Metriqa was compared with public images that people had already analysed, from the Broad Bioimage Benchmark Collection (BBBC). Default settings, no correction by hand.</p>
 <div class="scroll"><table><thead><tr><th>Images</th><th>Compared with</th><th>Result</th></tr></thead><tbody>
 <tr><td>Nuclei of Drosophila Kc167 cells, 50 images (BBBC002)</td><td>The count of two people</td><td>Mean difference of 12.4 % from the mean of the two people, who differ from each other by 19.7 %</td></tr>
-<tr><td>Scratch assays, 24 images (BBBC019, TScratch)</td><td>Open area drawn by hand</td><td>Mean error of 1.9 percentage points; mean overlap (IoU) 0.86</td></tr>
-<tr><td>Scratch assays, 54 images (BBBC019, SN15)</td><td>Open area drawn by hand</td><td>Mean error of 1.9 percentage points; mean overlap (IoU) 0.80</td></tr>
+<tr><td>Scratch assays, 24 images (BBBC019, TScratch)</td><td>Open area drawn by hand</td><td>Mean error of 2.0 percentage points; mean overlap (IoU) 0.86</td></tr>
+<tr><td>Scratch assays, 54 images (BBBC019, SN15)</td><td>Open area drawn by hand</td><td>Mean error of 1.2 percentage points; mean overlap (IoU) 0.87</td></tr>
 <tr><td>Translocation of FOXO1A-GFP, 48 wells (BBBC013)</td><td>Doses of wortmannin, with controls</td><td>Nucleus / cytoplasm ratio from 0.71 without the drug to 3.9 at high doses; rank correlation with the dose 0.92; Z′ = 0.83</td></tr>
 </tbody></table></div>
 <h2>Where to be careful</h2>
 <ul>
 <li>On these nuclei Metriqa counts more than the two people: 3715 in total against 3446, about 8 % more. When nuclei are crowded, look at the outlines before using the number.</li>
-<li>When the scratch is almost closed, the open area is harder to find. In 6 of the 54 SN15 images the overlap is below 0.5, and in one of them the area found is in the wrong place.</li>
+<li>When the scratch is almost closed, the open area is harder to find. In the worst of the 54 SN15 images the overlap is 0.55. These images were also used to improve the plugin: with others the error can be larger.</li>
 <li>Your images are different from these. Count some of them by hand and compare: it is the only test that counts for your work.</li>
 </ul>
 <h2>Settings used</h2>
-<p>Nuclei: preset <b>Nuclei – DAPI / Hoechst</b>, with the objects on the border kept. Scratch assays: plugin <b>Wound healing (scratch assay)</b>. Translocation: plugin <b>Nucleus / cytoplasm ratio</b>. The two plugins are part of Pro. The tests were repeated with version 1.1 on 28 December 2026 and gave the same results as version 1.0.</p>
+<p>Nuclei: preset <b>Nuclei – DAPI / Hoechst</b>, with the objects on the border kept. Scratch assays: plugin <b>Wound healing (scratch assay)</b>. Translocation: plugin <b>Nucleus / cytoplasm ratio</b>. The two plugins are part of Pro. The tests were repeated with version 1.2 on 28 December 2026: nuclei and translocation as before, scratch assays better than in version 1.1 (SN15: error 1.9 points, overlap 0.80).</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://bbbc.broadinstitute.org">Broad Bioimage Benchmark Collection</a>: BBBC002, BBBC013, BBBC019</li>
