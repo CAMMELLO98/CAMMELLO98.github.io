@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从图像测量颗粒和液滴尺寸：D10、D50、D90</title>
+<meta name="description" content="如何在显微图像中测量颗粒或液滴，并得到按数量和按体积的 D10、D50 和 D90：它们的含义、一个完整示例以及常见错误。">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/zh/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/misurare-particelle-d50.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/medir-particulas-d50.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/mesurer-taille-particules-d50.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/partikelgroesse-messen-d50.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/medir-particulas-d50.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="如何从显微图像测量颗粒和液滴的尺寸">
+<meta property="og:description" content="如何在显微图像中测量颗粒或液滴，并得到按数量和按体积的 D10、D50 和 D90：它们的含义、一个完整示例以及常见错误。">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/zh/measure-particle-size-d50.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/zh/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="语言">
+<a href="../measure-particle-size-d50.html" lang="en" hreflang="en">English</a>
+<a href="../it/misurare-particelle-d50.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/medir-particulas-d50.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/mesurer-taille-particules-d50.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/partikelgroesse-messen-d50.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/medir-particulas-d50.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/measure-particle-size-d50.html" lang="zh-Hans" hreflang="zh-Hans" aria-current=page>中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>如何从显微图像测量颗粒和液滴的尺寸</h1>
+<p class=lead>Metriqa 根据对象的轮廓计算直径和尺寸分布。先说明这些数字的含义，再看一个示例。</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">从 Microsoft Store 获取 Metriqa</a></p>
+<p class=note>适用于 Windows 10 和 11。本示例中的所有功能均免费。</p>
+<h2>D10、D50 和 D90 的含义</h2>
+<p>每个对象的直径取与其面积相同的圆的直径。D50 是一半对象不超过的尺寸；D10 和 D90 分别标出最小的十分之一和最大的十分之一。</p>
+<p class=formula>等效直径 = 2 × √(面积 ÷ π)</p>
+<p>按数量时，每个液滴的权重相同。按体积时，宽度为两倍的液滴权重为八倍，因此只要尺寸不一，体积 D50 总是更大。请务必写明使用的是哪一种。</p>
+<a class="try" href="online-cell-counter.html#drops"><b>立即在浏览器中试用：免费在线细胞计数器</b><span>Mac、Linux、平板和手机都能用，无需安装。</span></a>
+<h2>分步示例</h2>
+<p>图像是程序自带的乳液示例。它由计算机绘制，因此真实的 D50 是已知的：按数量为 8.2 µm。</p>
+<ol class="steps">
+<li>在<b>图像</b>中点击<b>打开图像…</b>并选择您的照片。要跟着本示例操作，请选择<b>示例</b> › <b>乳液液滴</b>。
+</li>
+<li>使用自己的照片时，在询问图像内容时选择<b>乳液液滴</b>，并检查<b>像素尺寸</b>。如果照片带有比例尺，请用它校准：所有直径都取决于它。
+</li>
+<li>在<b>计数</b>中查看图像上的轮廓。如有遗漏或多余，请移动<b>灵敏度</b>或手动修正。
+</li>
+<li>在<b>结果</b> › <b>对象和图表</b>中选择图表<b>累积分布</b>。虚线位于 10、50 和 90 %。
+<figure><a href="../img/zh/06_distribution.webp"><img src="../img/zh/06_distribution.webp" width="1280" height="720" alt="Metriqa：液滴表格以及按数量和按体积的累积分布" loading=lazy></a></figure>
+</li>
+<li>在<b>结果</b>中将表格导出为 Excel 或 CSV。方法段落已经写好，稍作修改即可使用。
+</li>
+</ol>
+<h2>结果</h2>
+<div class="scroll"><table><thead><tr><th></th><th>D10</th><th>D50</th><th>D90</th></tr></thead><tbody>
+<tr><td>按数量</td><td>5.1 µm</td><td>8.2 µm</td><td>12.7 µm</td></tr>
+<tr><td>按体积</td><td>7.4 µm</td><td>11.4 µm</td><td>18.3 µm</td></tr>
+</tbody></table></div>
+<p>按数量的 D50 为 8.2 µm，与真实值一致。同一批液滴按体积的 D50 为 11.4 µm：两者都没有错，它们回答的是两个不同的问题。</p>
+<h2>如何得到可靠的计数</h2>
+<ul>
+<li>宽度不到约 10 像素的对象测量不准：相差一个像素，直径就会改变 10 %。请使用倍率更高的物镜。</li>
+<li>测量足够多的对象。结果摘要会说明 D50 误差在 ±5 % 以内需要多少个对象。</li>
+<li>激光衍射给出的是按体积的尺寸：请与体积 D50 比较，而不是数量 D50。</li>
+<li>排除被图像边缘切断的对象，并拍摄多个视野，而不只是最漂亮的那一个。</li>
+</ul>
+<h2>其他指南</h2>
+<ul class="guides">
+<li><a href="online-cell-counter.html">在线细胞计数器</a><span>在浏览器中试用，Mac 和手机也可以。还有挑战：您和程序比一比。</span></li>
+<li><a href="count-cells-hemocytometer.html">用血球计数板计数细胞</a><span>从照片得到每毫升细胞数和台盼蓝活力。</span></li>
+<li><a href="count-colonies-plate.html">平板菌落计数</a><span>从照片得到 CFU/mL，包括接种体积和稀释倍数。</span></li>
+<li><a href="open-czi-lif-nd2-files.html">打开 CZI、LIF、ND2 和 OIB 文件</a><span>无需厂商软件，在电脑上打开 ZEISS、Leica、Nikon 和 Olympus 显微镜的文件。</span></li>
+<li><a href="microscope-image-analysis-software.html">找到合适的功能</a><span>您想做什么，以及它在 Metriqa 中的位置。</span></li>
+<li><a href="accuracy.html">准确度如何？</a><span>在已由人工分析的公开图像上的结果。</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>仅供科研使用，不得用于诊断。</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zellzähler online, kostenlos: Zellen, Kolonien, Zellkerne</title>
+<meta name="description" content="Zellen, Kolonien, Zellkerne und Tropfen auf einem Foto im Browser zählen, auf Mac, Windows oder Handy. Vitalität, Zellen/mL, KBE/mL, Größen. Das Foto bleibt auf Ihrem Gerät.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/compteur-de-cellules-en-ligne.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/online-cell-counter.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kostenloser Online-Zellzähler">
+<meta property="og:description" content="Zellen, Kolonien, Zellkerne und Tropfen auf einem Foto im Browser zählen, auf Mac, Windows oder Handy. Vitalität, Zellen/mL, KBE/mL, Größen. Das Foto bleibt auf Ihrem Gerät.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../js/counter.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kostenloser Online-Zellzähler", "url": "https://cammello98.github.io/Metriqa/de/zellzaehler-online.html", "operatingSystem": "Any", "applicationCategory": "EducationalApplication", "browserRequirements": "JavaScript", "inLanguage": "de", "author": {"@type": "Person", "name": "Lorenzo Fiorentini"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Sprachen">
+<a href="../online-cell-counter.html" lang="en" hreflang="en">English</a>
+<a href="../it/contacellule-online.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/contador-de-celulas-online.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/compteur-de-cellules-en-ligne.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/zellzaehler-online.html" lang="de" hreflang="de" aria-current=page>Deutsch</a>
+<a href="../pt/contador-de-celulas-online.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/online-cell-counter.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Kostenloser Online-Zellzähler</h1>
+<p class=lead>Wählen Sie ein Beispiel oder öffnen Sie ein eigenes Foto. Anzahl, Umrisse und Größen erscheinen hier, auch auf Mac und Handy, ohne Installation.</p>
+<section class="cc" id="cc" data-img="../img/samples/">
+<div class="top"><div class="seg" role="group" aria-label="Was gezählt wird">
+<button type="button" data-mode="chamber">Zellen in der Zählkammer</button>
+<button type="button" data-mode="colonies">Kolonien</button>
+<button type="button" data-mode="nuclei">Zellkerne</button>
+<button type="button" data-mode="drops">Tropfen</button>
+</div>
+<label class="file"><input type="file" id="cc-file" accept="image/*">Eigenes Foto öffnen</label>
+<button type="button" id="cc-go" class=go>Aufgabe: selbst zählen</button>
+</div>
+<div class="work">
+<div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Bild mit den Umrissen der gefundenen Objekte"></canvas></div>
+<p class="hint" aria-live="polite"></p></div>
+<div class="right">
+<div class="normal">
+<p class="total" aria-live="polite"><span class="big">–</span> <span class="what"></span></p>
+<dl class="rows"></dl>
+<div class="histo"></div>
+<div class="seg small" role="group" aria-label="Was ein Klick macht">
+<button type="button" data-tool="fix">Hinzufügen oder entfernen</button>
+<button type="button" data-tool="flip" data-for="chamber">Lebend oder tot</button>
+<button type="button" data-tool="area">Bereich wählen</button>
+</div>
+<label class="slide">Empfindlichkeit <output id="cc-sens-v">0</output><input type="range" id="cc-sens" min="-100" max="100" step="5" value="0"></label>
+<label class="slide">Kleinster Durchmesser <output id="cc-min-v"></output><input type="range" id="cc-min" min="0" max="60" step="1" value="0"></label>
+<label class="box"><input type="checkbox" id="cc-touch">Berührende Objekte trennen</label>
+<label class="box"><input type="checkbox" id="cc-show" checked>Umrisse anzeigen</label>
+<div class="fields">
+<label data-for="chamber">Gezählte Fläche (mm²)<input id="cc-area" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber">Kammertiefe (mm)<select id="cc-depth"><option value="0.1">0,1</option><option value="0.2">0,2</option></select></label>
+<label data-for="colonies">Ausplattiertes Volumen (mL)<input id="cc-volume" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies">Verdünnungsfaktor<input id="cc-dilution" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies nuclei drops">Pixelgröße (µm)<input id="cc-pixel" inputmode="decimal" autocomplete="off"></label>
+</div>
+<details><summary>Einstellungen</summary>
+<label>Objekte<select id="cc-kind"><option value="0">Automatisch</option><option value="1">Heller als der Hintergrund</option><option value="-1">Dunkler als der Hintergrund</option></select></label>
+<label class="box"><input type="checkbox" id="cc-lines">Gitterlinien ignorieren</label>
+<label class="box" data-for="chamber"><input type="checkbox" id="cc-stain">Lebende und tote Zellen (Trypanblau)</label>
+<label class="box"><input type="checkbox" id="cc-border">Objekte am Rand ausschließen</label>
+</details>
+<div class="acts"><button type="button" id="cc-undo">Rückgängig</button><button type="button" id="cc-reset">Neu beginnen</button><button type="button" id="cc-png">Bild speichern</button><button type="button" id="cc-csv">Tabelle speichern (CSV)</button></div>
+</div>
+<div class="challenge" hidden>
+<h2>Wie gut ist Ihr Auge?</h2>
+<p>Klicken Sie jede Zelle an, auch die blauen. Die Zeit läuft ab dem ersten Klick. Ein zweiter Klick auf einen Punkt entfernt ihn.</p>
+<p class="total"><span class="mine big">0</span> Zellen angeklickt</p>
+<div class="verdict" aria-live="polite"></div>
+<div class="acts"><button type="button" id="cc-done" class=main>Fertig</button><button type="button" id="cc-new">Neues Bild</button><button type="button" id="cc-link">Link kopieren</button></div>
+</div>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Wird gezählt…", "failed": "Das Beispiel wurde nicht geladen. Laden Sie die Seite bitte neu.", "bad_file": "Dieser Browser kann die Datei nicht öffnen. Nehmen Sie ein JPG oder PNG. TIFF-, CZI-, LIF- und ND2-Dateien öffnet Metriqa für Windows.", "nothing": "Nichts gefunden. Erhöhen Sie die Empfindlichkeit oder geben Sie in den Einstellungen an, ob die Objekte heller oder dunkler als der Hintergrund sind.", "n_chamber": "Zellen", "n_colonies": "Kolonien", "n_nuclei": "Zellkerne", "n_drops": "Tropfen", "viability": "Vitalität", "livedead": "Lebend / tot", "permL": "Zellen pro mL", "need_area": "gezählte Fläche eingeben", "cfu": "KBE pro mL", "need_volume": "Volumen eingeben", "diameter": "Mittlerer Durchmesser", "histo": "Anzahl der Objekte je Durchmesser", "cls": "Klasse", "live": "lebend", "dead": "tot", "auto": "automatisch", "h_fix": "Stimmt etwas nicht? Klicken Sie auf ein Objekt, um es zu entfernen, oder auf eine leere Stelle, um eines hinzuzufügen.", "h_flip": "Klicken Sie auf eine Zelle, um sie von lebend auf tot zu ändern oder umgekehrt.", "h_area": "Ziehen Sie auf dem Bild den Bereich auf, der gezählt werden soll.", "h_plate": "Gezählt wird nur innerhalb des Kreises. Ziehen Sie auf dem Bild einen neuen auf, knapp innerhalb des Plattenrands.", "c_hint": "Klicken Sie alle Zellen an, die Sie sehen.", "c_hint_end": "Versuchen Sie es mit einem neuen Bild oder schicken Sie den Link weiter.", "c_orange": "Die übersehenen Zellen sind orange eingekreist.", "c_you": "Sie", "c_true": "Wirklich vorhanden", "c_auto": "Der Zähler", "c_perfect": "Perfekt gezählt: keine übersehen, keine zu viel.", "c_miss": "Übersehen: {a}. Klicks zu viel: {b}.", "copied": "Link kopiert", "c_link": "Link zu diesem Bild"}</script>
+</section>
+<noscript><p>Der Zähler braucht JavaScript. Die Anleitungen unten können Sie trotzdem lesen.</p></noscript>
+<p class="note">Ihr Foto bleibt auf Ihrem Gerät: Es wird nirgendwohin gesendet.</p>
+<h2>Zum Ausprobieren</h2>
+<ul>
+<li><b>Zellen in der Zählkammer</b>: Die Gitterlinien laufen durch die Zellen und werden trotzdem nicht mitgezählt. Blaue Zellen sind tot, die Vitalität ergibt sich also von selbst.</li>
+<li><b>Zellkerne</b>: Schalten Sie „Berührende Objekte trennen“ aus und sehen Sie, wie viele verloren gehen. Im Bild sind es 140: Schwierig sind die überlappenden.</li>
+<li><b>Tropfen</b>: Verschieben Sie den kleinsten Durchmesser und beobachten Sie, wie sich der D50 ändert.</li>
+<li><b>Aufgabe</b>: Zählen Sie von Hand und vergleichen Sie Ihre Zeit mit der des Zählers.</li>
+</ul>
+<h2>Mit einem eigenen Foto</h2>
+<ul>
+<li>Am besten eignet sich ein scharfes, gleichmäßig beleuchtetes Foto. Sie können es auch auf das Bild ziehen oder einfügen.</li>
+<li>Bei Kolonien setzen Sie den Kreis knapp innerhalb des Plattenrands: Spiegelungen am Rand würden mitgezählt.</li>
+<li>Für die Zellen pro mL geben Sie die gezählte Fläche ein. Mit der Pixelgröße stehen die Durchmesser in µm.</li>
+<li>Sehen Sie sich immer die Umrisse an, bevor Sie die Zahl verwenden. Korrigieren Sie etwas per Klick, ändert sich die Anzahl mit.</li>
+</ul>
+<h2>Für den Unterricht</h2>
+<p>Klicken Sie in der Aufgabe auf „Link kopieren“: Wer ihn öffnet, bekommt dasselbe Bild mit einer bekannten Zahl von Zellen. So sieht man schnell, wie stark zwei Personen beim selben Feld voneinander abweichen.</p>
+<h2>Was er macht</h2>
+<p>Er entfernt den ungleichmäßigen Hintergrund, bestimmt die Schwelle nach Otsu, füllt die Ringe, trennt berührende Objekte mit einer Wasserscheide auf den Abständen und misst jedes einzeln. Fotos über 1300 Pixel werden vorher verkleinert. Die vier Beispiele und die Bilder der Aufgabe sind am Computer gezeichnet, die richtige Zahl ist also bekannt.</p>
+<p>Es ist ein kleines Werkzeug zum Ausprobieren und für den Unterricht. Haare, Blasen, Schmutz und sehr dichte Felder können es täuschen.</p>
+<h2>Das ganze Programm</h2>
+<p>Metriqa hat 31 fertige Zählungen, öffnet TIFF-Stapel und die Dateien der Mikroskope von ZEISS, Leica, Nikon und Olympus, erkennt das Gitter der Zählkammer, zeigt Z-Stapel in 3D und exportiert nach Excel. Es läuft unter Windows 10 und 11: Eine Mac-Version gibt es nicht, auf dem Mac probieren Sie es also mit dieser Seite aus.</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-de">Metriqa aus dem Microsoft Store laden</a></p>
+<p class=note>Windows 10 und 11. Der Download ist kostenlos, der Pro-Teil ist freiwillig.</p>
+<h2>Weitere Anleitungen</h2>
+<ul class="guides">
+<li><a href="zellen-zaehlen-zaehlkammer.html">Zellen in der Zählkammer zählen</a><span>Vom Foto zu Zellen/mL und Viabilität mit Trypanblau.</span></li>
+<li><a href="kolonien-zaehlen-platte.html">Kolonien auf der Platte zählen</a><span>Vom Foto zu KBE/mL, mit ausplattiertem Volumen und Verdünnung.</span></li>
+<li><a href="partikelgroesse-messen-d50.html">Partikel und Tropfen messen</a><span>D10, D50 und D90 aus einem Bild, nach Anzahl und nach Volumen.</span></li>
+<li><a href="czi-lif-nd2-dateien-oeffnen.html">CZI-, LIF-, ND2- und OIB-Dateien öffnen</a><span>Dateien von ZEISS-, Leica-, Nikon- und Olympus-Mikroskopen auf einem PC ohne deren Programme.</span></li>
+<li><a href="software-mikroskopbilder-auswerten.html">Die richtige Funktion finden</a><span>Was Sie tun möchten und wo es in Metriqa steht.</span></li>
+<li><a href="genauigkeit.html">Wie genau ist es?</a><span>Ergebnisse mit öffentlichen Bildern, die schon von Menschen ausgewertet wurden.</span></li>
+</ul>
+<script src="../js/count.js" defer></script>
+<script src="../js/counter.js" defer></script>
+</main>
+<footer><div class="wrap">
+<p>Nur für Forschungszwecke. Nicht für diagnostische Verfahren.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-de">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

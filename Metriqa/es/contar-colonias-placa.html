@@ -44,6 +44,15 @@
 <h2>El cálculo</h2>
 <p class=formula>UFC/mL = colonias ÷ volumen sembrado en mL × factor de dilución</p>
 <p>La dilución se escribe como factor: para una dilución 10⁻⁴ es 10 000. Con 120 colonias de 0,1 mL de esa dilución, 120 ÷ 0,1 × 10 000 = 1,2 × 10⁷ UFC/mL.</p>
+<h2>Calculadora: UFC por mL</h2>
+<form class="calc" data-kind="cfu">
+<label>Colonias contadas<input name="n" value="120" inputmode="decimal" autocomplete="off"></label>
+<label>Volumen sembrado (mL)<input name="v" value="0,1" inputmode="decimal" autocomplete="off"></label>
+<label>Dilución del tubo sembrado: 1 a<input name="f" value="10000" inputmode="decimal" autocomplete="off"></label>
+<p>UFC por mL<output>–</output></p>
+</form>
+<p class="note">¿Tienes una foto? <a href="contador-de-celulas-online.html#colonies">Cuéntala en el navegador</a>, también desde un Mac o un móvil.</p>
+<script src="../js/calc.js" defer></script>
 <h2>Ejemplo paso a paso</h2>
 <p>La imagen es la placa incluida en el programa. Está generada por ordenador, así que se conoce la respuesta correcta: 120 colonias.</p>
 <ol class="steps">
@@ -74,7 +83,9 @@
 </ul>
 <h2>Otras guías</h2>
 <ul class="guides">
+<li><a href="contador-de-celulas-online.html">Contador de células en línea</a><span>Se prueba en el navegador, también en Mac y en el móvil. Con un reto: tú contra el programa.</span></li>
 <li><a href="contar-celulas-camara-de-neubauer.html">Contar células en cámara de Neubauer o Bürker</a><span>De la foto a células/mL y viabilidad con azul tripán.</span></li>
+<li><a href="medir-particulas-d50.html">Medir partículas y gotas</a><span>D10, D50 y D90 a partir de una imagen, en número y en volumen.</span></li>
 <li><a href="abrir-archivos-czi-lif-nd2.html">Abrir archivos CZI, LIF, ND2 y OIB</a><span>Los archivos de los microscopios ZEISS, Leica, Nikon y Olympus en un PC sin sus programas.</span></li>
 <li><a href="software-analisis-imagenes-microscopio.html">Encontrar la función adecuada</a><span>Qué quieres hacer y dónde está en Metriqa.</span></li>
 <li><a href="precision.html">¿Qué precisión tiene?</a><span>Resultados con imágenes públicas ya analizadas por personas.</span></li>

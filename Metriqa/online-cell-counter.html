@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free online cell counter: cells, colonies, nuclei, droplets</title>
+<meta name="description" content="Count cells, colonies, nuclei and droplets from a photo in your browser, on Mac, Windows or phone. Viability, cells/mL, CFU/mL, sizes. The photo stays on your device.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/compteur-de-cellules-en-ligne.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/online-cell-counter.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free online cell counter">
+<meta property="og:description" content="Count cells, colonies, nuclei and droplets from a photo in your browser, on Mac, Windows or phone. Viability, cells/mL, CFU/mL, sizes. The photo stays on your device.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="js/counter.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free online cell counter", "url": "https://cammello98.github.io/Metriqa/online-cell-counter.html", "operatingSystem": "Any", "applicationCategory": "EducationalApplication", "browserRequirements": "JavaScript", "inLanguage": "en", "author": {"@type": "Person", "name": "Lorenzo Fiorentini"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Languages">
+<a href="online-cell-counter.html" lang="en" hreflang="en" aria-current=page>English</a>
+<a href="it/contacellule-online.html" lang="it" hreflang="it">Italiano</a>
+<a href="es/contador-de-celulas-online.html" lang="es" hreflang="es">Español</a>
+<a href="fr/compteur-de-cellules-en-ligne.html" lang="fr" hreflang="fr">Français</a>
+<a href="de/zellzaehler-online.html" lang="de" hreflang="de">Deutsch</a>
+<a href="pt/contador-de-celulas-online.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="zh/online-cell-counter.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Free online cell counter</h1>
+<p class=lead>Choose an example or open your own photo. The count, the outlines and the sizes appear here, on a Mac or a phone too, with nothing to install.</p>
+<section class="cc" id="cc" data-img="img/samples/">
+<div class="top"><div class="seg" role="group" aria-label="What to count">
+<button type="button" data-mode="chamber">Cells in a chamber</button>
+<button type="button" data-mode="colonies">Colonies</button>
+<button type="button" data-mode="nuclei">Nuclei</button>
+<button type="button" data-mode="drops">Droplets</button>
+</div>
+<label class="file"><input type="file" id="cc-file" accept="image/*">Open your photo</label>
+<button type="button" id="cc-go" class=go>Challenge: you count</button>
+</div>
+<div class="work">
+<div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Picture with the outlines of the objects found"></canvas></div>
+<p class="hint" aria-live="polite"></p></div>
+<div class="right">
+<div class="normal">
+<p class="total" aria-live="polite"><span class="big">–</span> <span class="what"></span></p>
+<dl class="rows"></dl>
+<div class="histo"></div>
+<div class="seg small" role="group" aria-label="What a click does">
+<button type="button" data-tool="fix">Add or remove</button>
+<button type="button" data-tool="flip" data-for="chamber">Live or dead</button>
+<button type="button" data-tool="area">Choose the area</button>
+</div>
+<label class="slide">Sensitivity <output id="cc-sens-v">0</output><input type="range" id="cc-sens" min="-100" max="100" step="5" value="0"></label>
+<label class="slide">Smallest diameter <output id="cc-min-v"></output><input type="range" id="cc-min" min="0" max="60" step="1" value="0"></label>
+<label class="box"><input type="checkbox" id="cc-touch">Separate touching objects</label>
+<label class="box"><input type="checkbox" id="cc-show" checked>Show the outlines</label>
+<div class="fields">
+<label data-for="chamber">Counted area (mm²)<input id="cc-area" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber">Chamber depth (mm)<select id="cc-depth"><option value="0.1">0.1</option><option value="0.2">0.2</option></select></label>
+<label data-for="colonies">Volume plated (mL)<input id="cc-volume" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies">Dilution factor<input id="cc-dilution" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies nuclei drops">Pixel size (µm)<input id="cc-pixel" inputmode="decimal" autocomplete="off"></label>
+</div>
+<details><summary>Settings</summary>
+<label>Objects<select id="cc-kind"><option value="0">Automatic</option><option value="1">Lighter than the background</option><option value="-1">Darker than the background</option></select></label>
+<label class="box"><input type="checkbox" id="cc-lines">Ignore the grid lines</label>
+<label class="box" data-for="chamber"><input type="checkbox" id="cc-stain">Live and dead cells (trypan blue)</label>
+<label class="box"><input type="checkbox" id="cc-border">Leave out objects on the edge</label>
+</details>
+<div class="acts"><button type="button" id="cc-undo">Undo</button><button type="button" id="cc-reset">Start again</button><button type="button" id="cc-png">Save picture</button><button type="button" id="cc-csv">Save table (CSV)</button></div>
+</div>
+<div class="challenge" hidden>
+<h2>How good is your eye?</h2>
+<p>Click every cell, blue ones too. The clock starts at the first click. A second click on a dot removes it.</p>
+<p class="total"><span class="mine big">0</span> cells clicked</p>
+<div class="verdict" aria-live="polite"></div>
+<div class="acts"><button type="button" id="cc-done" class=main>I'm done</button><button type="button" id="cc-new">New picture</button><button type="button" id="cc-link">Copy the link</button></div>
+</div>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Counting…", "failed": "The example did not load. Try to reload the page.", "bad_file": "This browser cannot open this file. Use a JPG or PNG. TIFF, CZI, LIF and ND2 files open in Metriqa for Windows.", "nothing": "Nothing found. Raise the sensitivity, or say in the settings if the objects are lighter or darker than the background.", "n_chamber": "cells", "n_colonies": "colonies", "n_nuclei": "nuclei", "n_drops": "droplets", "viability": "Viability", "livedead": "Live / dead", "permL": "Cells per mL", "need_area": "write the counted area", "cfu": "CFU per mL", "need_volume": "write the volume", "diameter": "Mean diameter", "histo": "How many objects for each diameter", "cls": "class", "live": "live", "dead": "dead", "auto": "automatic", "h_fix": "Something wrong? Click an object to remove it, or an empty spot to add one.", "h_flip": "Click a cell to change it from live to dead, or back.", "h_area": "Drag on the picture to draw the area to count.", "h_plate": "Only the inside of the circle is counted. Drag on the picture to draw a new one, just inside the rim of the plate.", "c_hint": "Click every cell you see.", "c_hint_end": "Try again with a new picture, or send the link to a friend.", "c_orange": "The cells you missed are circled in orange.", "c_you": "You", "c_true": "Really there", "c_auto": "The counter", "c_perfect": "Perfect count: none missed, none extra.", "c_miss": "Missed: {a}. Extra clicks: {b}.", "copied": "Link copied", "c_link": "Link to this picture"}</script>
+</section>
+<noscript><p>The counter needs JavaScript. You can still read the guides below.</p></noscript>
+<p class="note">Your photo stays on your device: it is not sent anywhere.</p>
+<h2>Things to try</h2>
+<ul>
+<li><b>Cells in a chamber</b>: the grid lines cross the cells, yet they are not counted. Blue cells are dead, so viability is worked out by itself.</li>
+<li><b>Nuclei</b>: turn off “Separate touching objects” and see how many are lost. The picture has 140: the ones that overlap are the hard part.</li>
+<li><b>Droplets</b>: move the smallest diameter and watch how D50 changes.</li>
+<li><b>Challenge</b>: count by hand and compare your time with that of the counter.</li>
+</ul>
+<h2>With your own photo</h2>
+<ul>
+<li>A sharp photo with even light works best. You can also drag it onto the picture or paste it.</li>
+<li>For colonies, place the circle just inside the rim of the plate: reflections on the rim would be counted.</li>
+<li>For cells per mL write the area you counted. With the pixel size, diameters are in µm.</li>
+<li>Always look at the outlines before using the number. If you correct something with a click, the count follows.</li>
+</ul>
+<h2>For teachers</h2>
+<p>In the challenge press “Copy the link”: everyone who opens it gets the same picture, with a known number of cells. It is a quick way to see how much two people counting the same field differ.</p>
+<h2>What it does</h2>
+<p>It takes away the uneven background, finds the threshold with Otsu's method, fills the rings, separates touching objects with a watershed on the distances and measures each one. Photos larger than 1300 pixels are reduced first. The four examples and the pictures of the challenge are drawn by a computer, so the right number is known.</p>
+<p>It is a small tool for trying and teaching. Hair, bubbles, dirt and very crowded fields can fool it.</p>
+<h2>The full program</h2>
+<p>Metriqa has 31 ready-made counts, opens TIFF stacks and the files of ZEISS, Leica, Nikon and Olympus microscopes, recognises the grid of the chamber, shows z-stacks in 3-D and exports to Excel. It runs on Windows 10 and 11: there is no Mac version, so on a Mac this page is the way to try it.</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Get Metriqa from the Microsoft Store</a></p>
+<p class=note>Windows 10 and 11. Free to download, with an optional Pro part.</p>
+<h2>Other guides</h2>
+<ul class="guides">
+<li><a href="count-cells-hemocytometer.html">Count cells in a hemocytometer</a><span>From the photo to cells/mL and viability with trypan blue.</span></li>
+<li><a href="count-colonies-plate.html">Count colonies on a plate</a><span>From the photo to CFU/mL, with volume plated and dilution.</span></li>
+<li><a href="measure-particle-size-d50.html">Measure particle and droplet size</a><span>D10, D50 and D90 from a picture, by number and by volume.</span></li>
+<li><a href="open-czi-lif-nd2-files.html">Open CZI, LIF, ND2 and OIB files</a><span>The files of ZEISS, Leica, Nikon and Olympus microscopes, on a PC without their programs.</span></li>
+<li><a href="microscope-image-analysis-software.html">Find the right function</a><span>What you want to do, and where it is in Metriqa.</span></li>
+<li><a href="accuracy.html">How accurate is it?</a><span>Results on public images already analysed by people.</span></li>
+</ul>
+<script src="js/count.js" defer></script>
+<script src="js/counter.js" defer></script>
+</main>
+<footer><div class="wrap">
+<p>Research use only. Not for diagnostic procedures.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

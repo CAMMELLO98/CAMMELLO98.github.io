@@ -44,6 +44,16 @@
 <h2>El cálculo</h2>
 <p class=formula>células/mL = células contadas ÷ (área en mm² × profundidad en mm) × 1000 × factor de dilución</p>
 <p>La profundidad es de 0,1 mm en las cámaras de Bürker, Neubauer mejorada y Thoma, y de 0,2 mm en la Fuchs-Rosenthal y la Malassez. Un cuadrado grande de 1 mm² con 0,1 mm de profundidad contiene 0,1 µL: de ahí viene el habitual «× 10 000». Si mezclas suspensión y azul tripán 1:1, el factor de dilución es 2.</p>
+<h2>Calculadora: células por mL</h2>
+<form class="calc" data-kind="cells">
+<label>Células contadas<input name="n" value="88" inputmode="decimal" autocomplete="off"></label>
+<label>Cuadrados grandes contados (1 mm² cada uno)<input name="s" value="4" inputmode="decimal" autocomplete="off"></label>
+<label>Profundidad de la cámara (mm)<select name="d"><option>0,1</option><option>0,2</option></select></label>
+<label>Factor de dilución<input name="f" value="2" inputmode="decimal" autocomplete="off"></label>
+<p>Células por mL<output>–</output></p>
+</form>
+<p class="note">¿Tienes una foto? <a href="contador-de-celulas-online.html#chamber">Cuéntala en el navegador</a>, también desde un Mac o un móvil.</p>
+<script src="../js/calc.js" defer></script>
 <h2>Ejemplo paso a paso</h2>
 <p>La imagen es la cámara de Bürker incluida en el programa. Está generada por ordenador, así que se conoce la respuesta correcta: 88 células, 70 viables y 18 no viables.</p>
 <ol class="steps">
@@ -76,7 +86,9 @@
 </ul>
 <h2>Otras guías</h2>
 <ul class="guides">
+<li><a href="contador-de-celulas-online.html">Contador de células en línea</a><span>Se prueba en el navegador, también en Mac y en el móvil. Con un reto: tú contra el programa.</span></li>
 <li><a href="contar-colonias-placa.html">Contar colonias en placa</a><span>De la foto a UFC/mL, con volumen sembrado y dilución.</span></li>
+<li><a href="medir-particulas-d50.html">Medir partículas y gotas</a><span>D10, D50 y D90 a partir de una imagen, en número y en volumen.</span></li>
 <li><a href="abrir-archivos-czi-lif-nd2.html">Abrir archivos CZI, LIF, ND2 y OIB</a><span>Los archivos de los microscopios ZEISS, Leica, Nikon y Olympus en un PC sin sus programas.</span></li>
 <li><a href="software-analisis-imagenes-microscopio.html">Encontrar la función adecuada</a><span>Qué quieres hacer y dónde está en Metriqa.</span></li>
 <li><a href="precision.html">¿Qué precisión tiene?</a><span>Resultados con imágenes públicas ya analizadas por personas.</span></li>

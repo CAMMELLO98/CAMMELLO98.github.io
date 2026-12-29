@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particle and droplet size from an image: D10, D50, D90</title>
+<meta name="description" content="How to measure particles or droplets in a microscope image and get D10, D50 and D90 by number and by volume: what they mean, a worked example and the usual mistakes.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/misurare-particelle-d50.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/medir-particulas-d50.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/mesurer-taille-particules-d50.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/partikelgroesse-messen-d50.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/medir-particulas-d50.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to measure particle and droplet size from a microscope image">
+<meta property="og:description" content="How to measure particles or droplets in a microscope image and get D10, D50 and D90 by number and by volume: what they mean, a worked example and the usual mistakes.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Languages">
+<a href="measure-particle-size-d50.html" lang="en" hreflang="en" aria-current=page>English</a>
+<a href="it/misurare-particelle-d50.html" lang="it" hreflang="it">Italiano</a>
+<a href="es/medir-particulas-d50.html" lang="es" hreflang="es">Español</a>
+<a href="fr/mesurer-taille-particules-d50.html" lang="fr" hreflang="fr">Français</a>
+<a href="de/partikelgroesse-messen-d50.html" lang="de" hreflang="de">Deutsch</a>
+<a href="pt/medir-particulas-d50.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="zh/measure-particle-size-d50.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>How to measure particle and droplet size from a microscope image</h1>
+<p class=lead>From the outlines of the objects Metriqa works out their diameters and the size distribution. First what the numbers mean, then an example.</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Get Metriqa from the Microsoft Store</a></p>
+<p class=note>Windows 10 and 11. Everything in this example is free.</p>
+<h2>What D10, D50 and D90 mean</h2>
+<p>Each object gets the diameter of the circle with the same area. D50 is the size that half of the objects do not exceed; D10 and D90 mark the smallest tenth and the largest tenth.</p>
+<p class=formula>equivalent diameter = 2 × √(area ÷ π)</p>
+<p>By number every droplet counts the same. By volume a droplet twice as wide counts eight times as much, so the volume D50 is always larger when sizes differ. Always write which one you used.</p>
+<a class="try" href="online-cell-counter.html#drops"><b>Try it now in your browser: free online cell counter</b><span>On Mac, Linux, tablets and phones too. Nothing to install.</span></a>
+<h2>Example, step by step</h2>
+<p>The image is the emulsion included in the program. It is drawn by a computer, so its true D50 is known: 8.2 µm by number.</p>
+<ol class="steps">
+<li>In <b>Image</b> press <b>Open images…</b> and choose your photo. To follow this example choose <b>Samples</b> › <b>Emulsion droplets</b>.
+</li>
+<li>With your own photo choose <b>Emulsion droplets</b> when asked what it shows, and check <b>Pixel size</b>. If the photo has a scale bar, use it to calibrate: every diameter depends on it.
+</li>
+<li>In <b>Count</b> look at the outlines on the picture. If something is missing or extra, move <b>Sensitivity</b> or correct it by hand.
+</li>
+<li>In <b>Results</b> › <b>Objects and plots</b> choose the plot <b>Cumulative distribution</b>. The dotted lines are at 10, 50 and 90 %.
+<figure><a href="img/en/06_distribution.webp"><img src="img/en/06_distribution.webp" width="1280" height="720" alt="Metriqa: table of the droplets and cumulative distribution by number and by volume" loading=lazy></a></figure>
+</li>
+<li>In <b>Results</b> export the table to Excel or CSV. The methods paragraph is already written, ready to be adapted.
+</li>
+</ol>
+<h2>The result</h2>
+<div class="scroll"><table><thead><tr><th></th><th>D10</th><th>D50</th><th>D90</th></tr></thead><tbody>
+<tr><td>By number</td><td>5.1 µm</td><td>8.2 µm</td><td>12.7 µm</td></tr>
+<tr><td>By volume</td><td>7.4 µm</td><td>11.4 µm</td><td>18.3 µm</td></tr>
+</tbody></table></div>
+<p>The number D50 is 8.2 µm, like the true one. The volume D50 of the same droplets is 11.4 µm: neither is wrong, they answer two different questions.</p>
+<h2>For a count you can trust</h2>
+<ul>
+<li>An object less than about 10 pixels wide is measured badly: one pixel more or less already changes the diameter by 10 %. Use a stronger objective.</li>
+<li>Measure enough objects. The summary of the results says how many are needed for a D50 within ±5 %.</li>
+<li>Laser diffraction gives sizes by volume: compare them with the volume D50, not with the number one.</li>
+<li>Leave out the objects cut by the edge of the picture, and take several fields, not only the prettiest one.</li>
+</ul>
+<h2>Other guides</h2>
+<ul class="guides">
+<li><a href="online-cell-counter.html">Online cell counter</a><span>Try it in the browser, on a Mac or a phone too. With a challenge: you against the program.</span></li>
+<li><a href="count-cells-hemocytometer.html">Count cells in a hemocytometer</a><span>From the photo to cells/mL and viability with trypan blue.</span></li>
+<li><a href="count-colonies-plate.html">Count colonies on a plate</a><span>From the photo to CFU/mL, with volume plated and dilution.</span></li>
+<li><a href="open-czi-lif-nd2-files.html">Open CZI, LIF, ND2 and OIB files</a><span>The files of ZEISS, Leica, Nikon and Olympus microscopes, on a PC without their programs.</span></li>
+<li><a href="microscope-image-analysis-software.html">Find the right function</a><span>What you want to do, and where it is in Metriqa.</span></li>
+<li><a href="accuracy.html">How accurate is it?</a><span>Results on public images already analysed by people.</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>Research use only. Not for diagnostic procedures.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

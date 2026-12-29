@@ -44,6 +44,15 @@
 <h2>O cálculo</h2>
 <p class=formula>UFC/mL = colônias ÷ volume plaqueado em mL × fator de diluição</p>
 <p>A diluição é escrita como fator: para uma diluição 10⁻⁴ é 10.000. Com 120 colônias de 0,1 mL dessa diluição, 120 ÷ 0,1 × 10.000 = 1,2 × 10⁷ UFC/mL.</p>
+<h2>Calculadora: UFC por mL</h2>
+<form class="calc" data-kind="cfu">
+<label>Colônias contadas<input name="n" value="120" inputmode="decimal" autocomplete="off"></label>
+<label>Volume semeado (mL)<input name="v" value="0,1" inputmode="decimal" autocomplete="off"></label>
+<label>Diluição do tubo semeado: 1 para<input name="f" value="10000" inputmode="decimal" autocomplete="off"></label>
+<p>UFC por mL<output>–</output></p>
+</form>
+<p class="note">Tem uma foto? <a href="contador-de-celulas-online.html#colonies">Conte no navegador</a>, também no Mac ou no celular.</p>
+<script src="../js/calc.js" defer></script>
 <h2>Exemplo passo a passo</h2>
 <p>A imagem é a placa incluída no programa. Ela é gerada por computador, então a resposta certa é conhecida: 120 colônias.</p>
 <ol class="steps">
@@ -74,7 +83,9 @@
 </ul>
 <h2>Outros guias</h2>
 <ul class="guides">
+<li><a href="contador-de-celulas-online.html">Contador de células online</a><span>Para experimentar no navegador, também no Mac e no celular. Com um desafio: você contra o programa.</span></li>
 <li><a href="contar-celulas-camara-de-neubauer.html">Contar células na câmara de Neubauer ou Bürker</a><span>Da foto a células/mL e viabilidade com azul de tripano.</span></li>
+<li><a href="medir-particulas-d50.html">Medir partículas e gotas</a><span>D10, D50 e D90 a partir de uma imagem, em número e em volume.</span></li>
 <li><a href="abrir-arquivos-czi-lif-nd2.html">Abrir arquivos CZI, LIF, ND2 e OIB</a><span>Os arquivos dos microscópios ZEISS, Leica, Nikon e Olympus em um PC sem os programas deles.</span></li>
 <li><a href="software-analise-imagens-microscopio.html">Encontrar a função certa</a><span>O que você quer fazer e onde fica no Metriqa.</span></li>
 <li><a href="precisao.html">Qual é a precisão?</a><span>Resultados em imagens públicas já analisadas por pessoas.</span></li>

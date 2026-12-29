@@ -44,6 +44,15 @@
 <h2>Il calcolo</h2>
 <p class=formula>UFC/mL = colonie ÷ volume piastrato in mL × fattore di diluizione</p>
 <p>La diluizione si scrive come fattore: per una diluizione 10⁻⁴ è 10.000. Con 120 colonie da 0,1 mL di quella diluizione, 120 ÷ 0,1 × 10.000 = 1,2 × 10⁷ UFC/mL.</p>
+<h2>Calcolatore: UFC per mL</h2>
+<form class="calc" data-kind="cfu">
+<label>Colonie contate<input name="n" value="120" inputmode="decimal" autocomplete="off"></label>
+<label>Volume piastrato (mL)<input name="v" value="0,1" inputmode="decimal" autocomplete="off"></label>
+<label>Diluizione della provetta piastrata: 1 a<input name="f" value="10000" inputmode="decimal" autocomplete="off"></label>
+<p>UFC per mL<output>–</output></p>
+</form>
+<p class="note">Hai una foto? <a href="contacellule-online.html#colonies">Contala nel browser</a>, anche da Mac o da telefono.</p>
+<script src="../js/calc.js" defer></script>
 <h2>Esempio passo per passo</h2>
 <p>L'immagine è la piastra inclusa nel programma. È generata al computer, quindi la risposta giusta si conosce: 120 colonie.</p>
 <ol class="steps">
@@ -74,7 +83,9 @@
 </ul>
 <h2>Altre guide</h2>
 <ul class="guides">
+<li><a href="contacellule-online.html">Contacellule online</a><span>Si prova nel browser, anche su Mac e telefono. Con una sfida: tu contro il programma.</span></li>
 <li><a href="contare-cellule-camera-di-burker.html">Contare le cellule in camera di Bürker</a><span>Dalla foto a cellule/mL e vitalità con il trypan blue.</span></li>
+<li><a href="misurare-particelle-d50.html">Misurare particelle e gocce</a><span>D10, D50 e D90 da un'immagine, in numero e in volume.</span></li>
 <li><a href="aprire-file-czi-lif-nd2.html">Aprire file CZI, LIF, ND2 e OIB</a><span>I file dei microscopi ZEISS, Leica, Nikon e Olympus su un PC senza i loro programmi.</span></li>
 <li><a href="software-analisi-immagini-microscopio.html">Trovare la funzione giusta</a><span>Che cosa vuoi fare e dove si trova in Metriqa.</span></li>
 <li><a href="precisione.html">Quanto è preciso?</a><span>I risultati su immagini pubbliche già analizzate da persone.</span></li>

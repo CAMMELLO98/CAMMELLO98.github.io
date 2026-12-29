@@ -44,6 +44,16 @@
 <h2>Die Berechnung</h2>
 <p class=formula>Zellen/mL = gezählte Zellen ÷ (Fläche in mm² × Tiefe in mm) × 1000 × Verdünnungsfaktor</p>
 <p>Die Tiefe beträgt 0,1 mm bei den Kammern nach Bürker, Neubauer improved und Thoma, 0,2 mm bei Fuchs-Rosenthal und Malassez. Ein Großquadrat von 1 mm² mit 0,1 mm Tiefe fasst 0,1 µL: Daher kommt das übliche „× 10.000“. Werden Suspension und Trypanblau 1:1 gemischt, ist der Verdünnungsfaktor 2.</p>
+<h2>Rechner: Zellen pro mL</h2>
+<form class="calc" data-kind="cells">
+<label>Gezählte Zellen<input name="n" value="88" inputmode="decimal" autocomplete="off"></label>
+<label>Gezählte Großquadrate (je 1 mm²)<input name="s" value="4" inputmode="decimal" autocomplete="off"></label>
+<label>Kammertiefe (mm)<select name="d"><option>0,1</option><option>0,2</option></select></label>
+<label>Verdünnungsfaktor<input name="f" value="2" inputmode="decimal" autocomplete="off"></label>
+<p>Zellen pro mL<output>–</output></p>
+</form>
+<p class="note">Sie haben ein Foto? <a href="zellzaehler-online.html#chamber">Zählen Sie es im Browser</a>, auch auf dem Mac oder dem Handy.</p>
+<script src="../js/calc.js" defer></script>
 <h2>Beispiel Schritt für Schritt</h2>
 <p>Das Bild ist die Bürker-Kammer, die im Programm enthalten ist. Es ist am Computer erzeugt, die richtige Antwort ist also bekannt: 88 Zellen, 70 lebensfähig und 18 nicht lebensfähig.</p>
 <ol class="steps">
@@ -76,7 +86,9 @@
 </ul>
 <h2>Weitere Anleitungen</h2>
 <ul class="guides">
+<li><a href="zellzaehler-online.html">Zellzähler online</a><span>Direkt im Browser, auch auf Mac und Handy. Mit einer Aufgabe: Sie gegen das Programm.</span></li>
 <li><a href="kolonien-zaehlen-platte.html">Kolonien auf der Platte zählen</a><span>Vom Foto zu KBE/mL, mit ausplattiertem Volumen und Verdünnung.</span></li>
+<li><a href="partikelgroesse-messen-d50.html">Partikel und Tropfen messen</a><span>D10, D50 und D90 aus einem Bild, nach Anzahl und nach Volumen.</span></li>
 <li><a href="czi-lif-nd2-dateien-oeffnen.html">CZI-, LIF-, ND2- und OIB-Dateien öffnen</a><span>Dateien von ZEISS-, Leica-, Nikon- und Olympus-Mikroskopen auf einem PC ohne deren Programme.</span></li>
 <li><a href="software-mikroskopbilder-auswerten.html">Die richtige Funktion finden</a><span>Was Sie tun möchten und wo es in Metriqa steht.</span></li>
 <li><a href="genauigkeit.html">Wie genau ist es?</a><span>Ergebnisse mit öffentlichen Bildern, die schon von Menschen ausgewertet wurden.</span></li>

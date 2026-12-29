@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamaño de partículas y gotas en una imagen: D10, D50, D90</title>
+<meta name="description" content="Cómo medir partículas o gotas en una imagen de microscopio y obtener D10, D50 y D90 en número y en volumen: qué significan, un ejemplo resuelto y los errores habituales.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/es/medir-particulas-d50.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/misurare-particelle-d50.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/medir-particulas-d50.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/mesurer-taille-particules-d50.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/partikelgroesse-messen-d50.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/medir-particulas-d50.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/measure-particle-size-d50.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/measure-particle-size-d50.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cómo medir partículas y gotas en una imagen de microscopio">
+<meta property="og:description" content="Cómo medir partículas o gotas en una imagen de microscopio y obtener D10, D50 y D90 en número y en volumen: qué significan, un ejemplo resuelto y los errores habituales.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/es/medir-particulas-d50.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/es/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Idiomas">
+<a href="../measure-particle-size-d50.html" lang="en" hreflang="en">English</a>
+<a href="../it/misurare-particelle-d50.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/medir-particulas-d50.html" lang="es" hreflang="es" aria-current=page>Español</a>
+<a href="../fr/mesurer-taille-particules-d50.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/partikelgroesse-messen-d50.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/medir-particulas-d50.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/measure-particle-size-d50.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Cómo medir partículas y gotas en una imagen de microscopio</h1>
+<p class=lead>A partir de los contornos de los objetos, Metriqa calcula los diámetros y la distribución de tamaños. Primero qué significan los números, después un ejemplo.</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-es">Descargar Metriqa de Microsoft Store</a></p>
+<p class=note>Windows 10 y 11. Todo lo que aparece en este ejemplo es gratis.</p>
+<h2>Qué significan D10, D50 y D90</h2>
+<p>A cada objeto se le da el diámetro del círculo con la misma área. El D50 es el tamaño que la mitad de los objetos no supera; D10 y D90 marcan la décima parte más pequeña y la más grande.</p>
+<p class=formula>diámetro equivalente = 2 × √(área ÷ π)</p>
+<p>En número, cada gota cuenta igual. En volumen, una gota el doble de ancha cuenta ocho veces más, así que el D50 en volumen siempre es mayor cuando los tamaños son distintos. Escribe siempre cuál has usado.</p>
+<a class="try" href="contador-de-celulas-online.html#drops"><b>Pruébalo ya en el navegador: contador de células en línea gratis</b><span>También en Mac, Linux, tableta y móvil. No hay nada que instalar.</span></a>
+<h2>Ejemplo paso a paso</h2>
+<p>La imagen es la emulsión incluida en el programa. Está dibujada por ordenador, así que se conoce su D50 verdadero: 8,2 µm en número.</p>
+<ol class="steps">
+<li>En <b>Imagen</b> pulsa <b>Abrir imágenes…</b> y elige tu foto. Para seguir este ejemplo elige <b>Ejemplos</b> › <b>Gotas de emulsión</b>.
+</li>
+<li>Con tu propia foto elige <b>Gotas de emulsión</b> cuando pregunte qué muestra, y comprueba <b>Tamaño del píxel</b>. Si la foto tiene una barra de escala, úsala para calibrar: todos los diámetros dependen de ella.
+</li>
+<li>En <b>Recuento</b> mira los contornos sobre la imagen. Si falta o sobra algo, mueve <b>Sensibilidad</b> o corrígelo a mano.
+</li>
+<li>En <b>Resultados</b> › <b>Objetos y gráficos</b> elige el gráfico <b>Distribución acumulada</b>. Las líneas de puntos están en el 10, el 50 y el 90 %.
+<figure><a href="../img/es/06_distribution.webp"><img src="../img/es/06_distribution.webp" width="1280" height="720" alt="Metriqa: tabla de las gotas y distribución acumulada en número y en volumen" loading=lazy></a></figure>
+</li>
+<li>En <b>Resultados</b> exporta la tabla a Excel o CSV. El párrafo de métodos ya está escrito, listo para adaptarlo.
+</li>
+</ol>
+<h2>El resultado</h2>
+<div class="scroll"><table><thead><tr><th></th><th>D10</th><th>D50</th><th>D90</th></tr></thead><tbody>
+<tr><td>En número</td><td>5,1 µm</td><td>8,2 µm</td><td>12,7 µm</td></tr>
+<tr><td>En volumen</td><td>7,4 µm</td><td>11,4 µm</td><td>18,3 µm</td></tr>
+</tbody></table></div>
+<p>El D50 en número es 8,2 µm, como el verdadero. El D50 en volumen de las mismas gotas es 11,4 µm: ninguno es incorrecto, responden a dos preguntas distintas.</p>
+<h2>Para un recuento fiable</h2>
+<ul>
+<li>Un objeto de menos de unos 10 píxeles de ancho se mide mal: un píxel más o menos ya cambia el diámetro un 10 %. Usa un objetivo de más aumento.</li>
+<li>Mide suficientes objetos. El resumen de los resultados dice cuántos hacen falta para un D50 dentro de ±5 %.</li>
+<li>La difracción láser da los tamaños en volumen: compáralos con el D50 en volumen, no con el de número.</li>
+<li>Excluye los objetos cortados por el borde de la imagen y toma varios campos, no solo el más bonito.</li>
+</ul>
+<h2>Otras guías</h2>
+<ul class="guides">
+<li><a href="contador-de-celulas-online.html">Contador de células en línea</a><span>Se prueba en el navegador, también en Mac y en el móvil. Con un reto: tú contra el programa.</span></li>
+<li><a href="contar-celulas-camara-de-neubauer.html">Contar células en cámara de Neubauer o Bürker</a><span>De la foto a células/mL y viabilidad con azul tripán.</span></li>
+<li><a href="contar-colonias-placa.html">Contar colonias en placa</a><span>De la foto a UFC/mL, con volumen sembrado y dilución.</span></li>
+<li><a href="abrir-archivos-czi-lif-nd2.html">Abrir archivos CZI, LIF, ND2 y OIB</a><span>Los archivos de los microscopios ZEISS, Leica, Nikon y Olympus en un PC sin sus programas.</span></li>
+<li><a href="software-analisis-imagenes-microscopio.html">Encontrar la función adecuada</a><span>Qué quieres hacer y dónde está en Metriqa.</span></li>
+<li><a href="precision.html">¿Qué precisión tiene?</a><span>Resultados con imágenes públicas ya analizadas por personas.</span></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p>Solo para uso en investigación. No apto para procedimientos de diagnóstico.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-es">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

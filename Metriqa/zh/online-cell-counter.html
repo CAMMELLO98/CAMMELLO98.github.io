@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费在线细胞计数器：细胞、菌落、细胞核、液滴</title>
+<meta name="description" content="在浏览器中对照片里的细胞、菌落、细胞核和液滴计数，支持 Mac、Windows 和手机。给出存活率、细胞数/mL、CFU/mL 和尺寸。照片只留在您的设备上。">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/zh/online-cell-counter.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/compteur-de-cellules-en-ligne.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/online-cell-counter.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="免费在线细胞计数器">
+<meta property="og:description" content="在浏览器中对照片里的细胞、菌落、细胞核和液滴计数，支持 Mac、Windows 和手机。给出存活率、细胞数/mL、CFU/mL 和尺寸。照片只留在您的设备上。">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/zh/online-cell-counter.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../js/counter.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "免费在线细胞计数器", "url": "https://cammello98.github.io/Metriqa/zh/online-cell-counter.html", "operatingSystem": "Any", "applicationCategory": "EducationalApplication", "browserRequirements": "JavaScript", "inLanguage": "zh-Hans", "author": {"@type": "Person", "name": "Lorenzo Fiorentini"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="语言">
+<a href="../online-cell-counter.html" lang="en" hreflang="en">English</a>
+<a href="../it/contacellule-online.html" lang="it" hreflang="it">Italiano</a>
+<a href="../es/contador-de-celulas-online.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/compteur-de-cellules-en-ligne.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/zellzaehler-online.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/contador-de-celulas-online.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/online-cell-counter.html" lang="zh-Hans" hreflang="zh-Hans" aria-current=page>中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>免费在线细胞计数器</h1>
+<p class=lead>选择一个示例，或打开您自己的照片。数量、轮廓和尺寸直接显示在这里，Mac 和手机也能用，无需安装。</p>
+<section class="cc" id="cc" data-img="../img/samples/">
+<div class="top"><div class="seg" role="group" aria-label="计数对象">
+<button type="button" data-mode="chamber">计数板中的细胞</button>
+<button type="button" data-mode="colonies">菌落</button>
+<button type="button" data-mode="nuclei">细胞核</button>
+<button type="button" data-mode="drops">液滴</button>
+</div>
+<label class="file"><input type="file" id="cc-file" accept="image/*">打开您的照片</label>
+<button type="button" id="cc-go" class=go>挑战：您来数</button>
+</div>
+<div class="work">
+<div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="带有所找到对象轮廓的图像"></canvas></div>
+<p class="hint" aria-live="polite"></p></div>
+<div class="right">
+<div class="normal">
+<p class="total" aria-live="polite"><span class="big">–</span> <span class="what"></span></p>
+<dl class="rows"></dl>
+<div class="histo"></div>
+<div class="seg small" role="group" aria-label="点击的作用">
+<button type="button" data-tool="fix">添加或移除</button>
+<button type="button" data-tool="flip" data-for="chamber">活或死</button>
+<button type="button" data-tool="area">选择区域</button>
+</div>
+<label class="slide">灵敏度 <output id="cc-sens-v">0</output><input type="range" id="cc-sens" min="-100" max="100" step="5" value="0"></label>
+<label class="slide">最小直径 <output id="cc-min-v"></output><input type="range" id="cc-min" min="0" max="60" step="1" value="0"></label>
+<label class="box"><input type="checkbox" id="cc-touch">分开相互接触的对象</label>
+<label class="box"><input type="checkbox" id="cc-show" checked>显示轮廓</label>
+<div class="fields">
+<label data-for="chamber">计数面积（mm²）<input id="cc-area" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber">计数板深度（mm）<select id="cc-depth"><option value="0.1">0.1</option><option value="0.2">0.2</option></select></label>
+<label data-for="colonies">涂布体积（mL）<input id="cc-volume" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies">稀释倍数<input id="cc-dilution" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies nuclei drops">像素尺寸（µm）<input id="cc-pixel" inputmode="decimal" autocomplete="off"></label>
+</div>
+<details><summary>设置</summary>
+<label>对象<select id="cc-kind"><option value="0">自动</option><option value="1">比背景亮</option><option value="-1">比背景暗</option></select></label>
+<label class="box"><input type="checkbox" id="cc-lines">忽略网格线</label>
+<label class="box" data-for="chamber"><input type="checkbox" id="cc-stain">活细胞与死细胞（台盼蓝）</label>
+<label class="box"><input type="checkbox" id="cc-border">排除边缘上的对象</label>
+</details>
+<div class="acts"><button type="button" id="cc-undo">撤销</button><button type="button" id="cc-reset">重新开始</button><button type="button" id="cc-png">保存图像</button><button type="button" id="cc-csv">保存表格（CSV）</button></div>
+</div>
+<div class="challenge" hidden>
+<h2>您的眼力如何？</h2>
+<p>点击每一个细胞，蓝色的也要点。第一次点击时开始计时。再次点击某个点可将其移除。</p>
+<p class="total"><span class="mine big">0</span> 个已点击的细胞</p>
+<div class="verdict" aria-live="polite"></div>
+<div class="acts"><button type="button" id="cc-done" class=main>数完了</button><button type="button" id="cc-new">换一张图</button><button type="button" id="cc-link">复制链接</button></div>
+</div>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "正在计数…", "failed": "示例未能加载，请重新加载页面。", "bad_file": "此浏览器无法打开该文件。请使用 JPG 或 PNG。TIFF、CZI、LIF 和 ND2 文件可用 Windows 版 Metriqa 打开。", "nothing": "没有找到对象。请提高灵敏度，或在设置中说明对象比背景亮还是暗。", "n_chamber": "个细胞", "n_colonies": "个菌落", "n_nuclei": "个细胞核", "n_drops": "个液滴", "viability": "存活率", "livedead": "活 / 死", "permL": "每 mL 细胞数", "need_area": "请填写计数面积", "cfu": "每 mL CFU", "need_volume": "请填写体积", "diameter": "平均直径", "histo": "各直径的对象数量", "cls": "类别", "live": "活", "dead": "死", "auto": "自动", "h_fix": "有误？点击对象可将其移除，点击空白处可添加一个。", "h_flip": "点击细胞可在活与死之间切换。", "h_area": "在图像上拖动，画出要计数的区域。", "h_plate": "只计算圆圈内的菌落。在图像上拖动可重新画圆，请画在培养皿边缘以内。", "c_hint": "点击您看到的每一个细胞。", "c_hint_end": "换一张图再试一次，或把链接发给朋友。", "c_orange": "漏掉的细胞已用橙色圈出。", "c_you": "您", "c_true": "实际数量", "c_auto": "计数器", "c_perfect": "完美：没有漏数，也没有多数。", "c_miss": "漏数：{a}。多点：{b}。", "copied": "链接已复制", "c_link": "此图像的链接"}</script>
+</section>
+<noscript><p>计数器需要 JavaScript。下面的指南仍可阅读。</p></noscript>
+<p class="note">您的照片只留在您的设备上，不会发送到任何地方。</p>
+<h2>可以试试</h2>
+<ul>
+<li><b>计数板中的细胞</b>：网格线穿过细胞，但不会被计入。蓝色细胞是死细胞，因此存活率会自动算出。</li>
+<li><b>细胞核</b>：取消“分开相互接触的对象”，看看会少数多少个。图中共有 140 个，重叠的细胞核最难分辨。</li>
+<li><b>液滴</b>：移动最小直径，观察 D50 如何变化。</li>
+<li><b>挑战</b>：手工计数，再把您的用时与计数器比较。</li>
+</ul>
+<h2>使用您自己的照片</h2>
+<ul>
+<li>清晰、光照均匀的照片效果最好。也可以把照片拖到图像上或直接粘贴。</li>
+<li>计数菌落时，请把圆圈放在培养皿边缘以内，否则边缘的反光也会被计入。</li>
+<li>要得到每 mL 细胞数，请填写计数面积。填写像素尺寸后，直径以 µm 显示。</li>
+<li>使用数字之前，请务必查看轮廓。点击修正后，计数会随之更新。</li>
+</ul>
+<h2>教学使用</h2>
+<p>在挑战中点击“复制链接”：打开链接的人都会看到同一张图，其细胞数是已知的。这样可以很快看出两个人数同一视野时相差多少。</p>
+<h2>它做了什么</h2>
+<p>它去除不均匀的背景，用 Otsu 方法确定阈值，填充圆环，在距离图上用分水岭分开相互接触的对象，并逐个测量。大于 1300 像素的照片会先缩小。四个示例和挑战图像都由计算机绘制，因此正确的数量是已知的。</p>
+<p>这是一个用于试用和教学的小工具。毛发、气泡、污物和非常拥挤的视野可能会使它出错。</p>
+<h2>完整程序</h2>
+<p>Metriqa 有 31 种现成的计数方案，可打开 TIFF 图像栈以及 ZEISS、Leica、Nikon 和 Olympus 显微镜的文件，识别计数板网格，以 3D 显示 z 图像栈，并导出到 Excel。它在 Windows 10 和 11 上运行，没有 Mac 版本，因此在 Mac 上可以用本页面来试用。</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">从 Microsoft Store 获取 Metriqa</a></p>
+<p class=note>适用于 Windows 10 和 11。可免费下载，Pro 部分可选。</p>
+<h2>其他指南</h2>
+<ul class="guides">
+<li><a href="count-cells-hemocytometer.html">用血球计数板计数细胞</a><span>从照片得到每毫升细胞数和台盼蓝活力。</span></li>
+<li><a href="count-colonies-plate.html">平板菌落计数</a><span>从照片得到 CFU/mL，包括接种体积和稀释倍数。</span></li>
+<li><a href="measure-particle-size-d50.html">测量颗粒和液滴的尺寸</a><span>从一张图像得到按数量和按体积的 D10、D50 和 D90。</span></li>
+<li><a href="open-czi-lif-nd2-files.html">打开 CZI、LIF、ND2 和 OIB 文件</a><span>无需厂商软件，在电脑上打开 ZEISS、Leica、Nikon 和 Olympus 显微镜的文件。</span></li>
+<li><a href="microscope-image-analysis-software.html">找到合适的功能</a><span>您想做什么，以及它在 Metriqa 中的位置。</span></li>
+<li><a href="accuracy.html">准确度如何？</a><span>在已由人工分析的公开图像上的结果。</span></li>
+</ul>
+<script src="../js/count.js" defer></script>
+<script src="../js/counter.js" defer></script>
+</main>
+<footer><div class="wrap">
+<p>仅供科研使用，不得用于诊断。</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-zh">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>

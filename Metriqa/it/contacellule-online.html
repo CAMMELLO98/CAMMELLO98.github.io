@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacellule online gratis: cellule, colonie, nuclei, gocce</title>
+<meta name="description" content="Conta cellule, colonie, nuclei e gocce da una foto nel browser, su Mac, Windows o telefono. Vitalità, cellule/mL, UFC/mL, dimensioni. La foto resta sul tuo dispositivo.">
+<link rel="canonical" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/Metriqa/es/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/Metriqa/fr/compteur-de-cellules-en-ligne.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
+<link rel="alternate" hreflang="pt-BR" href="https://cammello98.github.io/Metriqa/pt/contador-de-celulas-online.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/Metriqa/zh/online-cell-counter.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contacellule online gratuito">
+<meta property="og:description" content="Conta cellule, colonie, nuclei e gocce da una foto nel browser, su Mac, Windows o telefono. Vitalità, cellule/mL, UFC/mL, dimensioni. La foto resta sul tuo dispositivo.">
+<meta property="og:url" content="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
+<meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../js/counter.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Contacellule online gratuito", "url": "https://cammello98.github.io/Metriqa/it/contacellule-online.html", "operatingSystem": "Any", "applicationCategory": "EducationalApplication", "browserRequirements": "JavaScript", "inLanguage": "it", "author": {"@type": "Person", "name": "Lorenzo Fiorentini"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Metriqa</a>
+<nav class="langs" aria-label="Lingue">
+<a href="../online-cell-counter.html" lang="en" hreflang="en">English</a>
+<a href="../it/contacellule-online.html" lang="it" hreflang="it" aria-current=page>Italiano</a>
+<a href="../es/contador-de-celulas-online.html" lang="es" hreflang="es">Español</a>
+<a href="../fr/compteur-de-cellules-en-ligne.html" lang="fr" hreflang="fr">Français</a>
+<a href="../de/zellzaehler-online.html" lang="de" hreflang="de">Deutsch</a>
+<a href="../pt/contador-de-celulas-online.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+<a href="../zh/online-cell-counter.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+</nav>
+</div></header>
+<main class="wrap">
+<h1>Contacellule online gratuito</h1>
+<p class=lead>Scegli un esempio o apri una tua foto. Il conteggio, i contorni e le dimensioni compaiono qui, anche su Mac e telefono, senza installare nulla.</p>
+<section class="cc" id="cc" data-img="../img/samples/">
+<div class="top"><div class="seg" role="group" aria-label="Che cosa contare">
+<button type="button" data-mode="chamber">Cellule in camera</button>
+<button type="button" data-mode="colonies">Colonie</button>
+<button type="button" data-mode="nuclei">Nuclei</button>
+<button type="button" data-mode="drops">Gocce</button>
+</div>
+<label class="file"><input type="file" id="cc-file" accept="image/*">Apri la tua foto</label>
+<button type="button" id="cc-go" class=go>Sfida: conta tu</button>
+</div>
+<div class="work">
+<div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Immagine con i contorni degli oggetti trovati"></canvas></div>
+<p class="hint" aria-live="polite"></p></div>
+<div class="right">
+<div class="normal">
+<p class="total" aria-live="polite"><span class="big">–</span> <span class="what"></span></p>
+<dl class="rows"></dl>
+<div class="histo"></div>
+<div class="seg small" role="group" aria-label="Che cosa fa un clic">
+<button type="button" data-tool="fix">Aggiungi o togli</button>
+<button type="button" data-tool="flip" data-for="chamber">Viva o morta</button>
+<button type="button" data-tool="area">Scegli l'area</button>
+</div>
+<label class="slide">Sensibilità <output id="cc-sens-v">0</output><input type="range" id="cc-sens" min="-100" max="100" step="5" value="0"></label>
+<label class="slide">Diametro minimo <output id="cc-min-v"></output><input type="range" id="cc-min" min="0" max="60" step="1" value="0"></label>
+<label class="box"><input type="checkbox" id="cc-touch">Separa gli oggetti a contatto</label>
+<label class="box"><input type="checkbox" id="cc-show" checked>Mostra i contorni</label>
+<div class="fields">
+<label data-for="chamber">Area contata (mm²)<input id="cc-area" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber">Profondità della camera (mm)<select id="cc-depth"><option value="0.1">0,1</option><option value="0.2">0,2</option></select></label>
+<label data-for="colonies">Volume piastrato (mL)<input id="cc-volume" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies">Fattore di diluizione<input id="cc-dilution" inputmode="decimal" autocomplete="off"></label>
+<label data-for="chamber colonies nuclei drops">Dimensione del pixel (µm)<input id="cc-pixel" inputmode="decimal" autocomplete="off"></label>
+</div>
+<details><summary>Impostazioni</summary>
+<label>Oggetti<select id="cc-kind"><option value="0">Automatico</option><option value="1">Più chiari dello sfondo</option><option value="-1">Più scuri dello sfondo</option></select></label>
+<label class="box"><input type="checkbox" id="cc-lines">Ignora le linee della griglia</label>
+<label class="box" data-for="chamber"><input type="checkbox" id="cc-stain">Cellule vive e morte (trypan blue)</label>
+<label class="box"><input type="checkbox" id="cc-border">Escludi gli oggetti sul bordo</label>
+</details>
+<div class="acts"><button type="button" id="cc-undo">Annulla</button><button type="button" id="cc-reset">Ricomincia</button><button type="button" id="cc-png">Salva l'immagine</button><button type="button" id="cc-csv">Salva la tabella (CSV)</button></div>
+</div>
+<div class="challenge" hidden>
+<h2>Quanto è buono il tuo occhio?</h2>
+<p>Clicca ogni cellula, anche quelle blu. Il tempo parte dal primo clic. Un secondo clic su un punto lo toglie.</p>
+<p class="total"><span class="mine big">0</span> cellule cliccate</p>
+<div class="verdict" aria-live="polite"></div>
+<div class="acts"><button type="button" id="cc-done" class=main>Ho finito</button><button type="button" id="cc-new">Nuova immagine</button><button type="button" id="cc-link">Copia il link</button></div>
+</div>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Sto contando…", "failed": "L'esempio non si è caricato. Prova a ricaricare la pagina.", "bad_file": "Questo browser non riesce ad aprire il file. Usa un JPG o un PNG. I file TIFF, CZI, LIF e ND2 si aprono con Metriqa per Windows.", "nothing": "Non ho trovato nulla. Aumenta la sensibilità, oppure indica nelle impostazioni se gli oggetti sono più chiari o più scuri dello sfondo.", "n_chamber": "cellule", "n_colonies": "colonie", "n_nuclei": "nuclei", "n_drops": "gocce", "viability": "Vitalità", "livedead": "Vive / morte", "permL": "Cellule per mL", "need_area": "scrivi l'area contata", "cfu": "UFC per mL", "need_volume": "scrivi il volume", "diameter": "Diametro medio", "histo": "Quanti oggetti per ogni diametro", "cls": "classe", "live": "viva", "dead": "morta", "auto": "automatico", "h_fix": "Qualcosa non torna? Clicca un oggetto per toglierlo, o un punto vuoto per aggiungerne uno.", "h_flip": "Clicca una cellula per cambiarla da viva a morta, o viceversa.", "h_area": "Trascina sull'immagine per disegnare l'area da contare.", "h_plate": "Si conta solo dentro il cerchio. Trascina sull'immagine per disegnarne uno nuovo, appena dentro il bordo della piastra.", "c_hint": "Clicca tutte le cellule che vedi.", "c_hint_end": "Riprova con una nuova immagine, o manda il link a un amico.", "c_orange": "Le cellule che hai saltato sono cerchiate in arancione.", "c_you": "Tu", "c_true": "Quelle vere", "c_auto": "Il contacellule", "c_perfect": "Conteggio perfetto: nessuna saltata, nessuna di troppo.", "c_miss": "Saltate: {a}. Clic di troppo: {b}.", "copied": "Link copiato", "c_link": "Link a questa immagine"}</script>
+</section>
+<noscript><p>Il contacellule ha bisogno di JavaScript. Le guide qui sotto si leggono lo stesso.</p></noscript>
+<p class="note">La tua foto resta sul tuo dispositivo: non viene inviata da nessuna parte.</p>
+<h2>Da provare</h2>
+<ul>
+<li><b>Cellule in camera</b>: le linee della griglia attraversano le cellule, eppure non vengono contate. Le cellule blu sono morte, così la vitalità si calcola da sola.</li>
+<li><b>Nuclei</b>: togli la spunta a «Separa gli oggetti a contatto» e guarda quanti se ne perdono. Nell'immagine ce ne sono 140: quelli sovrapposti sono la parte difficile.</li>
+<li><b>Gocce</b>: sposta il diametro minimo e guarda come cambia il D50.</li>
+<li><b>Sfida</b>: conta a mano e confronta il tuo tempo con quello del contacellule.</li>
+</ul>
+<h2>Con una tua foto</h2>
+<ul>
+<li>Funziona meglio con una foto nitida e illuminata in modo uniforme. Puoi anche trascinarla sull'immagine o incollarla.</li>
+<li>Per le colonie, metti il cerchio appena dentro il bordo della piastra: i riflessi del bordo verrebbero contati.</li>
+<li>Per avere le cellule per mL scrivi l'area che hai contato. Con la dimensione del pixel i diametri sono in µm.</li>
+<li>Guarda sempre i contorni prima di usare il numero. Se correggi qualcosa con un clic, il conteggio si aggiorna.</li>
+</ul>
+<h2>Per i docenti</h2>
+<p>Nella sfida premi «Copia il link»: chi lo apre trova la stessa immagine, con un numero di cellule noto. È un modo rapido per vedere quanto differiscono due persone che contano lo stesso campo.</p>
+<h2>Che cosa fa</h2>
+<p>Toglie lo sfondo non uniforme, trova la soglia con il metodo di Otsu, riempie gli anelli, separa gli oggetti a contatto con un watershed sulle distanze e li misura uno per uno. Le foto più grandi di 1300 pixel vengono prima ridotte. I quattro esempi e le immagini della sfida sono disegnati al computer, quindi il numero giusto si conosce.</p>
+<p>È un piccolo strumento per provare e per insegnare. Capelli, bolle, sporco e campi molto affollati possono ingannarlo.</p>
+<h2>Il programma completo</h2>
+<p>Metriqa ha 31 conteggi già pronti, apre gli stack TIFF e i file dei microscopi ZEISS, Leica, Nikon e Olympus, riconosce la griglia della camera, mostra gli z-stack in 3D ed esporta in Excel. Funziona su Windows 10 e 11: una versione per Mac non c'è, quindi su Mac il modo per provarlo è questa pagina.</p>
+<p><a class="store" href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-it">Scarica Metriqa dal Microsoft Store</a></p>
+<p class=note>Windows 10 e 11. Si scarica gratis; la parte Pro è facoltativa.</p>
+<h2>Altre guide</h2>
+<ul class="guides">
+<li><a href="contare-cellule-camera-di-burker.html">Contare le cellule in camera di Bürker</a><span>Dalla foto a cellule/mL e vitalità con il trypan blue.</span></li>
+<li><a href="contare-colonie-piastra.html">Contare le colonie su piastra</a><span>Dalla foto a UFC/mL, con volume piastrato e diluizione.</span></li>
+<li><a href="misurare-particelle-d50.html">Misurare particelle e gocce</a><span>D10, D50 e D90 da un'immagine, in numero e in volume.</span></li>
+<li><a href="aprire-file-czi-lif-nd2.html">Aprire file CZI, LIF, ND2 e OIB</a><span>I file dei microscopi ZEISS, Leica, Nikon e Olympus su un PC senza i loro programmi.</span></li>
+<li><a href="software-analisi-immagini-microscopio.html">Trovare la funzione giusta</a><span>Che cosa vuoi fare e dove si trova in Metriqa.</span></li>
+<li><a href="precisione.html">Quanto è preciso?</a><span>I risultati su immagini pubbliche già analizzate da persone.</span></li>
+</ul>
+<script src="../js/count.js" defer></script>
+<script src="../js/counter.js" defer></script>
+</main>
+<footer><div class="wrap">
+<p>Solo per uso di ricerca. Non per procedure diagnostiche.</p>
+<p>© 2026 Lorenzo Fiorentini · <a href="../privacy.html">Privacy</a> · <a href="https://doi.org/10.5281/zenodo.25544151">DOI</a> · <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-it">Microsoft Store</a></p>
+</div></footer>
+</body>
+</html>
