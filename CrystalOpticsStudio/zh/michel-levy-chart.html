@@ -18,9 +18,10 @@
 <meta property="og:title" content="交互式米歇尔-列维干涉色图表：使用方法">
 <meta property="og:description" content="交互式米歇尔-列维（Michel-Lévy）干涉色图表，另有可打印版本：由干涉色求光程差、厚度和双折射率，四步读图，并学会判断干涉色级序。">
 <meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.html">
-<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "米歇尔-列维干涉色图表：使用方法", "headline": "交互式米歇尔-列维干涉色图表：使用方法", "description": "交互式米歇尔-列维（Michel-Lévy）干涉色图表，另有可打印版本：由干涉色求光程差、厚度和双折射率，四步读图，并学会判断干涉色级序。", "url": "https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "zh-Hans", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "米歇尔-列维干涉色图表：使用方法", "headline": "交互式米歇尔-列维干涉色图表：使用方法", "description": "交互式米歇尔-列维（Michel-Lévy）干涉色图表，另有可打印版本：由干涉色求光程差、厚度和双折射率，四步读图，并学会判断干涉色级序。", "url": "https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.html", "image": {"@type": "ImageObject", "url": "https://cammello98.github.io/CrystalOpticsStudio/zh/michel-levy-chart.png", "width": 2340, "height": 1654, "name": "米歇尔-列维干涉色图表", "caption": "米歇尔-列维干涉色图表：横轴为光程差，纵轴为厚度，斜线为等双折射率线", "representativeOfPage": true}, "inLanguage": "zh-Hans", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
@@ -29,6 +30,9 @@
 <h1>米歇尔-列维干涉色图表：使用方法</h1>
 <p class="lead">这张图表把三个量联系在一起：正交偏光下看到的颜色、样品的厚度和双折射率。知道其中两个，就能求出第三个。</p>
 
+<figure class="chart-top"><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" srcset="michel-levy-chart-1200.webp 1200w, michel-levy-chart.png 2340w" sizes="(max-width:920px) 100vw, 888px" width="2340" height="1654" alt="米歇尔-列维干涉色图表：横轴为光程差，纵轴为厚度，斜线为等双折射率线"></a><figcaption>米歇尔-列维干涉色图表，标有八种常见矿物。虚线表示薄片的标准厚度 30 µm。</figcaption></figure>
+
+<h2>交互式图表</h2>
 <div class="chart" id="levy">
 <p class="mut">在图表上点击或拖动，或使用两个滑块。</p>
 <canvas role="img" aria-label="米歇尔-列维干涉色图表：横轴为光程差，纵轴为厚度，斜线为等双折射率线"></canvas>
@@ -54,6 +58,15 @@
 <li><b>在图表上找到这种颜色</b>，并记下它属于第几级。</li>
 <li><b>沿垂直方向移动到您的厚度</b>，薄片通常为 30 µm。通过该点的斜线就是双折射率。</li>
 </ol>
+
+<h2>30 µm 时的三个例子</h2>
+<p>沿着矿物的斜线找到代表厚度的虚线：圆圈就是该双折射率下可能出现的最高干涉色，下方是对应的光程差。</p>
+<div class="trio reads">
+<figure><img src="../img/michel-levy-quartz-30um.webp" width="800" height="650" alt="石英在 30 µm 时的干涉色读图：白色，270 nm" loading=lazy><figcaption><b>石英</b>，Δn 0.009：270 nm，一级白。</figcaption></figure>
+<figure><img src="../img/michel-levy-augite-30um.webp" width="800" height="650" alt="普通辉石在 30 µm 时的干涉色读图：天蓝与浅绿之间，750 nm" loading=lazy><figcaption><b>普通辉石</b>，Δn 0.025：750 nm，介于天蓝与浅绿之间，二级。</figcaption></figure>
+<figure><img src="../img/michel-levy-olivine-30um.webp" width="800" height="650" alt="橄榄石在 30 µm 时的干涉色读图：紫色，1080 nm" loading=lazy><figcaption><b>橄榄石</b>，Δn 0.036：1080 nm，紫色，二级末尾。</figcaption></figure>
+</div>
+<p>在同一薄片中，同种矿物的其他颗粒因切割方向不同，显示的干涉色较低。</p>
 
 <h2>逐级认识干涉色</h2>
 <p>每一级的宽度为 550 nm。最后一列给出在 30 µm 薄片中产生该颜色的双折射率。</p>
@@ -104,8 +117,7 @@
 </ul>
 
 <h2>可打印的图表</h2>
-<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="米歇尔-列维干涉色图表：横轴为光程差，纵轴为厚度，斜线为等双折射率线" loading=lazy></a></figure>
-<p>您可以打印并在课堂上使用，只需注明本程序。</p>
+<p><a href="michel-levy-chart.png">打开高分辨率图表</a>：适合横向 A4 纸。您可以打印并在课堂上使用，只需注明本程序。</p>
 
 <aside class="get-box">
 <h2>Crystal Optics Studio</h2>

@@ -18,9 +18,10 @@
 <meta property="og:title" content="Interactive Michel-Lévy chart: how to read it">
 <meta property="og:description" content="Interactive Michel-Lévy interference color chart, plus one to print: from color to retardation, thickness and birefringence, in 4 steps.">
 <meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html">
-<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Michel-Lévy chart: how to read it", "headline": "Interactive Michel-Lévy chart: how to read it", "description": "Interactive Michel-Lévy interference color chart, plus one to print: from color to retardation, thickness and birefringence, in 4 steps.", "url": "https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Michel-Lévy chart: how to read it", "headline": "Interactive Michel-Lévy chart: how to read it", "description": "Interactive Michel-Lévy interference color chart, plus one to print: from color to retardation, thickness and birefringence, in 4 steps.", "url": "https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.html", "image": {"@type": "ImageObject", "url": "https://cammello98.github.io/CrystalOpticsStudio/michel-levy-chart.png", "width": 2340, "height": 1654, "name": "Michel-Lévy interference color chart", "caption": "Michel-Lévy chart: retardation across, thickness up, oblique lines of equal birefringence", "representativeOfPage": true}, "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
@@ -29,6 +30,9 @@
 <h1>Michel-Lévy chart: how to read it</h1>
 <p class="lead">The chart links three things: the color you see between crossed polarizers, the thickness of the sample and its birefringence. Know two of them and you get the third.</p>
 
+<figure class="chart-top"><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" srcset="michel-levy-chart-1200.webp 1200w, michel-levy-chart.png 2340w" sizes="(max-width:920px) 100vw, 888px" width="2340" height="1654" alt="Michel-Lévy chart: retardation across, thickness up, oblique lines of equal birefringence"></a><figcaption>Michel-Lévy chart with eight common minerals. The dashed line is the thickness of a thin section, 30 µm.</figcaption></figure>
+
+<h2>The interactive chart</h2>
 <div class="chart" id="levy">
 <p class="mut">Click or drag on the chart, or use the two sliders.</p>
 <canvas role="img" aria-label="Michel-Lévy chart: retardation across, thickness up, oblique lines of equal birefringence"></canvas>
@@ -57,6 +61,15 @@ not which color it is.</li>
 <li><b>Find the color on the chart</b> and note its order.</li>
 <li><b>Move up or down to your thickness</b>, usually 30 µm for a thin section. The oblique line through that point is the birefringence.</li>
 </ol>
+
+<h2>Three examples at 30 µm</h2>
+<p>Follow the line of the mineral up to the dashed line of the thickness: the circle is the highest color you can expect with that birefringence, and below it is the retardation.</p>
+<div class="trio reads">
+<figure><img src="img/michel-levy-quartz-30um.webp" width="800" height="650" alt="Reading the Michel-Lévy chart for quartz at 30 µm: white, 270 nm" loading=lazy><figcaption><b>Quartz</b>, Δn 0.009: 270 nm, first-order white.</figcaption></figure>
+<figure><img src="img/michel-levy-augite-30um.webp" width="800" height="650" alt="Reading the Michel-Lévy chart for augite at 30 µm: between sky blue and light green, 750 nm" loading=lazy><figcaption><b>Augite</b>, Δn 0.025: 750 nm, between sky blue and light green, second order.</figcaption></figure>
+<figure><img src="img/michel-levy-olivine-30um.webp" width="800" height="650" alt="Reading the Michel-Lévy chart for olivine at 30 µm: violet, 1080 nm" loading=lazy><figcaption><b>Olivine</b>, Δn 0.036: 1080 nm, violet, end of the second order.</figcaption></figure>
+</div>
+<p>In the same section the other grains of the same mineral show lower colors, because they are cut in other directions.</p>
 
 <h2>The colors, order by order</h2>
 <p>One order is 550 nm long. The last column is the birefringence that gives that color in a 30 µm section.</p>
@@ -112,8 +125,7 @@ way.</li>
 </ul>
 
 <h2>The chart to print</h2>
-<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="Michel-Lévy chart: retardation across, thickness up, oblique lines of equal birefringence" loading=lazy></a></figure>
-<p>You can print it and use it in class, citing the program.</p>
+<p><a href="michel-levy-chart.png">Open the high-resolution chart</a>: it fills an A4 or letter page in landscape. You can print it and use it in class, citing the program.</p>
 
 <aside class="get-box">
 <h2>Crystal Optics Studio</h2>

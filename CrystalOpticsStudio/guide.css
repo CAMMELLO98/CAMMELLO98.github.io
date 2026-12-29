@@ -34,5 +34,5 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}le
 fieldset input{width:18px;height:18px;margin:0}#s-info,#s-answer{min-height:1.6em}.share{border-top:1px solid var(--line);padding-top:14px}#s-note{min-height:1.4em}
 @media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr)}.view{max-width:290px;width:100%;justify-self:center}}
 @media(min-width:1000px){.broad{--w:min(1160px,100vw - 70px);width:var(--w);margin-left:calc(50% - var(--w)/2)}}
-@media(max-width:560px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{gap:12px}#levy canvas{height:300px}}
+@media(max-width:560px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{gap:12px}.trio.reads{grid-template-columns:minmax(0,1fr)}#levy canvas{height:300px}}
 @media print{nav,.get-box,label{display:none}}

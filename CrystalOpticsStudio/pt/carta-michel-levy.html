@@ -18,9 +18,10 @@
 <meta property="og:title" content="Carta de Michel-Lévy interativa: como ler">
 <meta property="og:description" content="Carta de Michel-Lévy interativa e para imprimir: da cor de interferência ao retardo, à espessura e à birrefringência. Como ler em 4 passos.">
 <meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.html">
-<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Carta de Michel-Lévy: como ler", "headline": "Carta de Michel-Lévy interativa: como ler", "description": "Carta de Michel-Lévy interativa e para imprimir: da cor de interferência ao retardo, à espessura e à birrefringência. Como ler em 4 passos.", "url": "https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "pt", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Carta de Michel-Lévy: como ler", "headline": "Carta de Michel-Lévy interativa: como ler", "description": "Carta de Michel-Lévy interativa e para imprimir: da cor de interferência ao retardo, à espessura e à birrefringência. Como ler em 4 passos.", "url": "https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.html", "image": {"@type": "ImageObject", "url": "https://cammello98.github.io/CrystalOpticsStudio/pt/carta-michel-levy.png", "width": 2340, "height": 1654, "name": "Carta de cores de Michel-Lévy", "caption": "Carta de Michel-Lévy: retardo na horizontal, espessura na vertical, linhas oblíquas de mesma birrefringência", "representativeOfPage": true}, "inLanguage": "pt", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
@@ -29,6 +30,9 @@
 <h1>Carta de Michel-Lévy: como ler</h1>
 <p class="lead">A carta relaciona três coisas: a cor que você vê entre polarizadores cruzados, a espessura da amostra e a birrefringência dela. Conhecendo duas, você obtém a terceira.</p>
 
+<figure class="chart-top"><a href="carta-michel-levy.png"><img src="carta-michel-levy.png" srcset="carta-michel-levy-1200.webp 1200w, carta-michel-levy.png 2340w" sizes="(max-width:920px) 100vw, 888px" width="2340" height="1654" alt="Carta de Michel-Lévy: retardo na horizontal, espessura na vertical, linhas oblíquas de mesma birrefringência"></a><figcaption>Carta de Michel-Lévy com oito minerais comuns. A linha tracejada é a espessura de uma lâmina delgada, 30 µm.</figcaption></figure>
+
+<h2>A carta interativa</h2>
 <div class="chart" id="levy">
 <p class="mut">Clique ou arraste na carta, ou use os dois controles.</p>
 <canvas role="img" aria-label="Carta de Michel-Lévy: retardo na horizontal, espessura na vertical, linhas oblíquas de mesma birrefringência"></canvas>
@@ -57,6 +61,15 @@ cortado na direção certa mostra a birrefringência completa, a das tabelas.</l
 <li><b>Suba ou desça até a sua espessura</b>, em geral 30 µm em uma lâmina delgada. A linha oblíqua que passa por esse ponto é a
 birrefringência.</li>
 </ol>
+
+<h2>Três exemplos a 30 µm</h2>
+<p>Siga a linha do mineral até a linha tracejada da espessura: o círculo é a cor mais alta que você pode esperar com essa birrefringência, e embaixo está o retardo.</p>
+<div class="trio reads">
+<figure><img src="../img/michel-levy-quartz-30um.webp" width="800" height="650" alt="Leitura da carta de Michel-Lévy para o quartzo a 30 µm: branco, 270 nm" loading=lazy><figcaption><b>Quartzo</b>, Δn 0,009: 270 nm, branco da primeira ordem.</figcaption></figure>
+<figure><img src="../img/michel-levy-augite-30um.webp" width="800" height="650" alt="Leitura da carta de Michel-Lévy para a augita a 30 µm: entre azul-celeste e verde-claro, 750 nm" loading=lazy><figcaption><b>Augita</b>, Δn 0,025: 750 nm, entre azul-celeste e verde-claro, segunda ordem.</figcaption></figure>
+<figure><img src="../img/michel-levy-olivine-30um.webp" width="800" height="650" alt="Leitura da carta de Michel-Lévy para a olivina a 30 µm: violeta, 1080 nm" loading=lazy><figcaption><b>Olivina</b>, Δn 0,036: 1080 nm, violeta, fim da segunda ordem.</figcaption></figure>
+</div>
+<p>Na mesma lâmina, os outros grãos do mesmo mineral mostram cores mais baixas, porque foram cortados em outras direções.</p>
 
 <h2>As cores, ordem por ordem</h2>
 <p>Uma ordem tem 550 nm. A última coluna mostra qual birrefringência dá essa cor em uma lâmina de 30 µm.</p>
@@ -113,8 +126,7 @@ jeito.</li>
 </ul>
 
 <h2>A carta para imprimir</h2>
-<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="Carta de Michel-Lévy: retardo na horizontal, espessura na vertical, linhas oblíquas de mesma birrefringência" loading=lazy></a></figure>
-<p>Você pode imprimi-la e usá-la em aula, citando o programa.</p>
+<p><a href="carta-michel-levy.png">Abrir a carta em alta resolução</a>: ela ocupa uma folha A4 na horizontal. Você pode imprimi-la e usá-la em aula, citando o programa.</p>
 
 <aside class="get-box">
 <h2>Crystal Optics Studio</h2>

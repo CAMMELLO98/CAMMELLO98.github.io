@@ -18,9 +18,10 @@
 <meta property="og:title" content="Échelle de Michel-Lévy interactive : comment la lire">
 <meta property="og:description" content="Échelle de Michel-Lévy interactive et à imprimer : de la teinte d&#x27;interférence au retard, à l&#x27;épaisseur et à la biréfringence, en 4 étapes.">
 <meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.html">
-<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Échelle de Michel-Lévy : comment la lire", "headline": "Échelle de Michel-Lévy interactive : comment la lire", "description": "Échelle de Michel-Lévy interactive et à imprimer : de la teinte d'interférence au retard, à l'épaisseur et à la biréfringence, en 4 étapes.", "url": "https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Échelle de Michel-Lévy : comment la lire", "headline": "Échelle de Michel-Lévy interactive : comment la lire", "description": "Échelle de Michel-Lévy interactive et à imprimer : de la teinte d'interférence au retard, à l'épaisseur et à la biréfringence, en 4 étapes.", "url": "https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.html", "image": {"@type": "ImageObject", "url": "https://cammello98.github.io/CrystalOpticsStudio/fr/echelle-michel-levy.png", "width": 2340, "height": 1654, "name": "Échelle des teintes de Michel-Lévy", "caption": "Échelle de Michel-Lévy : retard à l'horizontale, épaisseur à la verticale, lignes obliques d'égale biréfringence", "representativeOfPage": true}, "inLanguage": "fr", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
@@ -29,6 +30,9 @@
 <h1>Échelle de Michel-Lévy : comment la lire</h1>
 <p class="lead">L'échelle relie trois choses : la teinte que vous voyez entre polariseurs croisés, l'épaisseur de l'échantillon et sa biréfringence. Avec deux d'entre elles, vous obtenez la troisième.</p>
 
+<figure class="chart-top"><a href="echelle-michel-levy.png"><img src="echelle-michel-levy.png" srcset="echelle-michel-levy-1200.webp 1200w, echelle-michel-levy.png 2340w" sizes="(max-width:920px) 100vw, 888px" width="2340" height="1654" alt="Échelle de Michel-Lévy : retard à l&#x27;horizontale, épaisseur à la verticale, lignes obliques d&#x27;égale biréfringence"></a><figcaption>Échelle de Michel-Lévy avec huit minéraux courants. La ligne en tirets est l'épaisseur d'une lame mince, 30 µm.</figcaption></figure>
+
+<h2>L'échelle interactive</h2>
 <div class="chart" id="levy">
 <p class="mut">Cliquez ou glissez sur l&#x27;échelle, ou utilisez les deux curseurs.</p>
 <canvas role="img" aria-label="Échelle de Michel-Lévy : retard à l&#x27;horizontale, épaisseur à la verticale, lignes obliques d&#x27;égale biréfringence"></canvas>
@@ -58,6 +62,15 @@ la teinte.</li>
 <li><b>Montez ou descendez jusqu'à votre épaisseur</b>, en général 30 µm pour une lame mince. La ligne oblique qui passe par ce point est la
 biréfringence.</li>
 </ol>
+
+<h2>Trois exemples à 30 µm</h2>
+<p>Suivez la ligne du minéral jusqu'à la ligne en tirets de l'épaisseur : le cercle est la teinte la plus haute à attendre avec cette biréfringence, et le retard se lit en dessous.</p>
+<div class="trio reads">
+<figure><img src="../img/michel-levy-quartz-30um.webp" width="800" height="650" alt="Lecture de l&#x27;échelle de Michel-Lévy pour le quartz à 30 µm : blanc, 270 nm" loading=lazy><figcaption><b>Quartz</b>, Δn 0,009 : 270 nm, blanc du premier ordre.</figcaption></figure>
+<figure><img src="../img/michel-levy-augite-30um.webp" width="800" height="650" alt="Lecture de l&#x27;échelle de Michel-Lévy pour l&#x27;augite à 30 µm : entre bleu ciel et vert clair, 750 nm" loading=lazy><figcaption><b>Augite</b>, Δn 0,025 : 750 nm, entre bleu ciel et vert clair, deuxième ordre.</figcaption></figure>
+<figure><img src="../img/michel-levy-olivine-30um.webp" width="800" height="650" alt="Lecture de l&#x27;échelle de Michel-Lévy pour l&#x27;olivine à 30 µm : violet, 1080 nm" loading=lazy><figcaption><b>Olivine</b>, Δn 0,036 : 1080 nm, violet, fin du deuxième ordre.</figcaption></figure>
+</div>
+<p>Dans la même lame, les autres grains du même minéral montrent des teintes plus basses, car ils sont coupés dans d'autres directions.</p>
 
 <h2>Les teintes, ordre par ordre</h2>
 <p>Un ordre mesure 550 nm. La dernière colonne indique la biréfringence qui donne cette teinte dans une lame de 30 µm.</p>
@@ -114,8 +127,7 @@ façon.</li>
 </ul>
 
 <h2>L'échelle à imprimer</h2>
-<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="Échelle de Michel-Lévy : retard à l&#x27;horizontale, épaisseur à la verticale, lignes obliques d&#x27;égale biréfringence" loading=lazy></a></figure>
-<p>Vous pouvez l'imprimer et l'utiliser en cours, en citant le programme.</p>
+<p><a href="echelle-michel-levy.png">Ouvrir l'échelle en haute résolution</a> : elle remplit une feuille A4 en paysage. Vous pouvez l'imprimer et l'utiliser en cours, en citant le programme.</p>
 
 <aside class="get-box">
 <h2>Crystal Optics Studio</h2>

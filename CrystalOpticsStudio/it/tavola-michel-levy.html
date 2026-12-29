@@ -18,9 +18,10 @@
 <meta property="og:title" content="Tavola di Michel-Lévy interattiva: come si legge">
 <meta property="og:description" content="Tavola di Michel-Lévy interattiva e da stampare: dal colore di interferenza a ritardo, spessore e birifrangenza. Come si legge in 4 passi.">
 <meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.html">
-<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Tavola di Michel-Lévy: come si legge", "headline": "Tavola di Michel-Lévy interattiva: come si legge", "description": "Tavola di Michel-Lévy interattiva e da stampare: dal colore di interferenza a ritardo, spessore e birifrangenza. Come si legge in 4 passi.", "url": "https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-levy.jpg", "inLanguage": "it", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Tavola di Michel-Lévy: come si legge", "headline": "Tavola di Michel-Lévy interattiva: come si legge", "description": "Tavola di Michel-Lévy interattiva e da stampare: dal colore di interferenza a ritardo, spessore e birifrangenza. Come si legge in 4 passi.", "url": "https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.html", "image": {"@type": "ImageObject", "url": "https://cammello98.github.io/CrystalOpticsStudio/it/tavola-michel-levy.png", "width": 2340, "height": 1654, "name": "Tavola di Michel-Lévy", "caption": "Tavola di Michel-Lévy: ritardo in orizzontale, spessore in verticale, linee oblique di uguale birifrangenza", "representativeOfPage": true}, "inLanguage": "it", "isAccessibleForFree": true, "learningResourceType": "guide", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
 <link rel="stylesheet" href="../guide.css">
 </head>
 <body>
@@ -29,6 +30,9 @@
 <h1>Tavola di Michel-Lévy: come si legge</h1>
 <p class="lead">La tavola collega tre cose: il colore che vedi tra polarizzatori incrociati, lo spessore del campione e la sua birifrangenza. Se ne conosci due, ricavi la terza.</p>
 
+<figure class="chart-top"><a href="tavola-michel-levy.png"><img src="tavola-michel-levy.png" srcset="tavola-michel-levy-1200.webp 1200w, tavola-michel-levy.png 2340w" sizes="(max-width:920px) 100vw, 888px" width="2340" height="1654" alt="Tavola di Michel-Lévy: ritardo in orizzontale, spessore in verticale, linee oblique di uguale birifrangenza"></a><figcaption>Tavola di Michel-Lévy con otto minerali comuni. La linea tratteggiata è lo spessore di una sezione sottile, 30 µm.</figcaption></figure>
+
+<h2>La tavola interattiva</h2>
 <div class="chart" id="levy">
 <p class="mut">Clicca o trascina sulla tavola, oppure usa i due cursori.</p>
 <canvas role="img" aria-label="Tavola di Michel-Lévy: ritardo in orizzontale, spessore in verticale, linee oblique di uguale birifrangenza"></canvas>
@@ -58,6 +62,15 @@ cambia solo quanto è luminoso.</li>
 <li><b>Scendi o sali fino al tuo spessore</b>, di solito 30 µm per una sezione sottile. La linea obliqua che passa da quel punto è la
 birifrangenza.</li>
 </ol>
+
+<h2>Tre esempi a 30 µm</h2>
+<p>Segui la linea del minerale fino alla linea tratteggiata dello spessore: il cerchio è il colore più alto che puoi aspettarti con quella birifrangenza, e sotto c'è il ritardo.</p>
+<div class="trio reads">
+<figure><img src="../img/michel-levy-quartz-30um.webp" width="800" height="650" alt="Lettura della tavola di Michel-Lévy per il quarzo a 30 µm: bianco, 270 nm" loading=lazy><figcaption><b>Quarzo</b>, Δn 0,009: 270 nm, bianco del primo ordine.</figcaption></figure>
+<figure><img src="../img/michel-levy-augite-30um.webp" width="800" height="650" alt="Lettura della tavola di Michel-Lévy per l&#x27;augite a 30 µm: tra azzurro e verde chiaro, 750 nm" loading=lazy><figcaption><b>Augite</b>, Δn 0,025: 750 nm, tra azzurro e verde chiaro, secondo ordine.</figcaption></figure>
+<figure><img src="../img/michel-levy-olivine-30um.webp" width="800" height="650" alt="Lettura della tavola di Michel-Lévy per l&#x27;olivina a 30 µm: viola, 1080 nm" loading=lazy><figcaption><b>Olivina</b>, Δn 0,036: 1080 nm, viola, fine del secondo ordine.</figcaption></figure>
+</div>
+<p>Nella stessa sezione gli altri granuli dello stesso minerale mostrano colori più bassi, perché sono tagliati in altre direzioni.</p>
 
 <h2>I colori, ordine per ordine</h2>
 <p>Un ordine è lungo 550 nm. La colonna a destra dice quale birifrangenza dà quel colore in una sezione da 30 µm.</p>
@@ -114,8 +127,7 @@ li mostra a modo suo.</li>
 </ul>
 
 <h2>La tavola da stampare</h2>
-<figure><a href="michel-levy-chart.png"><img src="michel-levy-chart.png" width="2340" height="1654" alt="Tavola di Michel-Lévy: ritardo in orizzontale, spessore in verticale, linee oblique di uguale birifrangenza" loading=lazy></a></figure>
-<p>Puoi stamparla e usarla a lezione, citando il programma.</p>
+<p><a href="tavola-michel-levy.png">Apri la tavola ad alta risoluzione</a>: riempie un foglio A4 orizzontale. Puoi stamparla e usarla a lezione, citando il programma.</p>
 
 <aside class="get-box">
 <h2>Crystal Optics Studio</h2>
