@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interferenzbilder-Simulator: ein- und zweiachsige Kristalle</title>
+<meta name="description" content="Kostenloser Konoskopie-Simulator im Browser: Tisch drehen, 2V und Dicke ändern, λ-Plättchen einsetzen, optischen Charakter finden. Auch am Handy.">
+<link rel="canonical" href="https://cammello98.github.io/CrystalOpticsStudio/de/interferenzbilder-simulator.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/CrystalOpticsStudio/interference-figure-simulator.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/CrystalOpticsStudio/it/simulatore-figure-interferenza.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/CrystalOpticsStudio/de/interferenzbilder-simulator.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/CrystalOpticsStudio/es/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/CrystalOpticsStudio/fr/simulateur-figures-interference.html">
+<link rel="alternate" hreflang="pt" href="https://cammello98.github.io/CrystalOpticsStudio/pt/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/CrystalOpticsStudio/zh/interference-figure-simulator.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/CrystalOpticsStudio/interference-figure-simulator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Interferenzbilder-Simulator: ein- und zweiachsige Kristalle">
+<meta property="og:description" content="Kostenloser Konoskopie-Simulator im Browser: Tisch drehen, 2V und Dicke ändern, λ-Plättchen einsetzen, optischen Charakter finden. Auch am Handy.">
+<meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/de/interferenzbilder-simulator.html">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-sim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Interferenzbilder-Simulator", "headline": "Interferenzbilder-Simulator: ein- und zweiachsige Kristalle", "description": "Kostenloser Konoskopie-Simulator im Browser: Tisch drehen, 2V und Dicke ändern, λ-Plättchen einsetzen, optischen Charakter finden. Auch am Handy.", "url": "https://cammello98.github.io/CrystalOpticsStudio/de/interferenzbilder-simulator.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-sim.jpg", "inLanguage": "de", "isAccessibleForFree": true, "learningResourceType": "simulation", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main class="guide">
+<nav><a href="./" class="brand">Crystal Optics Studio</a> <a href="../interference-figure-simulator.html" lang="en" hreflang="en">English</a> <a href="../it/simulatore-figure-interferenza.html" lang="it" hreflang="it">Italiano</a> <a href="../de/interferenzbilder-simulator.html" lang="de" hreflang="de" aria-current=page>Deutsch</a> <a href="../es/simulador-figuras-interferencia.html" lang="es" hreflang="es">Español</a> <a href="../fr/simulateur-figures-interference.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/simulador-figuras-interferencia.html" lang="pt" hreflang="pt">Português</a> <a href="../zh/interference-figure-simulator.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+<h1>Interferenzbilder-Simulator</h1>
+<p class="lead">Wählen Sie einen Kristall, drehen Sie den Tisch und sehen Sie in Echtzeit, was ein Polarisationsmikroskop in der Konoskopie zeigt. Sie müssen nichts installieren.</p>
+
+<div class="chart" id="sim">
+<div class="btns modes" role="group" aria-label="Modus"><button type="button" id="s-free" aria-pressed="true">Erkunden</button><button type="button" id="s-quiz" aria-pressed="false">Übung</button></div>
+<div class="desk">
+<div class="view"><canvas width="340" height="340" role="img" aria-label="Interferenzbild"></canvas><span class="slow" aria-hidden="true">γ</span></div>
+<div class="ctl">
+<div class="btns free" id="s-crystals" role="group" aria-label="Kristall"></div>
+<p id="s-info" class="free" aria-live="polite"></p>
+<p class="quiz">Drehen Sie den Tisch, um zu sehen, ob der Kristall ein- oder zweiachsig ist. Setzen Sie dann das λ-Plättchen ein und lesen Sie den Charakter ab.</p>
+<label>Tisch: <b id="s-stage-v"></b><input id="s-stage" type="range" min="0" max="360" step="1" value="45"></label>
+<label>Dicke: <b id="s-thick-v"></b><input id="s-thick" type="range" min="10" max="200" step="5" value="30"></label>
+<label class="free">Winkel 2V: <b id="s-2v-v"></b><input id="s-2v" type="range" min="0" max="85" step="1" value="40"></label>
+<div class="btns"><button type="button" id="s-plate" aria-pressed="false">λ-Plättchen</button><button type="button" id="s-axes" class="free" aria-pressed="false">Optische Achsen</button><button type="button" id="s-play">Tisch drehen</button></div>
+<div class="quiz">
+<fieldset><legend>Bild</legend><label><input type="radio" name="s-type" value="uni">einachsig</label><label><input type="radio" name="s-type" value="bi">zweiachsig</label></fieldset>
+<fieldset><legend>Optischer Charakter</legend><label><input type="radio" name="s-sign" value="pos">positiv</label><label><input type="radio" name="s-sign" value="neg">negativ</label></fieldset>
+<div class="btns"><button type="button" id="s-check" class="main">Prüfen</button><button type="button" id="s-new">Neuer Kristall</button></div>
+<p id="s-answer" aria-live="polite"></p>
+</div>
+<div class="btns share"><button type="button" id="s-copy">Link kopieren</button><button type="button" id="s-save" class="free">Bild speichern</button></div>
+<p id="s-note" class="mut" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<script type="application/json" id="sim-data">{"crystals": [{"id": "quartz", "n": [1.54595, 1.54595, 1.55511], "v": 0, "pos": true, "s": [0.947369, 0.0164239, -0.000162146], "name": "Quarz"}, {"id": "calcite", "n": [1.4875, 1.66127, 1.66127], "v": 0, "pos": false, "s": [0.929883, 0.0209999, 4.84016e-05], "name": "Calcit"}, {"id": "muscovite", "n": [1.56201, 1.59555, 1.60015], "v": 40, "pos": false, "s": [0.972002, 0.00846953, 2.62764e-17], "name": "Muskovit"}, {"id": "anhydrite", "n": [1.57205, 1.57777, 1.61621], "v": 43, "pos": true, "s": [0.972002, 0.00846953, 7.7236e-17], "name": "Anhydrit"}], "plate": [521.053, 9.03317, -0.0891804], "text": {"stop": "Anhalten", "plate": "λ-Plättchen", "hypo": "Hypothetischer Kristall", "out": "optische Achsen außerhalb des Bildfelds", "pos": "positiv", "neg": "negativ", "alt": "Interferenzbild", "copied": "Link kopiert: Er öffnet genau dieses Bild.", "copy_no": "Sie können den Link aus der Adresszeile kopieren.", "choose": "Wählen Sie zuerst beide Antworten.", "right": "Richtig: ", "wrong": "Noch nicht. ", "hint_type": "Drehen Sie den Tisch: Öffnet sich das Kreuz in zwei Bögen, ist der Kristall zweiachsig, bleibt es ganz, ist er einachsig.", "hint_uni": "Setzen Sie das λ-Plättchen ein und schauen Sie auf den Quadranten oben rechts nahe der Mitte: Blau bedeutet positiv, Gelb negativ.", "hint_bi": "Setzen Sie das λ-Plättchen ein, stellen Sie die Bögen nach oben rechts und unten links und schauen Sie auf die konkave Seite: Blau bedeutet positiv, Gelb negativ.", "score": "Auf Anhieb richtig: {} von {}.", "uni": "einachsig", "bi": "zweiachsig", "stage": "Tisch", "play": "Tisch drehen", "comma": ", ", "colon": ": ", "end": ".", "gap": " "}}</script>
+
+<h2>Zum Ausprobieren</h2>
+<ul>
+<li><a class="try" href="#c=muscovite&amp;a=0&amp;d=30&amp;v=40&amp;l=0">Muskovit bei 0°</a>: Drehen Sie den Tisch. Das Kreuz öffnet sich in zwei Bögen, die bei 45° am weitesten auseinander liegen.</li>
+<li><a class="try" href="#c=quartz&amp;a=45&amp;d=120&amp;v=0&amp;l=0">Quarz, 120 µm</a>: Erhöhen Sie 2V langsam. Aus dem einachsigen Kreuz wird ein zweiachsiges Bild.</li>
+<li><a class="try" href="#c=calcite&amp;a=0&amp;d=10&amp;v=0&amp;l=0">Calcit, 10 µm</a>: Erhöhen Sie die Dicke. Es erscheinen immer mehr Ringe, das Kreuz bleibt, wo es ist.</li>
+<li><a class="try" href="#c=anhydrite&amp;a=45&amp;d=30&amp;v=43&amp;l=1">Anhydrit</a> und <a class="try" href="#c=muscovite&amp;a=45&amp;d=30&amp;v=40&amp;l=1">Muskovit mit
+λ-Plättchen</a>: Die konkave Seite der Bögen ist beim ersten, positiven, blau und beim zweiten, negativen, gelb.</li>
+</ul>
+<p>Das Verfahren Schritt für Schritt: <a href="interferenzbilder-optischer-charakter.html">So lesen Sie ein Interferenzbild</a>.</p>
+
+<h2>Für Lehrende</h2>
+<p>Stellen Sie das gewünschte Bild ein und drücken Sie „Link kopieren“: Wer den Link öffnet, findet denselben Kristall, denselben Winkel und dasselbe Plättchen.
+<a class="try" href="#exercise">Dieser Link</a> öffnet direkt die Übung. „Bild speichern“ erzeugt ein PNG mit den Einstellungen darunter, für Skripte und Protokolle.</p>
+
+<h2>Was berechnet wird</h2>
+<p>Eine Kristallplatte, senkrecht zur optischen Achse geschnitten, bei zweiachsigen Kristallen senkrecht zur spitzen Bisektrix, zwischen gekreuzten Polarisatoren,
+mit einem Objektiv der Apertur 0,85 und weißem Licht von 400 bis 700 nm. Der Polarisator liegt waagerecht, die langsame Achse (γ) des λ-Plättchens läuft von unten links
+nach oben rechts.</p>
+<p>Brechungsindizes und 2V der vier Kristalle sind typische Werte. Wenn Sie 2V verschieben, wird der Kristall hypothetisch: Nur der mittlere Index ändert sich. Die
+Dispersion der optischen Achsen und die optische Aktivität von Quarz sind nicht enthalten.</p>
+
+<aside class="get-box">
+<h2>Crystal Optics Studio</h2>
+<p>Das Programm für Windows bietet zusätzlich weitere Plättchen und Lichtquellen und ein virtuelles Polarisationsmikroskop. Premium ergänzt 31 zweiachsige Minerale, geneigte Schnitte und die anderen Objektive.</p>
+<p><a class="get" href="https://apps.microsoft.com/detail/9NSJL70V56BL?cid=guide-de">Crystal Optics Studio kostenlos laden</a><br><span class="mut">Windows 10 und 11, aus dem Microsoft Store. Der Einstieg ist kostenlos.</span></p>
+</aside>
+
+<h2>Weitere Anleitungen</h2>
+<ul>
+<li><a href="michel-levy-farbtafel.html">Michel-Lévy-Farbtafel: so lesen Sie sie</a><br>Von der Interferenzfarbe zu Dicke und Doppelbrechung, mit interaktiver Tafel und einer zum Drucken.</li>
+<li><a href="minerale-duennschliff-bestimmen.html">Minerale im Dünnschliff bestimmen</a><br>Worauf Sie achten und in welcher Reihenfolge, mit einer Tabelle von 20 häufigen Mineralen.</li>
+<li><a href="interferenzbilder-optischer-charakter.html">Interferenzbilder und optischer Charakter</a><br>So erhalten Sie das Bild in der Konoskopie, unterscheiden ein- und zweiachsig und finden den Charakter mit dem λ-Plättchen.</li>
+<li><a href="fluessigkristalle-polarisationsmikroskop.html">Flüssigkristalle im Polarisationsmikroskop</a><br>Farben der Zellen, Tropfen mit Malteserkreuz, Schlierentextur und Klärpunkt.</li>
+</ul>
+
+<h2>Autor und Quellen</h2>
+<p class="mut">Brechungsindizes, Doppelbrechung und 2V sind typische, gerundete Bereiche aus Lehrbüchern der optischen Mineralogie (Nesse, <em>Introduction to Optical Mineralogy</em>; Deer, Howie und Zussman, <em>Rock-Forming Minerals</em>). Farben und Bilder sind mit Crystal Optics Studio berechnet, nicht fotografiert.</p>
+<p class="mut cite">So zitieren Sie das Programm: Fiorentini, L. (2026). <em>Crystal Optics Studio</em> (Version 2.5) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25544414">https://doi.org/10.5281/zenodo.25544414</a></p>
+<p class="mut"><a href="../../">Lorenzo Fiorentini</a> · <a href="../../LCOpticsStudio/privacy.html">Datenschutz</a></p>
+</main>
+<script src="../simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>干涉图模拟器：一轴晶与二轴晶在线锥光模拟</title>
+<meta name="description" content="免费的在线锥光模拟器：旋转载物台，改变 2V 角和厚度，插入 λ 波片（石膏试板），判断一轴晶和二轴晶的光性符号。在浏览器中运行，手机也可使用。">
+<link rel="canonical" href="https://cammello98.github.io/CrystalOpticsStudio/zh/interference-figure-simulator.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/CrystalOpticsStudio/interference-figure-simulator.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/CrystalOpticsStudio/it/simulatore-figure-interferenza.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/CrystalOpticsStudio/de/interferenzbilder-simulator.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/CrystalOpticsStudio/es/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/CrystalOpticsStudio/fr/simulateur-figures-interference.html">
+<link rel="alternate" hreflang="pt" href="https://cammello98.github.io/CrystalOpticsStudio/pt/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/CrystalOpticsStudio/zh/interference-figure-simulator.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/CrystalOpticsStudio/interference-figure-simulator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="干涉图模拟器：一轴晶与二轴晶在线锥光模拟">
+<meta property="og:description" content="免费的在线锥光模拟器：旋转载物台，改变 2V 角和厚度，插入 λ 波片（石膏试板），判断一轴晶和二轴晶的光性符号。在浏览器中运行，手机也可使用。">
+<meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/zh/interference-figure-simulator.html">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-sim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "干涉图模拟器", "headline": "干涉图模拟器：一轴晶与二轴晶在线锥光模拟", "description": "免费的在线锥光模拟器：旋转载物台，改变 2V 角和厚度，插入 λ 波片（石膏试板），判断一轴晶和二轴晶的光性符号。在浏览器中运行，手机也可使用。", "url": "https://cammello98.github.io/CrystalOpticsStudio/zh/interference-figure-simulator.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-sim.jpg", "inLanguage": "zh-Hans", "isAccessibleForFree": true, "learningResourceType": "simulation", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main class="guide">
+<nav><a href="./" class="brand">Crystal Optics Studio</a> <a href="../interference-figure-simulator.html" lang="en" hreflang="en">English</a> <a href="../it/simulatore-figure-interferenza.html" lang="it" hreflang="it">Italiano</a> <a href="../de/interferenzbilder-simulator.html" lang="de" hreflang="de">Deutsch</a> <a href="../es/simulador-figuras-interferencia.html" lang="es" hreflang="es">Español</a> <a href="../fr/simulateur-figures-interference.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/simulador-figuras-interferencia.html" lang="pt" hreflang="pt">Português</a> <a href="../zh/interference-figure-simulator.html" lang="zh-Hans" hreflang="zh-Hans" aria-current=page>中文</a></nav>
+<h1>干涉图模拟器</h1>
+<p class="lead">选择一种晶体，旋转载物台，实时查看偏光显微镜在锥光下显示的图像。无需安装任何软件。</p>
+
+<div class="chart" id="sim">
+<div class="btns modes" role="group" aria-label="模式"><button type="button" id="s-free" aria-pressed="true">探索</button><button type="button" id="s-quiz" aria-pressed="false">练习</button></div>
+<div class="desk">
+<div class="view"><canvas width="340" height="340" role="img" aria-label="干涉图"></canvas><span class="slow" aria-hidden="true">γ</span></div>
+<div class="ctl">
+<div class="btns free" id="s-crystals" role="group" aria-label="晶体"></div>
+<p id="s-info" class="free" aria-live="polite"></p>
+<p class="quiz">旋转载物台，判断晶体是一轴晶还是二轴晶。然后插入 λ 波片，读出光性符号。</p>
+<label>载物台：<b id="s-stage-v"></b><input id="s-stage" type="range" min="0" max="360" step="1" value="45"></label>
+<label>厚度：<b id="s-thick-v"></b><input id="s-thick" type="range" min="10" max="200" step="5" value="30"></label>
+<label class="free">2V 角：<b id="s-2v-v"></b><input id="s-2v" type="range" min="0" max="85" step="1" value="40"></label>
+<div class="btns"><button type="button" id="s-plate" aria-pressed="false">λ 波片</button><button type="button" id="s-axes" class="free" aria-pressed="false">光轴</button><button type="button" id="s-play">旋转载物台</button></div>
+<div class="quiz">
+<fieldset><legend>干涉图</legend><label><input type="radio" name="s-type" value="uni">一轴晶</label><label><input type="radio" name="s-type" value="bi">二轴晶</label></fieldset>
+<fieldset><legend>光性符号</legend><label><input type="radio" name="s-sign" value="pos">正光性</label><label><input type="radio" name="s-sign" value="neg">负光性</label></fieldset>
+<div class="btns"><button type="button" id="s-check" class="main">检查</button><button type="button" id="s-new">新晶体</button></div>
+<p id="s-answer" aria-live="polite"></p>
+</div>
+<div class="btns share"><button type="button" id="s-copy">复制链接</button><button type="button" id="s-save" class="free">保存图像</button></div>
+<p id="s-note" class="mut" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<script type="application/json" id="sim-data">{"crystals": [{"id": "quartz", "n": [1.54595, 1.54595, 1.55511], "v": 0, "pos": true, "s": [0.947369, 0.0164239, -0.000162146], "name": "石英"}, {"id": "calcite", "n": [1.4875, 1.66127, 1.66127], "v": 0, "pos": false, "s": [0.929883, 0.0209999, 4.84016e-05], "name": "方解石"}, {"id": "muscovite", "n": [1.56201, 1.59555, 1.60015], "v": 40, "pos": false, "s": [0.972002, 0.00846953, 2.62764e-17], "name": "白云母"}, {"id": "anhydrite", "n": [1.57205, 1.57777, 1.61621], "v": 43, "pos": true, "s": [0.972002, 0.00846953, 7.7236e-17], "name": "硬石膏"}], "plate": [521.053, 9.03317, -0.0891804], "text": {"stop": "停止", "plate": "λ 波片", "hypo": "假想晶体", "out": "光轴在视域之外", "pos": "正光性", "neg": "负光性", "alt": "干涉图", "copied": "链接已复制：打开后即为当前图像。", "copy_no": "您可以从地址栏复制链接。", "choose": "请先选择两个答案。", "right": "正确：", "wrong": "还不对。", "hint_type": "旋转载物台：如果黑十字分开成两条弧线，就是二轴晶；如果保持完整，就是一轴晶。", "hint_uni": "插入 λ 波片，观察右上象限靠近中心的部分：蓝色表示正光性，黄色表示负光性。", "hint_bi": "插入 λ 波片，把弧线转到右上和左下，观察弧线的凹侧：蓝色表示正光性，黄色表示负光性。", "score": "第一次就答对：{} / {}。", "uni": "一轴晶", "bi": "二轴晶", "stage": "载物台", "play": "旋转载物台", "comma": "，", "colon": "：", "end": "。", "gap": ""}}</script>
+
+<h2>试一试</h2>
+<ul>
+<li><a class="try" href="#c=muscovite&amp;a=0&amp;d=30&amp;v=40&amp;l=0">白云母，0°</a>：旋转载物台。黑十字分开成两条弧线，在 45° 时相距最远。</li>
+<li><a class="try" href="#c=quartz&amp;a=45&amp;d=120&amp;v=0&amp;l=0">石英，120 µm</a>：慢慢增大 2V。一轴晶的黑十字会变成二轴晶干涉图。</li>
+<li><a class="try" href="#c=calcite&amp;a=0&amp;d=10&amp;v=0&amp;l=0">方解石，10 µm</a>：增大厚度。圆环越来越多，黑十字保持不动。</li>
+<li><a class="try" href="#c=anhydrite&amp;a=45&amp;d=30&amp;v=43&amp;l=1">硬石膏</a>和<a class="try" href="#c=muscovite&amp;a=45&amp;d=30&amp;v=40&amp;l=1">插入 λ 波片的白云母</a>：前者弧线的凹侧为蓝色，是正光性；后者为黄色，是负光性。</li>
+</ul>
+<p>想逐步学习方法，请阅读<a href="interference-figures-optic-sign.html">如何解读干涉图</a>。</p>
+
+<h2>教师使用</h2>
+<p>设置好所需的干涉图后点击“复制链接”：打开链接的人会看到相同的晶体、相同的角度和相同的波片。<a class="try" href="#exercise">此链接</a>可直接打开练习。“保存图像”会生成一张下方注明设置的 PNG 图片，可用于讲义和实验报告。</p>
+
+<h2>计算内容</h2>
+<p>垂直于光轴切割的晶体薄片（二轴晶则垂直于锐角等分线），置于正交偏振片之间，物镜数值孔径为 0.85，白光波长范围为 400 至 700 nm。起偏器为水平方向，λ 波片的慢轴（γ）从左下指向右上。</p>
+<p>四种晶体的折射率和 2V 均为典型值。移动 2V 后，晶体即变为假想晶体：只有中间的折射率发生变化。计算不包括光轴色散和石英的旋光性。</p>
+
+<aside class="get-box">
+<h2>Crystal Optics Studio</h2>
+<p>Windows 程序还提供其他波片和光源，以及虚拟偏光显微镜。Premium 增加 31 种二轴晶矿物、倾斜切面和其他物镜。</p>
+<p><a class="get" href="https://apps.microsoft.com/detail/9NSJL70V56BL?cid=guide-zh">免费获取 Crystal Optics Studio</a><br><span class="mut">适用于 Windows 10 和 11，来自 Microsoft Store。可免费开始使用。</span></p>
+</aside>
+
+<h2>其他指南</h2>
+<ul>
+<li><a href="michel-levy-chart.html">米歇尔-列维干涉色图表：使用方法</a><br>由干涉色求厚度和双折射率，含交互式图表和可打印图表。</li>
+<li><a href="identify-minerals-thin-section.html">如何在薄片中鉴定矿物</a><br>看什么、按什么顺序看，附 20 种常见矿物表。</li>
+<li><a href="interference-figures-optic-sign.html">干涉图与光性符号</a><br>如何在锥光下得到干涉图、区分一轴晶和二轴晶，并用 λ 波片判断光性符号。</li>
+<li><a href="liquid-crystals-polarizing-microscope.html">偏光显微镜下的液晶</a><br>液晶盒的颜色、带黑十字的液滴、纹影织构和清亮点。</li>
+</ul>
+
+<h2>作者与资料来源</h2>
+<p class="mut">折射率、双折射率和 2V 为常见范围的取整值，来自光性矿物学教材（Nesse，<em>Introduction to Optical Mineralogy</em>；Deer、Howie 和 Zussman，<em>Rock-Forming Minerals</em>）。颜色和图像均由 Crystal Optics Studio 计算得出，并非照片。</p>
+<p class="mut cite">引用本程序：Fiorentini, L. (2026). <em>Crystal Optics Studio</em> (Version 2.5) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25544414">https://doi.org/10.5281/zenodo.25544414</a></p>
+<p class="mut"><a href="../../">Lorenzo Fiorentini</a> · <a href="../../LCOpticsStudio/privacy.html">隐私</a></p>
+</main>
+<script src="../simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de figuras de interferencia: uniáxicos y biáxicos</title>
+<meta name="description" content="Simulador de conoscopia gratis y en línea: gira la platina, cambia 2V y el espesor, inserta la lámina λ y halla el signo óptico. También en el móvil.">
+<link rel="canonical" href="https://cammello98.github.io/CrystalOpticsStudio/es/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="en" href="https://cammello98.github.io/CrystalOpticsStudio/interference-figure-simulator.html">
+<link rel="alternate" hreflang="it" href="https://cammello98.github.io/CrystalOpticsStudio/it/simulatore-figure-interferenza.html">
+<link rel="alternate" hreflang="de" href="https://cammello98.github.io/CrystalOpticsStudio/de/interferenzbilder-simulator.html">
+<link rel="alternate" hreflang="es" href="https://cammello98.github.io/CrystalOpticsStudio/es/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="fr" href="https://cammello98.github.io/CrystalOpticsStudio/fr/simulateur-figures-interference.html">
+<link rel="alternate" hreflang="pt" href="https://cammello98.github.io/CrystalOpticsStudio/pt/simulador-figuras-interferencia.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://cammello98.github.io/CrystalOpticsStudio/zh/interference-figure-simulator.html">
+<link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/CrystalOpticsStudio/interference-figure-simulator.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Simulador de figuras de interferencia: uniáxicos y biáxicos">
+<meta property="og:description" content="Simulador de conoscopia gratis y en línea: gira la platina, cambia 2V y el espesor, inserta la lámina λ y halla el signo óptico. También en el móvil.">
+<meta property="og:url" content="https://cammello98.github.io/CrystalOpticsStudio/es/simulador-figuras-interferencia.html">
+<meta property="og:image" content="https://cammello98.github.io/CrystalOpticsStudio/img/og-sim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Simulador de figuras de interferencia", "headline": "Simulador de figuras de interferencia: uniáxicos y biáxicos", "description": "Simulador de conoscopia gratis y en línea: gira la platina, cambia 2V y el espesor, inserta la lámina λ y halla el signo óptico. También en el móvil.", "url": "https://cammello98.github.io/CrystalOpticsStudio/es/simulador-figuras-interferencia.html", "image": "https://cammello98.github.io/CrystalOpticsStudio/img/og-sim.jpg", "inLanguage": "es", "isAccessibleForFree": true, "learningResourceType": "simulation", "author": {"@type": "Person", "name": "Lorenzo Fiorentini", "url": "https://cammello98.github.io/"}}</script>
+<link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main class="guide">
+<nav><a href="./" class="brand">Crystal Optics Studio</a> <a href="../interference-figure-simulator.html" lang="en" hreflang="en">English</a> <a href="../it/simulatore-figure-interferenza.html" lang="it" hreflang="it">Italiano</a> <a href="../de/interferenzbilder-simulator.html" lang="de" hreflang="de">Deutsch</a> <a href="../es/simulador-figuras-interferencia.html" lang="es" hreflang="es" aria-current=page>Español</a> <a href="../fr/simulateur-figures-interference.html" lang="fr" hreflang="fr">Français</a> <a href="../pt/simulador-figuras-interferencia.html" lang="pt" hreflang="pt">Português</a> <a href="../zh/interference-figure-simulator.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+<h1>Simulador de figuras de interferencia</h1>
+<p class="lead">Elige un cristal, gira la platina y mira en tiempo real lo que muestra un microscopio polarizador en conoscopia. No hay que instalar nada.</p>
+
+<div class="chart" id="sim">
+<div class="btns modes" role="group" aria-label="Modo"><button type="button" id="s-free" aria-pressed="true">Explorar</button><button type="button" id="s-quiz" aria-pressed="false">Ejercicio</button></div>
+<div class="desk">
+<div class="view"><canvas width="340" height="340" role="img" aria-label="Figura de interferencia"></canvas><span class="slow" aria-hidden="true">γ</span></div>
+<div class="ctl">
+<div class="btns free" id="s-crystals" role="group" aria-label="Cristal"></div>
+<p id="s-info" class="free" aria-live="polite"></p>
+<p class="quiz">Gira la platina para ver si el cristal es uniáxico o biáxico. Después inserta la lámina λ y lee el signo.</p>
+<label>Platina: <b id="s-stage-v"></b><input id="s-stage" type="range" min="0" max="360" step="1" value="45"></label>
+<label>Espesor: <b id="s-thick-v"></b><input id="s-thick" type="range" min="10" max="200" step="5" value="30"></label>
+<label class="free">Ángulo 2V: <b id="s-2v-v"></b><input id="s-2v" type="range" min="0" max="85" step="1" value="40"></label>
+<div class="btns"><button type="button" id="s-plate" aria-pressed="false">Lámina λ</button><button type="button" id="s-axes" class="free" aria-pressed="false">Ejes ópticos</button><button type="button" id="s-play">Girar la platina</button></div>
+<div class="quiz">
+<fieldset><legend>Figura</legend><label><input type="radio" name="s-type" value="uni">uniáxico</label><label><input type="radio" name="s-type" value="bi">biáxico</label></fieldset>
+<fieldset><legend>Signo óptico</legend><label><input type="radio" name="s-sign" value="pos">positivo</label><label><input type="radio" name="s-sign" value="neg">negativo</label></fieldset>
+<div class="btns"><button type="button" id="s-check" class="main">Comprobar</button><button type="button" id="s-new">Otro cristal</button></div>
+<p id="s-answer" aria-live="polite"></p>
+</div>
+<div class="btns share"><button type="button" id="s-copy">Copiar enlace</button><button type="button" id="s-save" class="free">Guardar imagen</button></div>
+<p id="s-note" class="mut" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<script type="application/json" id="sim-data">{"crystals": [{"id": "quartz", "n": [1.54595, 1.54595, 1.55511], "v": 0, "pos": true, "s": [0.947369, 0.0164239, -0.000162146], "name": "Cuarzo"}, {"id": "calcite", "n": [1.4875, 1.66127, 1.66127], "v": 0, "pos": false, "s": [0.929883, 0.0209999, 4.84016e-05], "name": "Calcita"}, {"id": "muscovite", "n": [1.56201, 1.59555, 1.60015], "v": 40, "pos": false, "s": [0.972002, 0.00846953, 2.62764e-17], "name": "Moscovita"}, {"id": "anhydrite", "n": [1.57205, 1.57777, 1.61621], "v": 43, "pos": true, "s": [0.972002, 0.00846953, 7.7236e-17], "name": "Anhidrita"}], "plate": [521.053, 9.03317, -0.0891804], "text": {"stop": "Parar", "plate": "Lámina λ", "hypo": "Cristal hipotético", "out": "ejes ópticos fuera del campo", "pos": "positivo", "neg": "negativo", "alt": "Figura de interferencia", "copied": "Enlace copiado: abre esta misma figura.", "copy_no": "Puedes copiar el enlace desde la barra de direcciones.", "choose": "Elige primero las dos respuestas.", "right": "Correcto: ", "wrong": "Todavía no. ", "hint_type": "Gira la platina: si la cruz se abre en dos arcos es biáxico, si sigue entera es uniáxico.", "hint_uni": "Inserta la lámina λ y mira el cuadrante superior derecho, cerca del centro: azul significa positivo, amarillo negativo.", "hint_bi": "Inserta la lámina λ, lleva los arcos arriba a la derecha y abajo a la izquierda y mira el lado cóncavo: azul significa positivo, amarillo negativo.", "score": "Acertados a la primera: {} de {}.", "uni": "uniáxico", "bi": "biáxico", "stage": "Platina", "play": "Girar la platina", "comma": ", ", "colon": ": ", "end": ".", "gap": " "}}</script>
+
+<h2>Para probar</h2>
+<ul>
+<li><a class="try" href="#c=muscovite&amp;a=0&amp;d=30&amp;v=40&amp;l=0">Moscovita a 0°</a>: gira la platina. La cruz se abre en dos arcos, que a 45° están lo más separados posible.</li>
+<li><a class="try" href="#c=quartz&amp;a=45&amp;d=120&amp;v=0&amp;l=0">Cuarzo, 120 µm</a>: aumenta 2V poco a poco. La cruz uniáxica se convierte en una figura biáxica.</li>
+<li><a class="try" href="#c=calcite&amp;a=0&amp;d=10&amp;v=0&amp;l=0">Calcita, 10 µm</a>: aumenta el espesor. Los anillos se multiplican y la cruz se queda donde está.</li>
+<li><a class="try" href="#c=anhydrite&amp;a=45&amp;d=30&amp;v=43&amp;l=1">Anhidrita</a> y <a class="try" href="#c=muscovite&amp;a=45&amp;d=30&amp;v=40&amp;l=1">moscovita con la lámina
+λ</a>: el lado cóncavo de los arcos es azul en la primera, positiva, y amarillo en la segunda, negativa.</li>
+</ul>
+<p>Para aprender el método paso a paso, lee <a href="figuras-interferencia-signo-optico.html">cómo se interpreta una figura de interferencia</a>.</p>
+
+<h2>Para docentes</h2>
+<p>Prepara la figura que necesitas y pulsa «Copiar enlace»: quien lo abra encontrará el mismo cristal, el mismo ángulo y la misma lámina. <a class="try"
+href="#exercise">Este enlace</a> abre directamente el ejercicio. «Guardar imagen» crea un PNG con los ajustes escritos debajo, para apuntes e informes.</p>
+
+<h2>Qué calcula</h2>
+<p>Una lámina de cristal cortada perpendicular al eje óptico, o a la bisectriz aguda si es biáxica, entre polarizadores cruzados, con un objetivo de apertura 0,85
+y luz blanca de 400 a 700 nm. El polarizador es horizontal y el eje lento (γ) de la lámina λ va desde abajo a la izquierda hasta arriba a la derecha.</p>
+<p>Los índices y el 2V de los cuatro cristales son valores típicos. Si mueves 2V el cristal pasa a ser hipotético: solo cambia el índice intermedio. No se incluyen
+la dispersión de los ejes ópticos ni la actividad óptica del cuarzo.</p>
+
+<aside class="get-box">
+<h2>Crystal Optics Studio</h2>
+<p>El programa para Windows añade otras láminas y fuentes de luz y un microscopio polarizador virtual. Premium añade 31 minerales biáxicos, los cortes inclinados y los demás objetivos.</p>
+<p><a class="get" href="https://apps.microsoft.com/detail/9NSJL70V56BL?cid=guide-es">Descargar gratis Crystal Optics Studio</a><br><span class="mut">Windows 10 y 11, desde Microsoft Store. Se empieza gratis.</span></p>
+</aside>
+
+<h2>Otras guías</h2>
+<ul>
+<li><a href="tabla-michel-levy.html">Tabla de Michel-Lévy: cómo se lee</a><br>Del color de interferencia al espesor y la birrefringencia, con la tabla interactiva y otra para imprimir.</li>
+<li><a href="identificar-minerales-lamina-delgada.html">Identificar minerales en lámina delgada</a><br>Qué mirar y en qué orden, con una tabla de 20 minerales comunes.</li>
+<li><a href="figuras-interferencia-signo-optico.html">Figuras de interferencia y signo óptico</a><br>Cómo obtener la figura en conoscopia, distinguir uniáxico y biáxico y hallar el signo con la lámina λ.</li>
+<li><a href="cristales-liquidos-microscopio-polarizador.html">Cristales líquidos al microscopio polarizador</a><br>Colores de las celdas, gotas con la cruz de Malta, textura schlieren y temperatura de aclaramiento.</li>
+</ul>
+
+<h2>Autor y fuentes</h2>
+<p class="mut">Los índices, las birrefringencias y 2V son intervalos típicos redondeados, tomados de textos de mineralogía óptica (Nesse, <em>Introduction to Optical Mineralogy</em>; Deer, Howie y Zussman, <em>Rock-Forming Minerals</em>). Los colores y las figuras están calculados con Crystal Optics Studio, no fotografiados.</p>
+<p class="mut cite">Para citar el programa: Fiorentini, L. (2026). <em>Crystal Optics Studio</em> (Version 2.5) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25544414">https://doi.org/10.5281/zenodo.25544414</a></p>
+<p class="mut"><a href="../../">Lorenzo Fiorentini</a> · <a href="../../LCOpticsStudio/privacy.html">Privacidad</a></p>
+</main>
+<script src="../simulator.js"></script>
+</body>
+</html>

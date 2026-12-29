@@ -24,6 +24,15 @@ td:not(.note){font-variant-numeric:tabular-nums}thead th{color:var(--mut);font-w
 .minerals{min-width:1010px}.minerals .note{min-width:200px}.sw{display:inline-block;width:44px;height:22px;border-radius:4px;border:1px solid var(--line);vertical-align:middle}
 .sw.wide{display:block;width:120px;margin-bottom:4px}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0}
 .get-box{border:1px solid var(--line);border-radius:10px;padding:4px 20px 12px;margin-top:44px}.get-box h2{margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:.92rem;line-height:1.35;padding:9px 13px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--acc)}button[aria-pressed=true],button.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#sim{scroll-margin-top:12px}.modes{margin-bottom:16px}.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:start}.ctl{display:grid;gap:14px}.ctl p{margin:0}
+.view{position:relative}.view canvas{display:block;width:100%;aspect-ratio:1}.slow{display:none;position:absolute;right:0;top:0;padding:0 20px 0 0;line-height:1.2}
+.slow::after{content:"";position:absolute;right:0;top:22px;width:26px;height:2px;background:var(--fg);transform:rotate(-45deg)}.plate .slow{display:block}
+#sim:not(.asking) .quiz,.asking .free{display:none}#sim b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}.quiz{display:grid;gap:12px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}legend{padding:0;font-size:.92rem;font-weight:600}fieldset label{display:flex;align-items:center;gap:7px;color:var(--fg)}
+fieldset input{width:18px;height:18px;margin:0}#s-info,#s-answer{min-height:1.6em}.share{border-top:1px solid var(--line);padding-top:14px}#s-note{min-height:1.4em}
+@media(max-width:640px){.desk{grid-template-columns:minmax(0,1fr)}.view{max-width:290px;width:100%;justify-self:center}}
 @media(min-width:1000px){.broad{--w:min(1160px,100vw - 70px);width:var(--w);margin-left:calc(50% - var(--w)/2)}}
 @media(max-width:560px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{gap:12px}#levy canvas{height:300px}}
 @media print{nav,.get-box,label{display:none}}
