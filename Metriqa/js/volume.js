@@ -12,8 +12,8 @@ const mul = (a, b) => { const o = new Array(9); for (let i = 0; i < 3; i++) for 
 const rx = a => [1, 0, 0, 0, Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a)], ry = a => [Math.cos(a), 0, Math.sin(a), 0, 1, 0, -Math.sin(a), 0, Math.cos(a)], rz = a => [Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a), 0, 0, 0, 1];
 const spot = (x, y) => [2 * x / W - 1, 2 * y / H - 1, 0];
 const TILT = -.82, PLACES = { all: { t: [0, 0, 0], zoom: 1.04, R: mul(rx(TILT), rz(.5)) }, glomerulus: { t: spot(268, 192), zoom: 3.4, R: mul(rx(-.75), rz(-.5)) }, tubules: { t: spot(100, 236), zoom: 2.7, R: mul(rx(-.8), rz(.9)) }, top: { t: [0, 0, 0], zoom: 1.22, R: rx(0) } };
-const V = { R: PLACES.all.R, t: [0, 0, 0], zoom: 1.04, depth: 2, cut: 1, on: [1, 1, 1], labels: 0, sweep: 2, dens: 260, sat: 1.6, until: 0, spin: !still, fly: null };
-let gl = null, P = null, L = null, texV = null, texL = null, vol = null, res = null, opened = false, visible = true, frame = 0, last = 0, q = 1, slow = [], settle = 0, moving = false;
+const V = { R: PLACES.all.R, t: [0, 0, 0], zoom: 1.04, depth: 1, cut: 1, on: [1, 1, 1], labels: 0, sweep: 2, until: 0, spin: !still, fly: null };
+let gl = null, P = null, texV = null, texL = null, vol = null, res = null, opened = false, visible = true, frame = 0, last = 0, q = 1, slow = [], settle = 0, moving = false;
 
 /* ---------- shaders */
 const COMMON = `#version 300 es
@@ -21,39 +21,31 @@ precision highp float; precision highp sampler3D;
 uniform mat3 R; uniform vec3 T, S; uniform vec2 A; uniform float F, cut;`;
 const VERT = COMMON + `
 out vec2 p; void main() { vec2 q = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); p = q * A * vec2(1., -1.); gl_Position = vec4(q, 0., 1.); }`;
+/* V: the three channels, as the microscope recorded them. Each point of the picture is the brightest value met along the line of sight,
+   channel by channel, a little weaker the more tissue there is in front of it. N: the nuclei counted, drawn as solids in one colour. */
 const FRAG = COMMON + `
-uniform sampler3D V, N; uniform vec3 on; uniform float labels, sweep, step0, dens, sat; in vec2 p; out vec4 o;
-const vec3 cr = vec3(1., .16, .22), cg = vec3(.12, .95, .32), cb = vec3(.25, .42, 1.);
-vec3 tis(vec3 u) { vec3 c = texture(V, u).rgb * on; c = max(c - .07, 0.) * 1.075; return c; }
+uniform sampler3D V, N; uniform vec3 on; uniform float labels, sweep, step0; in vec2 p; out vec4 o;
+float nucleus(vec3 u) { return textureLod(N, u, 0.).a; }
 void main() {
   vec3 ro = T - vec3(0., 0., ${FAR.toFixed(1)}) * R, rd = normalize(vec3(p, F)) * R, inv = 1. / (rd + vec3(equal(rd, vec3(0.))) * 1e-6);
-  vec3 lo = -S, hi = vec3(mix(-S.x, S.x, cut), S.y, S.z), a = (lo - ro) * inv, b = (hi - ro) * inv, n = min(a, b), f = max(a, b);
+  float right = mix(-S.x, S.x, cut); vec3 lo = -S, hi = vec3(right, S.y, S.z), a = (lo - ro) * inv, b = (hi - ro) * inv, n = min(a, b), f = max(a, b);
   float t0 = max(max(n.x, n.y), max(n.z, 0.)), t1 = min(min(f.x, f.y), f.z); if (t1 <= t0) { o = vec4(0.); return; }
-  float dt = max(step0, (t1 - t0) / 200.), t = t0 + dt * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
-  vec3 light = normalize(vec3(-.5, -.7, -.9)) * R * .022, c = vec3(0.); float k = 1.;
-  for (int i = 0; i < 210 && t < t1 && k > .02; i++, t += dt) {
-    vec3 x = ro + rd * t, u = x / S * .5 + .5, ul = (x + light) / S * .5 + .5, v = tis(u); float dim = 1.;
-    if (labels > .5 && x.x < sweep) {
-      vec4 m = texture(N, u); dim = .05;
-      if (m.a > .45) {
-        float s = clamp(.62 + 1.1 * (m.a - texture(N, ul).a), .3, 1.35), h = 1. - exp(-smoothstep(.45, .8, m.a) * 60. * dt);
-        c += k * h * m.rgb / m.a * s; k *= 1. - h;
-      }
-    }
-    float w = max(v.r, max(v.g, v.b)); if (w > .02) {
-      vec3 z = tis(ul); float s = clamp(.72 + 1.5 * (w - max(z.r, max(z.g, z.b))), .35, 1.5), h = 1. - exp(-w * w * dens * dim * dt);
-      c += k * h * min((pow(v.r / w, sat) * cr + pow(v.g / w, sat) * cg + pow(v.b / w, sat) * cb) * (.35 + .95 * w), 1.) * s * mix(.75, 1., dim); k *= 1. - h;
-    }
-    if (labels > .5 && sweep < S.x * 1.01) { float e = abs(x.x - sweep); if (e < .006) { float h = 1. - exp(-24. * dt); c += k * h * vec3(.6, .85, 1.) * 1.7; } }
+  float dt = max(step0, (t1 - t0) / 300.), t = t0 + dt * .5, s = 0., hit = -1., sheet = 0.; vec3 m = vec3(0.);
+  for (int i = 0; i < 300 && t < t1; i++, t += dt) {
+    vec3 x = ro + rd * t, u = x / S * .5 + .5, v = textureLod(V, u, 0.).rgb * on; bool lab = labels > .5 && x.x < sweep;
+    m = max(m, v * exp(-9. * s) * (lab ? .34 : 1.)); s += dot(v, vec3(.4)) * dt;
+    if (labels > .5 && sweep < S.x * 1.01 && abs(x.x - sweep) < .005) sheet = max(sheet, .55 * exp(-6. * s));
+    if (lab && nucleus(u) > .5) { hit = t; break; }
   }
-  o = vec4(pow(min(c, 1.), vec3(.86)), 1. - k);
+  vec3 c = m.r * vec3(1., .04, .04) + m.g * vec3(.02, 1., .06) + m.b * vec3(.05, .12, 1.);
+  if (hit > 0.) {                                                                            // a nucleus counted: light from the upper left
+    float h = hit - dt * .5; vec3 u = (ro + rd * h) / S * .5 + .5, d = vec3(1.3 / 400., 1.3 / 400., .7 / 16.), g, L = normalize(vec3(-.5, -.7, -.9)) * R;
+    for (int i = 0; i < 3; i++) { vec3 q = vec3(0.); q[i] = d[i]; g[i] = nucleus(u - q) - nucleus(u + q); }
+    g /= d * S; vec3 nor = length(g) > 1e-3 ? normalize(g) : -rd; vec4 k = textureLod(N, u, 0.); float tone = k.r / max(k.a, .01);
+    c = c * .6 + mix(vec3(.36, .58, .98), vec3(.56, .78, 1.), tone) * (.22 + .78 * max(dot(nor, L), 0.)) * exp(-3. * s);
+  }
+  c = min(c + sheet * vec3(.30, .55, .80), 1.); o = vec4(c, max(max(c.r, c.g), c.b));
 }`;
-const LINE_V = COMMON + `
-void main() { int e = gl_VertexID / 2, a = e / 4, j = e % 4; float s = gl_VertexID % 2 == 0 ? -1. : 1., m = j % 2 == 0 ? -1. : 1., n = j / 2 == 0 ? -1. : 1.;
-  vec3 x = a == 0 ? vec3(s, m, n) : a == 1 ? vec3(m, s, n) : vec3(m, n, s); x.x = x.x < 0. ? -1. : 2. * cut - 1.; vec3 y = R * (x * S * 1.004 - T); y.z += ${FAR.toFixed(1)};
-  gl_Position = vec4(y.xy * F / A * vec2(1., -1.), 0., y.z); }`;
-const LINE_F = `#version 300 es
-precision highp float; out vec4 o; void main() { o = vec4(.42, .47, .52, 1.); }`;
 
 function program(v, f) {
   const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
@@ -62,40 +54,42 @@ function program(v, f) {
 }
 function texture(unit, data) {
   const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_3D, t);
-  for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_3D, gl['TEXTURE_' + k], gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   for (const k of ['S', 'T', 'R']) gl.texParameteri(gl.TEXTURE_3D, gl['TEXTURE_WRAP_' + k], gl.CLAMP_TO_EDGE);
   gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, W, H, D, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); return t;
 }
 function setup() {
   gl = cv.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl) return false;
-  P = program(VERT, FRAG); L = program(LINE_V, LINE_F); gl.bindVertexArray(gl.createVertexArray()); texV = texture(0, vol); texL = texture(1, res ? paint() : null); return true;
+  P = program(VERT, FRAG); gl.bindVertexArray(gl.createVertexArray()); texV = texture(0, vol); texL = texture(1, res ? paint() : null); return true;
 }
 
-/* ---------- the stack: one grey picture, 8 x 6 planes (red, green, blue, 16 planes each) */
-async function load() {
-  const i = await new Promise((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = base + 'kidney.webp'; });
-  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), v = new Uint8Array(W * H * D * 4); c.width = 8 * W; c.height = H;
-  for (let row = 0; row < 6; row++) {
+/* ---------- the stack, in two grey pictures of 8 planes a row: one to look at (red, green, blue), one to count (blue again, not compressed, read only when asked) */
+async function planes(name, parts, n) {                                                              // n: bytes for each voxel
+  const i = await new Promise((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = base + name; });
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), v = new Uint8Array(W * H * D * n); c.width = 8 * W; c.height = H;
+  for (let row = 0; row < 2 * parts; row++) {
     g.drawImage(i, 0, -row * H); const p = g.getImageData(0, 0, 8 * W, H).data, ch = row >> 1, z0 = row % 2 * 8;
-    for (let y = 0; y < H; y++) for (let x = 0; x < 8 * W; x++) v[4 * (((z0 + Math.floor(x / W)) * H + y) * W + x % W) + ch] = p[4 * (y * 8 * W + x)];
+    for (let y = 0; y < H; y++) for (let x = 0; x < 8 * W; x++) v[n * (((z0 + Math.floor(x / W)) * H + y) * W + x % W) + ch] = p[4 * (y * 8 * W + x)];
   }
-  vol = v;
+  return v;
 }
+async function load() { vol = await planes('kidney.webp', 3, 4); }
 
 /* ---------- drawing */
 function size() { return { w: cv.clientWidth || 600, h: cv.clientHeight || 450 }; }
 function draw(fine) {
   if (!gl || gl.isContextLost()) return;
-  const s = size(), k = fine ? Math.min(window.devicePixelRatio || 1, 2) * (q < .6 ? .6 : q < 1 ? .85 : 1) : Math.min(window.devicePixelRatio || 1, 1.25) * q, w = Math.max(80, Math.round(s.w * k)), h = Math.max(60, Math.round(s.h * k));
+  const s = size(), k = fine ? Math.max(1, Math.min(window.devicePixelRatio || 1, 2)) * (q < .6 ? .6 : q < 1 ? .85 : 1) : Math.min(window.devicePixelRatio || 1, 1.25) * q, w = Math.max(80, Math.round(s.w * k)), h = Math.max(60, Math.round(s.h * k));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const S = [1, H / W, V.depth * D * UMZ / (W * UM)], fit = .92 * Math.min(1, w / h);
-  for (const [o, n] of [[L, 24], [P, 3]]) {
-    gl.useProgram(o.p); gl.uniformMatrix3fv(o.u.R, true, V.R); gl.uniform3f(o.u.T, V.t[0], V.t[1], V.t[2]); gl.uniform3f(o.u.S, ...S); gl.uniform2f(o.u.A, w / h, 1); gl.uniform1f(o.u.F, FAR * .84 * fit * V.zoom); gl.uniform1f(o.u.cut, V.cut);
-    if (o === P) { gl.uniform1i(P.u.V, 0); gl.uniform1i(P.u.N, 1); gl.uniform3f(P.u.on, ...V.on); gl.uniform1f(P.u.labels, V.labels); gl.uniform1f(P.u.sweep, V.sweep); gl.uniform1f(P.u.dens, V.dens); gl.uniform1f(P.u.sat, V.sat); gl.uniform1f(P.u.step0, fine ? .0055 : .009); }
-    gl.drawArrays(o === L ? gl.LINES : gl.TRIANGLES, 0, n);
-  }
+  const o = P; gl.useProgram(o.p); gl.uniformMatrix3fv(o.u.R, true, V.R); gl.uniform3f(o.u.T, V.t[0], V.t[1], V.t[2]); gl.uniform3f(o.u.S, ...S); gl.uniform2f(o.u.A, w / h, 1); gl.uniform1f(o.u.F, FAR * .84 * fit * V.zoom); gl.uniform1f(o.u.cut, V.cut);
+  gl.uniform1i(P.u.V, 0); gl.uniform1i(P.u.N, 1); gl.uniform3f(P.u.on, ...V.on); gl.uniform1f(P.u.labels, V.labels); gl.uniform1f(P.u.sweep, V.sweep); gl.uniform1f(P.u.step0, fine ? .003 : .005);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
+/* What is left after the cut goes from -1 to 2 cut - 1: the sample turns about the middle of that piece, or about the point looked at if it is still there. */
+const middle = () => [V.cut - 1, 0, 0];
+function centre() { V.fly = null; if (V.zoom < 1.8) V.t = middle(); else if (V.t[0] > 2 * V.cut - 1.04) V.t = [2 * V.cut - 1.04, V.t[1], V.t[2]]; }
 const ease = x => x * x * (3 - 2 * x);
 function tick(now) {
   frame = 0; if (!opened || !visible || document.hidden) { last = 0; return; }
@@ -122,11 +116,16 @@ function fly(to, ms) {
 }
 
 /* ---------- counting */
-function paint() {                                                                                  // every nucleus in its own colour
-  const n = res.list.length, col = new Uint8Array(3 * (n + 1)), o = new Uint8Array(W * H * D * 4);
-  for (let k = 1; k <= n; k++) { const h = k * .61803399 % 1 * 6, l = .55 + .25 * (k * .7548777 % 1), f = j => { const t = (h + j) % 6; return Math.max(0, Math.min(1, Math.abs(t - 3) - 1)); }; [f(0), f(4), f(2)].forEach((v, j) => { col[3 * k + j] = 255 * Math.min(1, l * .5 + v * (1.02 - l * .4)); }); }
-  for (let i = 0; i < res.lab.length; i++) { const k = res.lab[i]; if (k) { o[4 * i] = col[3 * k]; o[4 * i + 1] = col[3 * k + 1]; o[4 * i + 2] = col[3 * k + 2]; o[4 * i + 3] = 255; } }
-  return o;
+function paint() {                                                                                  // red: a little lighter or darker, so that neighbours can be told apart
+  const o = new Uint8ClampedArray(W * H * D * 4), S = [[0, 2], [-1, 1], [1, 1]];                       // each voxel spreads a little on its neighbours: rounder nuclei
+  for (let z = 0, i = 0; z < D; z++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    const k = res.lab[i]; if (!k) continue; const tone = k * .61803399 % 1;
+    for (const [c, a] of S) for (const [d, b] of S) for (const [e, f] of S) {
+      const Z = z + c, Y = y + d, Q = x + e; if (Z < 0 || Y < 0 || Q < 0 || Z >= D || Y >= H || Q >= W) continue;
+      const j = 4 * ((Z * H + Y) * W + Q), w = a * b * f * 4; o[j] += w * tone; o[j + 3] += w;
+    }
+  }
+  return new Uint8Array(o.buffer);
 }
 function tally() { const x = (V.sweep + 1) / 2 * W; let n = 0; for (const o of res.list) if (o.x < x) n++; $('.big').textContent = nf(n); }
 function done() {
@@ -135,10 +134,10 @@ function done() {
   $('.big').textContent = nf(n); $('.rows').innerHTML = row(X.v_sum, nf(sum)) + row(X.v_3d, nf(n)) + row(X.v_mid, `${nf(d[d.length >> 1], 1)} µm`);
   $$('.why').forEach(e => { e.hidden = false; }); $('#cv-labels').disabled = false; $('#cv-csv').disabled = false; $('#cv-count').disabled = false; say(gl ? X.v_done : X.v_flat);
 }
-function count() {
+async function count() {
   if (!vol) return; const b = $('#cv-count');
   if (res) { show(); return; }
-  b.disabled = true; say(X.v_wait); const v = new Uint8Array(W * H * D); for (let i = 0; i < v.length; i++) v[i] = vol[4 * i + 2];
+  b.disabled = true; say(X.v_wait); let v; try { v = await planes('kidney_nuclei.webp', 1, 1); } catch (e) { b.disabled = false; say(X.failed, true); return; }
   const w = new Worker(js + 'count3d.js'), end = () => { w.terminate(); }; w.onerror = () => { end(); b.disabled = false; say(X.failed, true); };
   w.onmessage = e => { end(); res = e.data; if (gl) { gl.activeTexture(gl.TEXTURE1); gl.deleteTexture(texL); texL = texture(1, paint()); } show(); };
   w.postMessage({ v, Z: D, Y: H, X: W }, [v.buffer]);
@@ -168,14 +167,17 @@ cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-22, 0], ArrowRigh
 /* ---------- controls */
 function press() { $('#cv-spin').setAttribute('aria-pressed', V.spin); }
 $('#cv-count').addEventListener('click', count); $('#cv-spin').addEventListener('click', () => { V.spin = !V.spin; V.until = 0; press(); soon(); });
-$$('[data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.go === 'top') { V.spin = false; press(); } fly(PLACES[b.dataset.go]); }));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => { const p = PLACES[b.dataset.go]; if (b.dataset.go === 'top') { V.spin = false; press(); }
+  if (p.t[0] > 2 * V.cut - 1.1 && p.zoom > 1.8) { const e = $('#cv-cut'); e.value = 0; e.dispatchEvent(new Event('input')); }      // that part had been cut away
+  fly(p.zoom > 1.8 ? p : { ...p, t: middle() }); }));
 $('#cv-in').addEventListener('click', () => zoom(1.35)); $('#cv-out').addEventListener('click', () => zoom(1 / 1.35));
-$$('[data-ch]').forEach(b => b.addEventListener('change', () => { V.on[+b.dataset.ch] = b.checked ? 1 : 0; soon(); })); $('#cv-labels').addEventListener('change', e => { V.labels = e.target.checked ? 1 : 0; soon(); });
+$$('[data-ch]').forEach(b => b.addEventListener('change', () => { V.on[+b.dataset.ch] = b.checked ? 1 : 0; soon(); }));
+$('#cv-labels').addEventListener('change', e => { V.labels = e.target.checked ? 1 : 0; say(V.labels ? X.v_done : X.v_hint); soon(); });
 const slide = (id, f) => { const e = $('#cv-' + id), g = () => { $('#cv-' + id + '-v').textContent = f(+e.value); soon(); }; e.addEventListener('input', g); g(); };
-slide('depth', v => { V.depth = v; return '× ' + nf(v); }); slide('cut', v => { V.cut = 1 - v / 100; return nf(v) + ' %'; });
+slide('depth', v => { V.depth = v; return '× ' + nf(v); }); slide('cut', v => { V.cut = 1 - v / 100; centre(); return nf(v) + ' %'; });
 const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 $('#cv-png').addEventListener('click', () => {
-  if (!vol) return; draw(true); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = cv.width; c.height = cv.height; g.fillStyle = '#07090b'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0);
+  if (!vol) return; draw(true); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = cv.width; c.height = cv.height; g.fillStyle = '#040506'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0);
   const f = Math.max(11, c.width / 58); g.font = `${f}px "Segoe UI", system-ui, sans-serif`; g.fillStyle = '#aab4bd'; g.textAlign = 'right'; g.fillText('cammello98.github.io/Metriqa', c.width - f, c.height - f); c.toBlob(b => save(b, 'metriqa_3d.png'));
 });
 $('#cv-csv').addEventListener('click', () => {
@@ -187,10 +189,11 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); }); cv.addEve
 if (window.IntersectionObserver) new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; if (visible) soon(); }).observe(cv);
 if (window.ResizeObserver) new ResizeObserver(soon).observe(cv); document.addEventListener('visibilitychange', soon);
 
-/* Without WebGL 2: the sample seen from above, brightest point of the planes. The count works all the same. */
+/* Without WebGL 2: seen from above, the brightest of the 16 planes for each point. The count works all the same. */
 function flat() {
   const n = document.createElement('canvas'), c = n.getContext('2d'), m = new ImageData(W, H); n.width = W; n.height = H; n.setAttribute('role', 'img'); n.setAttribute('aria-label', cv.getAttribute('aria-label')); cv.hidden = true; cv.after(n);
-  for (let i = 0; i < W * H * D * 4; i++) { const j = i % (W * H * 4); m.data[j] = j % 4 === 3 ? 255 : Math.max(m.data[j], vol[i]); } c.putImageData(m, 0, 0);
+  for (let i = 0; i < W * H; i++) { for (let k = 0; k < 3; k++) for (let z = 0; z < D; z++) m.data[4 * i + k] = Math.max(m.data[4 * i + k], vol[4 * (z * W * H + i) + k]); m.data[4 * i + 3] = 255; }
+  c.putImageData(m, 0, 0);
 }
 async function open() {
   opened = true; press(); if (vol) { soon(); return; }
