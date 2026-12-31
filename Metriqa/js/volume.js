@@ -3,7 +3,7 @@
 'use strict';
 const root = document.getElementById('cc'), box = root.querySelector('.vol'), X = JSON.parse(document.getElementById('cc-text').textContent), lang = document.documentElement.lang;
 const $ = s => box.querySelector(s), $$ = s => [...box.querySelectorAll(s)], cv = $('canvas'), base = root.dataset.img, js = root.dataset.js;
-const W = 400, H = 400, D = 16, UM = 1.24, UMZ = 1.25, FAR = 4.2, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W = 400, H = 400, D = 16, DN = 64, UM = 1.24, UMZ = 1.25, FAR = 4.2, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nf = (v, d) => v.toLocaleString(lang, { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 });
 const say = (s, bad) => { const h = $('.hint'); h.textContent = s; h.classList.toggle('bad', !!bad); };
 
@@ -11,9 +11,9 @@ const say = (s, bad) => { const h = $('.hint'); h.textContent = s; h.classList.t
 const mul = (a, b) => { const o = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) o[3 * i + j] = a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j] + a[3 * i + 2] * b[6 + j]; return o; };
 const rx = a => [1, 0, 0, 0, Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a)], ry = a => [Math.cos(a), 0, Math.sin(a), 0, 1, 0, -Math.sin(a), 0, Math.cos(a)], rz = a => [Math.cos(a), -Math.sin(a), 0, Math.sin(a), Math.cos(a), 0, 0, 0, 1];
 const spot = (x, y) => [2 * x / W - 1, 2 * y / H - 1, 0];
-const TILT = -.82, PLACES = { all: { t: [0, 0, 0], zoom: 1.04, R: mul(rx(TILT), rz(.5)) }, glomerulus: { t: spot(268, 192), zoom: 3.4, R: mul(rx(-.75), rz(-.5)) }, tubules: { t: spot(100, 236), zoom: 2.7, R: mul(rx(-.8), rz(.9)) }, top: { t: [0, 0, 0], zoom: 1.22, R: rx(0) } };
-const V = { R: PLACES.all.R, t: [0, 0, 0], zoom: 1.04, depth: 1, cut: 1, on: [1, 1, 1], labels: 0, sweep: 2, until: 0, spin: !still, fly: null };
-let gl = null, P = null, texV = null, texL = null, vol = null, res = null, opened = false, visible = true, frame = 0, last = 0, q = 1, slow = [], settle = 0, moving = false;
+const TILT = -.82, PLACES = { all: { t: [0, 0, 0], zoom: .93, R: mul(rx(TILT), rz(.5)) }, glomerulus: { t: spot(268, 192), zoom: 3.4, R: mul(rx(-.75), rz(-.5)) }, tubules: { t: spot(100, 236), zoom: 2.7, R: mul(rx(-.8), rz(.9)) }, top: { t: [0, 0, 0], zoom: 1.08, R: rx(0) } };
+const V = { R: PLACES.all.R, t: [0, 0, 0], zoom: .93, depth: 4, cut: 1, on: [1, 1, 1], labels: 0, sweep: 2, until: 0, spin: !still, fly: null };
+let gl = null, P = null, texV = null, texW = null, texL = null, vol = null, wall = null, res = null, opened = false, visible = true, frame = 0, last = 0, q = 1, slow = [], settle = 0, moving = false;
 
 /* ---------- shaders */
 const COMMON = `#version 300 es
@@ -21,46 +21,50 @@ precision highp float; precision highp sampler3D;
 uniform mat3 R; uniform vec3 T, S; uniform vec2 A; uniform float F, cut;`;
 const VERT = COMMON + `
 out vec2 p; void main() { vec2 q = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); p = q * A * vec2(1., -1.); gl_Position = vec4(q, 0., 1.); }`;
-/* V: the three channels, as the microscope recorded them. Each point of the picture is the brightest value met along the line of sight,
-   channel by channel, a little weaker the more tissue there is in front of it. N: the nuclei counted, drawn as solids in one colour. */
+/* V: the three channels, as the microscope recorded them. The tissue is a solid block with those colours: the eye stops after a plane or
+   two of tissue and goes through where the sample is empty; the walls get a little less light than the top. N: the nuclei counted, drawn
+   as solids in one colour; there the tissue is dimmed. */
 const FRAG = COMMON + `
-uniform sampler3D V, N; uniform vec3 on; uniform float labels, sweep, step0; in vec2 p; out vec4 o;
-float nucleus(vec3 u) { return textureLod(N, u, 0.).a; }
+uniform sampler3D V, V2, N; uniform vec3 on; uniform float labels, sweep, step0, thin; in vec2 p; out vec4 o;
+float nucleus(vec3 u) { return textureLod(N, u, 0.).g; }
+vec3 paint(vec3 v) { return v.r * vec3(1., .04, .04) + v.g * vec3(.02, 1., .06) + v.b * vec3(.05, .12, 1.); }
 void main() {
   vec3 ro = T - vec3(0., 0., ${FAR.toFixed(1)}) * R, rd = normalize(vec3(p, F)) * R, inv = 1. / (rd + vec3(equal(rd, vec3(0.))) * 1e-6);
   float right = mix(-S.x, S.x, cut); vec3 lo = -S, hi = vec3(right, S.y, S.z), a = (lo - ro) * inv, b = (hi - ro) * inv, n = min(a, b), f = max(a, b);
   float t0 = max(max(n.x, n.y), max(n.z, 0.)), t1 = min(min(f.x, f.y), f.z); if (t1 <= t0) { o = vec4(0.); return; }
-  float dt = max(step0, (t1 - t0) / 300.), t = t0 + dt * .5, s = 0., hit = -1., sheet = 0.; vec3 m = vec3(0.);
-  for (int i = 0; i < 300 && t < t1; i++, t += dt) {
-    vec3 x = ro + rd * t, u = x / S * .5 + .5, v = textureLod(V, u, 0.).rgb * on; bool lab = labels > .5 && x.x < sweep;
-    m = max(m, v * exp(-9. * s) * (lab ? .34 : 1.)); s += dot(v, vec3(.4)) * dt;
-    if (labels > .5 && sweep < S.x * 1.01 && abs(x.x - sweep) < .005) sheet = max(sheet, .55 * exp(-6. * s));
+  float dt = max(step0, (t1 - t0) / 320.), t = t0 + dt * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))), k = 1., hit = -1.; vec3 c = vec3(0.);
+  vec3 L = normalize(vec3(-.5, -.7, -.9)) * R;
+  for (int i = 0; i < 322 && t < t1 && k > .02; i++, t += dt) {
+    vec3 x = ro + rd * t, u = x / S * .5 + .5, v = textureLod(V, u, 0.).rgb; bool lab = labels > .5 && x.x < sweep;
     if (lab && nucleus(u) > .5) { hit = t; break; }
+    float h = smoothstep(.05, .20, max(max(v.r, v.g), v.b)) * DENSITY * thin * dt; h = 1. - exp(-h * (lab ? .07 : 1.));
+    float face = smoothstep(.80, .97, abs(x.z) / S.z), light = mix(.85, 1., face); v = mix(textureLod(V2, u, 0.).rgb * 1.25, v, face);          // the two faces in full light, the walls less
+    c += k * h * paint(v * on) * light * (lab ? .8 : 1.06); k *= 1. - h;
+    if (labels > .5 && sweep < S.x * 1.01 && abs(x.x - sweep) < .005) { float g = 1. - exp(-60. * dt); c += k * g * vec3(.35, .65, .95); k *= 1. - g; }
   }
-  vec3 c = m.r * vec3(1., .04, .04) + m.g * vec3(.02, 1., .06) + m.b * vec3(.05, .12, 1.);
   if (hit > 0.) {                                                                            // a nucleus counted: light from the upper left
-    float h = hit - dt * .5; vec3 u = (ro + rd * h) / S * .5 + .5, d = vec3(1.3 / 400., 1.3 / 400., .7 / 16.), g, L = normalize(vec3(-.5, -.7, -.9)) * R;
+    vec3 u = (ro + rd * (hit - dt * .5)) / S * .5 + .5, d = vec3(1.3 / 400., 1.3 / 400., 1.3 / 64.), g;
     for (int i = 0; i < 3; i++) { vec3 q = vec3(0.); q[i] = d[i]; g[i] = nucleus(u - q) - nucleus(u + q); }
-    g /= d * S; vec3 nor = length(g) > 1e-3 ? normalize(g) : -rd; vec4 k = textureLod(N, u, 0.); float tone = k.r / max(k.a, .01);
-    c = c * .6 + mix(vec3(.36, .58, .98), vec3(.56, .78, 1.), tone) * (.22 + .78 * max(dot(nor, L), 0.)) * exp(-3. * s);
+    g /= d * S; vec3 nor = length(g) > 1e-3 ? normalize(g) : -rd; vec4 m = textureLod(N, u, 0.); float tone = m.r / max(m.g, .01);
+    c += k * mix(vec3(.36, .58, .98), vec3(.56, .78, 1.), tone) * (.22 + .78 * max(dot(nor, L), 0.)); k = 0.;
   }
-  c = min(c + sheet * vec3(.30, .55, .80), 1.); o = vec4(c, max(max(c.r, c.g), c.b));
-}`;
+  c = min(c, 1.); o = vec4(c, max(1. - k, max(max(c.r, c.g), c.b)));
+}`.replace('DENSITY', '300.');
 
 function program(v, f) {
   const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
   gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
   return { p, u: new Proxy({}, { get: (o, k) => k in o ? o[k] : (o[k] = gl.getUniformLocation(p, k)) }) };
 }
-function texture(unit, data) {
+function texture(unit, data, nuclei) {
   const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_3D, t);
   gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   for (const k of ['S', 'T', 'R']) gl.texParameteri(gl.TEXTURE_3D, gl['TEXTURE_WRAP_' + k], gl.CLAMP_TO_EDGE);
-  gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, W, H, D, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); return t;
+  if (nuclei) gl.texImage3D(gl.TEXTURE_3D, 0, gl.RG8, ...(data ? [W, H, DN] : [2, 2, 2]), 0, gl.RG, gl.UNSIGNED_BYTE, data); else gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, W, H, D, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); return t;
 }
 function setup() {
   gl = cv.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!gl) return false;
-  P = program(VERT, FRAG); gl.bindVertexArray(gl.createVertexArray()); texV = texture(0, vol); texL = texture(1, res ? paint() : null); return true;
+  P = program(VERT, FRAG); gl.bindVertexArray(gl.createVertexArray()); texV = texture(0, vol); texW = texture(2, wall); texL = texture(1, res ? paint() : null, true); return true;
 }
 
 /* ---------- the stack, in two grey pictures of 8 planes a row: one to look at (red, green, blue), one to count (blue again, not compressed, read only when asked) */
@@ -73,7 +77,13 @@ async function planes(name, parts, n) {                                         
   }
   return v;
 }
-async function load() { vol = await planes('kidney.webp', 3, 4); }
+/* The first and the last planes of the section are dim: for the two faces each point takes the brightest value of the 5 planes above and
+   below it; the walls and the inside show the 16 planes as they are. */
+function lift(v, steps) {
+  const P = 4 * W * H, r = v.slice(); for (const k of steps) { const o = r.slice(); for (let z = 0; z < D; z++) for (const q of [z - k, z + k]) if (q >= 0 && q < D) for (let i = z * P, j = q * P, e = i + P; i < e; i++, j++) if (o[j] > r[i]) r[i] = o[j]; }
+  return r;
+}
+async function load() { wall = await planes('kidney.webp', 3, 4); vol = lift(wall, [1, 2, 2]); }
 
 /* ---------- drawing */
 function size() { return { w: cv.clientWidth || 600, h: cv.clientHeight || 450 }; }
@@ -84,7 +94,7 @@ function draw(fine) {
   gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const S = [1, H / W, V.depth * D * UMZ / (W * UM)], fit = .92 * Math.min(1, w / h);
   const o = P; gl.useProgram(o.p); gl.uniformMatrix3fv(o.u.R, true, V.R); gl.uniform3f(o.u.T, V.t[0], V.t[1], V.t[2]); gl.uniform3f(o.u.S, ...S); gl.uniform2f(o.u.A, w / h, 1); gl.uniform1f(o.u.F, FAR * .84 * fit * V.zoom); gl.uniform1f(o.u.cut, V.cut);
-  gl.uniform1i(P.u.V, 0); gl.uniform1i(P.u.N, 1); gl.uniform3f(P.u.on, ...V.on); gl.uniform1f(P.u.labels, V.labels); gl.uniform1f(P.u.sweep, V.sweep); gl.uniform1f(P.u.step0, fine ? .003 : .005);
+  gl.uniform1i(P.u.V, 0); gl.uniform1i(P.u.V2, 2); gl.uniform1i(P.u.N, 1); gl.uniform3f(P.u.on, ...V.on); gl.uniform1f(P.u.labels, V.labels); gl.uniform1f(P.u.sweep, V.sweep); gl.uniform1f(P.u.thin, 1 / V.depth); gl.uniform1f(P.u.step0, fine ? .003 : .005);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 /* What is left after the cut goes from -1 to 2 cut - 1: the sample turns about the middle of that piece, or about the point looked at if it is still there. */
@@ -116,17 +126,21 @@ function fly(to, ms) {
 }
 
 /* ---------- counting */
-function paint() {                                                                                  // red: a little lighter or darker, so that neighbours can be told apart
-  const o = new Uint8ClampedArray(W * H * D * 4), S = [[0, 2], [-1, 1], [1, 1]];                       // each voxel spreads a little on its neighbours: rounder nuclei
+/* The nuclei counted, in 64 planes. The tissue is shown deeper than it is, but a nucleus is round: each one keeps its own proportions, at its
+   own depth. Red: a little lighter or darker, so that neighbours can be told apart; each voxel spreads a little on its neighbours. */
+function paint() {
+  const o = new Uint8ClampedArray(W * H * DN * 2), S = [[0, 2], [-1, 1], [1, 1]], f = DN / D, h = f / V.depth / 2;
   for (let z = 0, i = 0; z < D; z++) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
-    const k = res.lab[i]; if (!k) continue; const tone = k * .61803399 % 1;
-    for (const [c, a] of S) for (const [d, b] of S) for (const [e, f] of S) {
-      const Z = z + c, Y = y + d, Q = x + e; if (Z < 0 || Y < 0 || Q < 0 || Z >= D || Y >= H || Q >= W) continue;
-      const j = 4 * ((Z * H + Y) * W + Q), w = a * b * f * 4; o[j] += w * tone; o[j + 3] += w;
+    const k = res.lab[i]; if (!k) continue; const tone = k * .61803399 % 1, c = res.list[k - 1].z, m = (c + .5) * f + (z - c) * f / V.depth, over = q => Math.max(0, Math.min(m + h, q + 1) - Math.max(m - h, q));
+    for (let q = Math.max(0, Math.floor(m - h) - 1); q <= Math.min(DN - 1, Math.ceil(m + h)); q++) {
+      const t = 16 * (.5 * over(q) + .25 * over(q - 1) + .25 * over(q + 1)); if (t) for (const [d, b] of S) for (const [e, a] of S) {
+        const Y = y + d, Q = x + e; if (Y < 0 || Q < 0 || Y >= H || Q >= W) continue; const n = 2 * ((q * H + Y) * W + Q), w = t * a * b; o[n] += w * tone; o[n + 1] += w;
+      }
     }
   }
   return new Uint8Array(o.buffer);
 }
+function repaint() { if (!gl) return; gl.activeTexture(gl.TEXTURE1); gl.deleteTexture(texL); texL = texture(1, paint(), true); }
 function tally() { const x = (V.sweep + 1) / 2 * W; let n = 0; for (const o of res.list) if (o.x < x) n++; $('.big').textContent = nf(n); }
 function done() {
   const n = res.list.length, sum = res.planes.reduce((a, b) => a + b, 0), d = res.list.map(o => Math.cbrt(6 * o.n * UM * UM * UMZ / Math.PI)).sort((a, b) => a - b);
@@ -139,7 +153,7 @@ async function count() {
   if (res) { show(); return; }
   b.disabled = true; say(X.v_wait); let v; try { v = await planes('kidney_nuclei.webp', 1, 1); } catch (e) { b.disabled = false; say(X.failed, true); return; }
   const w = new Worker(js + 'count3d.js'), end = () => { w.terminate(); }; w.onerror = () => { end(); b.disabled = false; say(X.failed, true); };
-  w.onmessage = e => { end(); res = e.data; if (gl) { gl.activeTexture(gl.TEXTURE1); gl.deleteTexture(texL); texL = texture(1, paint()); } show(); };
+  w.onmessage = e => { end(); res = e.data; repaint(); show(); };
   w.postMessage({ v, Z: D, Y: H, X: W }, [v.buffer]);
 }
 function show() { $('#cv-labels').checked = true; V.labels = 1; if (still || !gl) { V.sweep = 2; done(); soon(); return; } V.sweep = -1; V.sweeping = performance.now(); soon(); }
@@ -174,7 +188,7 @@ $('#cv-in').addEventListener('click', () => zoom(1.35)); $('#cv-out').addEventLi
 $$('[data-ch]').forEach(b => b.addEventListener('change', () => { V.on[+b.dataset.ch] = b.checked ? 1 : 0; soon(); }));
 $('#cv-labels').addEventListener('change', e => { V.labels = e.target.checked ? 1 : 0; say(V.labels ? X.v_done : X.v_hint); soon(); });
 const slide = (id, f) => { const e = $('#cv-' + id), g = () => { $('#cv-' + id + '-v').textContent = f(+e.value); soon(); }; e.addEventListener('input', g); g(); };
-slide('depth', v => { V.depth = v; return '× ' + nf(v); }); slide('cut', v => { V.cut = 1 - v / 100; centre(); return nf(v) + ' %'; });
+let later = 0; slide('depth', v => { V.depth = v; if (res) { clearTimeout(later); later = setTimeout(() => { repaint(); soon(); }, 120); } return '× ' + nf(v); }); slide('cut', v => { V.cut = 1 - v / 100; centre(); return nf(v) + ' %'; });
 const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 $('#cv-png').addEventListener('click', () => {
   if (!vol) return; draw(true); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = cv.width; c.height = cv.height; g.fillStyle = '#040506'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0);
