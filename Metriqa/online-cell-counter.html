@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free online cell counter: cells, colonies, nuclei, droplets</title>
-<meta name="description" content="Count cells, colonies, nuclei and droplets from a photo in your browser, on Mac, Windows or phone. Viability, cells/mL, CFU/mL, sizes. The photo stays on your device.">
+<meta name="description" content="Turn a real tissue in 3-D and count its nuclei. Count cells, colonies and droplets in your own photo, on Mac, Windows or phone. The photo stays on your device.">
 <link rel="canonical" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free online cell counter">
-<meta property="og:description" content="Count cells, colonies, nuclei and droplets from a photo in your browser, on Mac, Windows or phone. Viability, cells/mL, CFU/mL, sizes. The photo stays on your device.">
+<meta property="og:description" content="Turn a real tissue in 3-D and count its nuclei. Count cells, colonies and droplets in your own photo, on Mac, Windows or phone. The photo stays on your device.">
 <meta property="og:url" content="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,9 +40,10 @@
 </div></header>
 <main class="wrap">
 <h1>Free online cell counter</h1>
-<p class=lead>Choose an example or open your own photo. The count, the outlines and the sizes appear here, on a Mac or a phone too, with nothing to install.</p>
-<section class="cc" id="cc" data-img="img/samples/">
+<p class=lead>Turn a real tissue in 3-D and count its nuclei, or open your own photo of cells, colonies or droplets. It works on a Mac or a phone too, with nothing to install.</p>
+<section class="cc" id="cc" data-img="img/samples/" data-js="js/">
 <div class="top"><div class="seg" role="group" aria-label="What to count">
+<button type="button" data-mode="3d">Tissue in 3-D</button>
 <button type="button" data-mode="chamber">Cells in a chamber</button>
 <button type="button" data-mode="colonies">Colonies</button>
 <button type="button" data-mode="nuclei">Nuclei</button>
@@ -51,7 +52,7 @@
 <label class="file"><input type="file" id="cc-file" accept="image/*">Open your photo</label>
 <button type="button" id="cc-go" class=go>Challenge: you count</button>
 </div>
-<div class="work">
+<div class="work flat2" hidden>
 <div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Picture with the outlines of the objects found"></canvas></div>
 <p class="hint" aria-live="polite"></p></div>
 <div class="right">
@@ -92,12 +93,38 @@
 </div>
 </div>
 </div>
-<script type="application/json" id="cc-text">{"wait": "Counting…", "failed": "The example did not load. Try to reload the page.", "bad_file": "This browser cannot open this file. Use a JPG or PNG. TIFF, CZI, LIF and ND2 files open in Metriqa for Windows.", "nothing": "Nothing found. Raise the sensitivity, or say in the settings if the objects are lighter or darker than the background.", "n_chamber": "cells", "n_colonies": "colonies", "n_nuclei": "nuclei", "n_drops": "droplets", "viability": "Viability", "livedead": "Live / dead", "permL": "Cells per mL", "need_area": "write the counted area", "cfu": "CFU per mL", "need_volume": "write the volume", "diameter": "Mean diameter", "histo": "How many objects for each diameter", "cls": "class", "live": "live", "dead": "dead", "auto": "automatic", "h_fix": "Something wrong? Click an object to remove it, or an empty spot to add one.", "h_flip": "Click a cell to change it from live to dead, or back.", "h_area": "Drag on the picture to draw the area to count.", "h_plate": "Only the inside of the circle is counted. Drag on the picture to draw a new one, just inside the rim of the plate.", "c_hint": "Click every cell you see.", "c_hint_end": "Try again with a new picture, or send the link to a friend.", "c_orange": "The cells you missed are circled in orange.", "c_you": "You", "c_true": "Really there", "c_auto": "The counter", "c_perfect": "Perfect count: none missed, none extra.", "c_miss": "Missed: {a}. Extra clicks: {b}.", "copied": "Link copied", "c_link": "Link to this picture"}</script>
+<div class="work vol" hidden>
+<div class="left"><div class="view"><canvas width="1200" height="900" tabindex="0" role="img" aria-label="Kidney tissue in three dimensions: drag it, or use the arrow keys, to turn it"></canvas>
+<div class="zoom"><button type="button" id="cv-in" aria-label="Zoom in">+</button><button type="button" id="cv-out" aria-label="Zoom out">−</button></div></div>
+<p class="hint" aria-live="polite"></p>
+<div class="seg small" role="group" aria-label="What to look at">
+<button type="button" data-go="all">Whole sample</button>
+<button type="button" data-go="glomerulus">Glomerulus</button>
+<button type="button" data-go="tubules">Tubules</button>
+<button type="button" data-go="top">From above</button>
+<button type="button" id="cv-spin">Keep turning</button>
+</div></div>
+<div class="right">
+<button type="button" class="main wide" id="cv-count">Count the nuclei in 3-D</button>
+<p class="total" aria-live="off"><span class="big">–</span> nuclei</p>
+<dl class="rows"></dl>
+<p class="note why" hidden>The same nucleus is seen in several planes, so adding up the planes counts it many times. In 3-D it counts once.</p>
+<p class="note why" hidden>Do you have a z-stack of your own? <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-en">Metriqa for Windows</a> opens TIFF, CZI, LIF and ND2 files and turns them in 3-D, free.</p>
+<label class="box"><input type="checkbox" id="cv-labels" disabled>A colour for each nucleus</label>
+<div class="chs"><label class="box ch2"><input type="checkbox" data-ch="2" checked>Blue: nuclei</label><label class="box ch1"><input type="checkbox" data-ch="1" checked>Green</label><label class="box ch0"><input type="checkbox" data-ch="0" checked>Red</label></div>
+<label class="slide">Cut the sample <output id="cv-cut-v"></output><input type="range" id="cv-cut" min="0" max="95" step="1" value="0"></label>
+<label class="slide">Depth enlarged <output id="cv-depth-v"></output><input type="range" id="cv-depth" min="1" max="8" step="1" value="2"></label>
+<div class="acts"><button type="button" id="cv-png">Save picture</button><button type="button" id="cv-csv" disabled>Save table (CSV)</button></div>
+<p class="note">Mouse kidney at the confocal microscope: 16 planes, 0.5 × 0.5 mm, 20 µm deep. Image: Genevieve Buckley, Monash Micro Imaging (<a href="https://gitlab.com/scikit-image/data">CC0</a>).</p>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Counting…", "failed": "The example did not load. Try to reload the page.", "bad_file": "This browser cannot open this file. Use a JPG or PNG. TIFF, CZI, LIF and ND2 files open in Metriqa for Windows.", "nothing": "Nothing found. Raise the sensitivity, or say in the settings if the objects are lighter or darker than the background.", "n_chamber": "cells", "n_colonies": "colonies", "n_nuclei": "nuclei", "n_drops": "droplets", "viability": "Viability", "livedead": "Live / dead", "permL": "Cells per mL", "need_area": "write the counted area", "cfu": "CFU per mL", "need_volume": "write the volume", "diameter": "Mean diameter", "histo": "How many objects for each diameter", "cls": "class", "live": "live", "dead": "dead", "auto": "automatic", "h_fix": "Something wrong? Click an object to remove it, or an empty spot to add one.", "h_flip": "Click a cell to change it from live to dead, or back.", "h_area": "Drag on the picture to draw the area to count.", "h_plate": "Only the inside of the circle is counted. Drag on the picture to draw a new one, just inside the rim of the plate.", "c_hint": "Click every cell you see.", "c_hint_end": "Try again with a new picture, or send the link to a friend.", "c_orange": "The cells you missed are circled in orange.", "c_you": "You", "c_true": "Really there", "c_auto": "The counter", "c_perfect": "Perfect count: none missed, none extra.", "c_miss": "Missed: {a}. Extra clicks: {b}.", "copied": "Link copied", "c_link": "Link to this picture", "v_load": "Loading the sample…", "v_wait": "Counting in three dimensions…", "v_hint": "Drag to turn it. Double-click a point to see it closer.", "v_done": "Every colour is one nucleus. Go to the glomerulus, or cut the sample to look inside.", "v_flat": "This browser cannot draw in 3-D: here is the sample from above. The count works all the same.", "v_sum": "Adding up the 16 planes", "v_3d": "Counted in 3-D", "v_mid": "Median diameter"}</script>
 </section>
 <noscript><p>The counter needs JavaScript. You can still read the guides below.</p></noscript>
 <p class="note">Your photo stays on your device: it is not sent anywhere.</p>
 <h2>Things to try</h2>
 <ul>
+<li><b>Tissue in 3-D</b>: count the nuclei, then go to the glomerulus, the ball of tiny vessels where the blood is filtered. Move “Cut the sample” to look inside.</li>
 <li><b>Cells in a chamber</b>: the grid lines cross the cells, yet they are not counted. Blue cells are dead, so viability is worked out by itself.</li>
 <li><b>Nuclei</b>: turn off “Separate touching objects” and see how many are lost. The picture has 140: the ones that overlap are the hard part.</li>
 <li><b>Droplets</b>: move the smallest diameter and watch how D50 changes.</li>
@@ -113,7 +140,8 @@
 <h2>For teachers</h2>
 <p>In the challenge press “Copy the link”: everyone who opens it gets the same picture, with a known number of cells. It is a quick way to see how much two people counting the same field differ.</p>
 <h2>What it does</h2>
-<p>It takes away the uneven background, finds the threshold with Otsu's method, fills the rings, separates touching objects with a watershed on the distances and measures each one. Photos larger than 1300 pixels are reduced first. The four examples and the pictures of the challenge are drawn by a computer, so the right number is known.</p>
+<p>It takes away the uneven background, finds the threshold with Otsu's method, fills the rings, separates touching objects with a watershed on the distances and measures each one. Photos larger than 1300 pixels are reduced first. The other four examples and the pictures of the challenge are drawn by a computer, so the right number is known.</p>
+<p>In the tissue the nuclei are searched in the 16 planes together: local contrast, separation of the touching ones, and a check that each stands out in every direction. Here the right number is not known: it is an estimate, and nuclei very close together may count as one.</p>
 <p>It is a small tool for trying and teaching. Hair, bubbles, dirt and very crowded fields can fool it.</p>
 <h2>The full program</h2>
 <p>Metriqa has 31 ready-made counts, opens TIFF stacks and the files of ZEISS, Leica, Nikon and Olympus microscopes, recognises the grid of the chamber, shows z-stacks in 3-D and exports to Excel. It runs on Windows 10 and 11: there is no Mac version, so on a Mac this page is the way to try it.</p>
@@ -129,6 +157,7 @@
 <li><a href="accuracy.html">How accurate is it?</a><span>Results on public images already analysed by people.</span></li>
 </ul>
 <script src="js/count.js" defer></script>
+<script src="js/volume.js" defer></script>
 <script src="js/counter.js" defer></script>
 </main>
 <footer><div class="wrap">

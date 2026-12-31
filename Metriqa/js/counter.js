@@ -10,7 +10,7 @@ const SAMPLES = {
   nuclei: { file: 'nuclei', opt: {}, pixel: .32 },
   drops: { file: 'drops', opt: {}, pixel: .5 } };
 const LIVE = [40, 200, 100], DEAD = [225, 50, 185], MISS = '#ff9d00';
-let S = { mode: 'chamber' }, C = null, tool = 'fix', busy = 0;
+let S = { mode: 'chamber' }, C = null, tool = 'fix', busy = 0, deep = false;      // deep: the tissue in 3-D is open
 
 const nf = (v, d) => v.toLocaleString(lang, { maximumFractionDigits: d, minimumFractionDigits: d });
 const sup = n => String(n).replace(/[-\d]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
@@ -39,7 +39,7 @@ function defaults() {
   $('#cc-touch').checked = true; $('#cc-lines').checked = !!d.lines; $('#cc-stain').checked = !!d.stain; $('#cc-border').checked = false; $('#cc-kind').value = '0'; setTool('fix'); label();
 }
 async function own(file) {
-  if (!file) return; const me = ++busy, u = URL.createObjectURL(file); C = null; say(X.wait);
+  if (!file) return; leave(); const me = ++busy, u = URL.createObjectURL(file); C = null; say(X.wait);
   try {
     const i = await image(u); if (me !== busy) return;
     S = { mode: S.mode, sample: false, name: file.name, edits: [] }; for (const k of ['pixel', 'area', 'volume']) $('#cc-' + k).value = '';
@@ -141,7 +141,7 @@ function hint() {
 }
 function setTool(t) { tool = t; $$('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t)); cv.classList.toggle('drag', t === 'area'); }
 function panel() {
-  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', !C && b.dataset.mode === S.mode)); $('#cc-go').setAttribute('aria-pressed', !!C);
+  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', !C && b.dataset.mode === (deep ? '3d' : S.mode))); $('#cc-go').setAttribute('aria-pressed', !!C);
   $('.normal').hidden = !!C; $('.challenge').hidden = !C; $$('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes(S.mode); });
   cv.classList.toggle('play', !!C);
 }
@@ -162,7 +162,7 @@ function field(seed) {
   return { c, cells };
 }
 function challenge(seed) {
-  ++busy; seed = seed || 1 + Math.floor(Math.random() * 99999); const f = field(seed);
+  leave(); ++busy; seed = seed || 1 + Math.floor(Math.random() * 99999); const f = field(seed);
   S = { mode: 'chamber', sample: false, edits: [] }; C = { seed, cells: f.cells, dots: [], t0: 0, done: false }; defaults(); panel(); setPicture(f.c, f.c.width, f.c.height); play(); say(X.c_hint);
 }
 function play() {
@@ -212,7 +212,11 @@ function saveTable() {
 }
 
 /* ---------- controls */
-const go = m => { history.replaceState(null, '', '#' + m); sample(m); };
+const V = window.MetriqaVolume;
+function look(on) { deep = on; $('.flat2').hidden = on; $('.vol').hidden = !on; if (on) { ++busy; C = null; panel(); V.open(); } else V.close(); }
+function leave() { if (deep) look(false); }
+const pick = m => { if (m === '3d') look(true); else { leave(); sample(m); } };
+const go = m => { history.replaceState(null, '', '#' + m); pick(m); };
 $$('[data-mode]').forEach(b => b.addEventListener('click', () => go(b.dataset.mode)));
 $$('[data-tool]').forEach(b => b.addEventListener('click', () => { setTool(b.dataset.tool); if (S.list) hint(); }));
 $('#cc-file').addEventListener('change', e => { own(e.target.files[0]); e.target.value = ''; });
@@ -232,6 +236,6 @@ $('#cc-link').addEventListener('click', async e => { const b = e.currentTarget, 
 const view = $('.view'); for (const t of ['dragenter', 'dragover']) view.addEventListener(t, e => { e.preventDefault(); view.classList.add('over'); });
 for (const t of ['dragleave', 'drop']) view.addEventListener(t, e => { e.preventDefault(); view.classList.remove('over'); }); view.addEventListener('drop', e => own(e.dataTransfer.files[0]));
 document.addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(q => q.type.startsWith('image/')); if (f) own(f); });
-const open = () => { const h = location.hash.slice(1), m = /^challenge(?:-(\d{1,9}))?$/.exec(h); label(); if (m) start(+m[1] || 0); else sample(SAMPLES[h] ? h : 'chamber'); };
+const open = () => { const h = location.hash.slice(1), m = /^challenge(?:-(\d{1,9}))?$/.exec(h); label(); if (m) start(+m[1] || 0); else pick(SAMPLES[h] ? h : '3d'); };
 window.addEventListener('hashchange', open); root.classList.add('on'); open();
 })();

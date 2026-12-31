@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zellzähler online, kostenlos: Zellen, Kolonien, Zellkerne</title>
-<meta name="description" content="Zellen, Kolonien, Zellkerne und Tropfen auf einem Foto im Browser zählen, auf Mac, Windows oder Handy. Vitalität, Zellen/mL, KBE/mL, Größen. Das Foto bleibt auf Ihrem Gerät.">
+<meta name="description" content="Echtes Gewebe in 3D drehen und die Zellkerne zählen. Zellen, Kolonien und Tropfen auf dem eigenen Foto zählen, auf Mac, Windows oder Handy.">
 <link rel="canonical" href="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
 <link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kostenloser Online-Zellzähler">
-<meta property="og:description" content="Zellen, Kolonien, Zellkerne und Tropfen auf einem Foto im Browser zählen, auf Mac, Windows oder Handy. Vitalität, Zellen/mL, KBE/mL, Größen. Das Foto bleibt auf Ihrem Gerät.">
+<meta property="og:description" content="Echtes Gewebe in 3D drehen und die Zellkerne zählen. Zellen, Kolonien und Tropfen auf dem eigenen Foto zählen, auf Mac, Windows oder Handy.">
 <meta property="og:url" content="https://cammello98.github.io/Metriqa/de/zellzaehler-online.html">
 <meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,9 +40,10 @@
 </div></header>
 <main class="wrap">
 <h1>Kostenloser Online-Zellzähler</h1>
-<p class=lead>Wählen Sie ein Beispiel oder öffnen Sie ein eigenes Foto. Anzahl, Umrisse und Größen erscheinen hier, auch auf Mac und Handy, ohne Installation.</p>
-<section class="cc" id="cc" data-img="../img/samples/">
+<p class=lead>Drehen Sie ein echtes Gewebe in 3D und zählen Sie die Zellkerne, oder öffnen Sie ein eigenes Foto von Zellen, Kolonien oder Tropfen. Auch auf Mac und Handy, ohne Installation.</p>
+<section class="cc" id="cc" data-img="../img/samples/" data-js="../js/">
 <div class="top"><div class="seg" role="group" aria-label="Was gezählt wird">
+<button type="button" data-mode="3d">Gewebe in 3D</button>
 <button type="button" data-mode="chamber">Zellen in der Zählkammer</button>
 <button type="button" data-mode="colonies">Kolonien</button>
 <button type="button" data-mode="nuclei">Zellkerne</button>
@@ -51,7 +52,7 @@
 <label class="file"><input type="file" id="cc-file" accept="image/*">Eigenes Foto öffnen</label>
 <button type="button" id="cc-go" class=go>Aufgabe: selbst zählen</button>
 </div>
-<div class="work">
+<div class="work flat2" hidden>
 <div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Bild mit den Umrissen der gefundenen Objekte"></canvas></div>
 <p class="hint" aria-live="polite"></p></div>
 <div class="right">
@@ -92,12 +93,38 @@
 </div>
 </div>
 </div>
-<script type="application/json" id="cc-text">{"wait": "Wird gezählt…", "failed": "Das Beispiel wurde nicht geladen. Laden Sie die Seite bitte neu.", "bad_file": "Dieser Browser kann die Datei nicht öffnen. Nehmen Sie ein JPG oder PNG. TIFF-, CZI-, LIF- und ND2-Dateien öffnet Metriqa für Windows.", "nothing": "Nichts gefunden. Erhöhen Sie die Empfindlichkeit oder geben Sie in den Einstellungen an, ob die Objekte heller oder dunkler als der Hintergrund sind.", "n_chamber": "Zellen", "n_colonies": "Kolonien", "n_nuclei": "Zellkerne", "n_drops": "Tropfen", "viability": "Vitalität", "livedead": "Lebend / tot", "permL": "Zellen pro mL", "need_area": "gezählte Fläche eingeben", "cfu": "KBE pro mL", "need_volume": "Volumen eingeben", "diameter": "Mittlerer Durchmesser", "histo": "Anzahl der Objekte je Durchmesser", "cls": "Klasse", "live": "lebend", "dead": "tot", "auto": "automatisch", "h_fix": "Stimmt etwas nicht? Klicken Sie auf ein Objekt, um es zu entfernen, oder auf eine leere Stelle, um eines hinzuzufügen.", "h_flip": "Klicken Sie auf eine Zelle, um sie von lebend auf tot zu ändern oder umgekehrt.", "h_area": "Ziehen Sie auf dem Bild den Bereich auf, der gezählt werden soll.", "h_plate": "Gezählt wird nur innerhalb des Kreises. Ziehen Sie auf dem Bild einen neuen auf, knapp innerhalb des Plattenrands.", "c_hint": "Klicken Sie alle Zellen an, die Sie sehen.", "c_hint_end": "Versuchen Sie es mit einem neuen Bild oder schicken Sie den Link weiter.", "c_orange": "Die übersehenen Zellen sind orange eingekreist.", "c_you": "Sie", "c_true": "Wirklich vorhanden", "c_auto": "Der Zähler", "c_perfect": "Perfekt gezählt: keine übersehen, keine zu viel.", "c_miss": "Übersehen: {a}. Klicks zu viel: {b}.", "copied": "Link kopiert", "c_link": "Link zu diesem Bild"}</script>
+<div class="work vol" hidden>
+<div class="left"><div class="view"><canvas width="1200" height="900" tabindex="0" role="img" aria-label="Nierengewebe in drei Dimensionen: zum Drehen ziehen oder die Pfeiltasten benutzen"></canvas>
+<div class="zoom"><button type="button" id="cv-in" aria-label="Vergrößern">+</button><button type="button" id="cv-out" aria-label="Verkleinern">−</button></div></div>
+<p class="hint" aria-live="polite"></p>
+<div class="seg small" role="group" aria-label="Was ansehen">
+<button type="button" data-go="all">Ganze Probe</button>
+<button type="button" data-go="glomerulus">Glomerulus</button>
+<button type="button" data-go="tubules">Tubuli</button>
+<button type="button" data-go="top">Von oben</button>
+<button type="button" id="cv-spin">Weiterdrehen</button>
+</div></div>
+<div class="right">
+<button type="button" class="main wide" id="cv-count">Zellkerne in 3D zählen</button>
+<p class="total" aria-live="off"><span class="big">–</span> Zellkerne</p>
+<dl class="rows"></dl>
+<p class="note why" hidden>Derselbe Zellkern ist in mehreren Ebenen zu sehen: Wer die Ebenen addiert, zählt ihn mehrfach. In 3D zählt er nur einmal.</p>
+<p class="note why" hidden>Sie haben einen eigenen Z-Stapel? <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-de">Metriqa für Windows</a> öffnet TIFF-, CZI-, LIF- und ND2-Dateien und dreht sie in 3D, kostenlos.</p>
+<label class="box"><input type="checkbox" id="cv-labels" disabled>Eine Farbe pro Zellkern</label>
+<div class="chs"><label class="box ch2"><input type="checkbox" data-ch="2" checked>Blau: Zellkerne</label><label class="box ch1"><input type="checkbox" data-ch="1" checked>Grün</label><label class="box ch0"><input type="checkbox" data-ch="0" checked>Rot</label></div>
+<label class="slide">Probe anschneiden <output id="cv-cut-v"></output><input type="range" id="cv-cut" min="0" max="95" step="1" value="0"></label>
+<label class="slide">Tiefe vergrößert <output id="cv-depth-v"></output><input type="range" id="cv-depth" min="1" max="8" step="1" value="2"></label>
+<div class="acts"><button type="button" id="cv-png">Bild speichern</button><button type="button" id="cv-csv" disabled>Tabelle speichern (CSV)</button></div>
+<p class="note">Mausniere im Konfokalmikroskop: 16 Ebenen, 0,5 × 0,5 mm, 20 µm tief. Bild: Genevieve Buckley, Monash Micro Imaging (<a href="https://gitlab.com/scikit-image/data">CC0</a>).</p>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Wird gezählt…", "failed": "Das Beispiel wurde nicht geladen. Laden Sie die Seite bitte neu.", "bad_file": "Dieser Browser kann die Datei nicht öffnen. Nehmen Sie ein JPG oder PNG. TIFF-, CZI-, LIF- und ND2-Dateien öffnet Metriqa für Windows.", "nothing": "Nichts gefunden. Erhöhen Sie die Empfindlichkeit oder geben Sie in den Einstellungen an, ob die Objekte heller oder dunkler als der Hintergrund sind.", "n_chamber": "Zellen", "n_colonies": "Kolonien", "n_nuclei": "Zellkerne", "n_drops": "Tropfen", "viability": "Vitalität", "livedead": "Lebend / tot", "permL": "Zellen pro mL", "need_area": "gezählte Fläche eingeben", "cfu": "KBE pro mL", "need_volume": "Volumen eingeben", "diameter": "Mittlerer Durchmesser", "histo": "Anzahl der Objekte je Durchmesser", "cls": "Klasse", "live": "lebend", "dead": "tot", "auto": "automatisch", "h_fix": "Stimmt etwas nicht? Klicken Sie auf ein Objekt, um es zu entfernen, oder auf eine leere Stelle, um eines hinzuzufügen.", "h_flip": "Klicken Sie auf eine Zelle, um sie von lebend auf tot zu ändern oder umgekehrt.", "h_area": "Ziehen Sie auf dem Bild den Bereich auf, der gezählt werden soll.", "h_plate": "Gezählt wird nur innerhalb des Kreises. Ziehen Sie auf dem Bild einen neuen auf, knapp innerhalb des Plattenrands.", "c_hint": "Klicken Sie alle Zellen an, die Sie sehen.", "c_hint_end": "Versuchen Sie es mit einem neuen Bild oder schicken Sie den Link weiter.", "c_orange": "Die übersehenen Zellen sind orange eingekreist.", "c_you": "Sie", "c_true": "Wirklich vorhanden", "c_auto": "Der Zähler", "c_perfect": "Perfekt gezählt: keine übersehen, keine zu viel.", "c_miss": "Übersehen: {a}. Klicks zu viel: {b}.", "copied": "Link kopiert", "c_link": "Link zu diesem Bild", "v_load": "Die Probe wird geladen…", "v_wait": "Zählung in drei Dimensionen…", "v_hint": "Zum Drehen ziehen. Doppelklick auf einen Punkt zeigt ihn näher.", "v_done": "Jede Farbe ist ein Zellkern. Gehen Sie zum Glomerulus oder schneiden Sie die Probe an, um hineinzusehen.", "v_flat": "Dieser Browser kann nicht in 3D zeichnen: Hier ist die Probe von oben. Die Zählung funktioniert trotzdem.", "v_sum": "Summe der 16 Ebenen", "v_3d": "In 3D gezählt", "v_mid": "Medianer Durchmesser"}</script>
 </section>
 <noscript><p>Der Zähler braucht JavaScript. Die Anleitungen unten können Sie trotzdem lesen.</p></noscript>
 <p class="note">Ihr Foto bleibt auf Ihrem Gerät: Es wird nirgendwohin gesendet.</p>
 <h2>Zum Ausprobieren</h2>
 <ul>
+<li><b>Gewebe in 3D</b>: Zählen Sie die Zellkerne und gehen Sie dann zum Glomerulus, dem Knäuel feiner Gefäße, in dem das Blut gefiltert wird. Mit „Probe anschneiden“ sehen Sie hinein.</li>
 <li><b>Zellen in der Zählkammer</b>: Die Gitterlinien laufen durch die Zellen und werden trotzdem nicht mitgezählt. Blaue Zellen sind tot, die Vitalität ergibt sich also von selbst.</li>
 <li><b>Zellkerne</b>: Schalten Sie „Berührende Objekte trennen“ aus und sehen Sie, wie viele verloren gehen. Im Bild sind es 140: Schwierig sind die überlappenden.</li>
 <li><b>Tropfen</b>: Verschieben Sie den kleinsten Durchmesser und beobachten Sie, wie sich der D50 ändert.</li>
@@ -113,7 +140,8 @@
 <h2>Für den Unterricht</h2>
 <p>Klicken Sie in der Aufgabe auf „Link kopieren“: Wer ihn öffnet, bekommt dasselbe Bild mit einer bekannten Zahl von Zellen. So sieht man schnell, wie stark zwei Personen beim selben Feld voneinander abweichen.</p>
 <h2>Was er macht</h2>
-<p>Er entfernt den ungleichmäßigen Hintergrund, bestimmt die Schwelle nach Otsu, füllt die Ringe, trennt berührende Objekte mit einer Wasserscheide auf den Abständen und misst jedes einzeln. Fotos über 1300 Pixel werden vorher verkleinert. Die vier Beispiele und die Bilder der Aufgabe sind am Computer gezeichnet, die richtige Zahl ist also bekannt.</p>
+<p>Er entfernt den ungleichmäßigen Hintergrund, bestimmt die Schwelle nach Otsu, füllt die Ringe, trennt berührende Objekte mit einer Wasserscheide auf den Abständen und misst jedes einzeln. Fotos über 1300 Pixel werden vorher verkleinert. Die anderen vier Beispiele und die Bilder der Aufgabe sind am Computer gezeichnet, die richtige Zahl ist also bekannt.</p>
+<p>Im Gewebe werden die Zellkerne in allen 16 Ebenen zugleich gesucht: lokaler Kontrast, Trennung der berührenden Kerne und eine Prüfung, dass sich jeder in alle Richtungen abhebt. Hier ist die richtige Zahl nicht bekannt: Es ist eine Schätzung, und sehr nahe Kerne können als einer zählen.</p>
 <p>Es ist ein kleines Werkzeug zum Ausprobieren und für den Unterricht. Haare, Blasen, Schmutz und sehr dichte Felder können es täuschen.</p>
 <h2>Das ganze Programm</h2>
 <p>Metriqa hat 31 fertige Zählungen, öffnet TIFF-Stapel und die Dateien der Mikroskope von ZEISS, Leica, Nikon und Olympus, erkennt das Gitter der Zählkammer, zeigt Z-Stapel in 3D und exportiert nach Excel. Es läuft unter Windows 10 und 11: Eine Mac-Version gibt es nicht, auf dem Mac probieren Sie es also mit dieser Seite aus.</p>
@@ -129,6 +157,7 @@
 <li><a href="genauigkeit.html">Wie genau ist es?</a><span>Ergebnisse mit öffentlichen Bildern, die schon von Menschen ausgewertet wurden.</span></li>
 </ul>
 <script src="../js/count.js" defer></script>
+<script src="../js/volume.js" defer></script>
 <script src="../js/counter.js" defer></script>
 </main>
 <footer><div class="wrap">

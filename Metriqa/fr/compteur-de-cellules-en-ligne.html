@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compteur de cellules en ligne gratuit : colonies, noyaux</title>
-<meta name="description" content="Comptez cellules, colonies, noyaux et gouttes sur une photo dans le navigateur, sur Mac, Windows ou téléphone. Viabilité, cellules/mL, UFC/mL, tailles. La photo reste sur votre appareil.">
+<meta name="description" content="Faites tourner un vrai tissu en 3D et comptez ses noyaux. Comptez cellules, colonies et gouttes sur votre photo, sur Mac, Windows ou téléphone.">
 <link rel="canonical" href="https://cammello98.github.io/Metriqa/fr/compteur-de-cellules-en-ligne.html">
 <link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Compteur de cellules en ligne gratuit">
-<meta property="og:description" content="Comptez cellules, colonies, noyaux et gouttes sur une photo dans le navigateur, sur Mac, Windows ou téléphone. Viabilité, cellules/mL, UFC/mL, tailles. La photo reste sur votre appareil.">
+<meta property="og:description" content="Faites tourner un vrai tissu en 3D et comptez ses noyaux. Comptez cellules, colonies et gouttes sur votre photo, sur Mac, Windows ou téléphone.">
 <meta property="og:url" content="https://cammello98.github.io/Metriqa/fr/compteur-de-cellules-en-ligne.html">
 <meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,9 +40,10 @@
 </div></header>
 <main class="wrap">
 <h1>Compteur de cellules en ligne gratuit</h1>
-<p class=lead>Choisissez un exemple ou ouvrez votre photo. Le comptage, les contours et les tailles s'affichent ici, aussi sur Mac et téléphone, sans rien installer.</p>
-<section class="cc" id="cc" data-img="../img/samples/">
+<p class=lead>Faites tourner un vrai tissu en 3D et comptez ses noyaux, ou ouvrez votre photo de cellules, de colonies ou de gouttes. Cela marche aussi sur Mac et téléphone, sans rien installer.</p>
+<section class="cc" id="cc" data-img="../img/samples/" data-js="../js/">
 <div class="top"><div class="seg" role="group" aria-label="Que compter">
+<button type="button" data-mode="3d">Tissu en 3D</button>
 <button type="button" data-mode="chamber">Cellules en chambre</button>
 <button type="button" data-mode="colonies">Colonies</button>
 <button type="button" data-mode="nuclei">Noyaux</button>
@@ -51,7 +52,7 @@
 <label class="file"><input type="file" id="cc-file" accept="image/*">Ouvrir votre photo</label>
 <button type="button" id="cc-go" class=go>Défi : à vous de compter</button>
 </div>
-<div class="work">
+<div class="work flat2" hidden>
 <div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Image avec les contours des objets trouvés"></canvas></div>
 <p class="hint" aria-live="polite"></p></div>
 <div class="right">
@@ -92,12 +93,38 @@
 </div>
 </div>
 </div>
-<script type="application/json" id="cc-text">{"wait": "Comptage…", "failed": "L'exemple ne s'est pas chargé. Essayez de recharger la page.", "bad_file": "Ce navigateur ne peut pas ouvrir ce fichier. Utilisez un JPG ou un PNG. Les fichiers TIFF, CZI, LIF et ND2 s'ouvrent avec Metriqa pour Windows.", "nothing": "Rien n'a été trouvé. Augmentez la sensibilité, ou indiquez dans les réglages si les objets sont plus clairs ou plus sombres que le fond.", "n_chamber": "cellules", "n_colonies": "colonies", "n_nuclei": "noyaux", "n_drops": "gouttes", "viability": "Viabilité", "livedead": "Vivantes / mortes", "permL": "Cellules par mL", "need_area": "indiquez la surface comptée", "cfu": "UFC par mL", "need_volume": "indiquez le volume", "diameter": "Diamètre moyen", "histo": "Nombre d'objets pour chaque diamètre", "cls": "classe", "live": "vivante", "dead": "morte", "auto": "automatique", "h_fix": "Une erreur ? Cliquez sur un objet pour le retirer, ou sur un endroit vide pour en ajouter un.", "h_flip": "Cliquez sur une cellule pour la passer de vivante à morte, ou l'inverse.", "h_area": "Faites glisser sur l'image pour dessiner la zone à compter.", "h_plate": "Seul l'intérieur du cercle est compté. Faites glisser sur l'image pour en dessiner un autre, juste à l'intérieur du bord de la boîte.", "c_hint": "Cliquez sur toutes les cellules que vous voyez.", "c_hint_end": "Réessayez avec une nouvelle image, ou envoyez le lien à un ami.", "c_orange": "Les cellules oubliées sont entourées en orange.", "c_you": "Vous", "c_true": "Les vraies", "c_auto": "Le compteur", "c_perfect": "Comptage parfait : aucune oubliée, aucune en trop.", "c_miss": "Oubliées : {a}. Clics en trop : {b}.", "copied": "Lien copié", "c_link": "Lien vers cette image"}</script>
+<div class="work vol" hidden>
+<div class="left"><div class="view"><canvas width="1200" height="900" tabindex="0" role="img" aria-label="Tissu de rein en trois dimensions : faites-le glisser, ou utilisez les flèches, pour le tourner"></canvas>
+<div class="zoom"><button type="button" id="cv-in" aria-label="Agrandir">+</button><button type="button" id="cv-out" aria-label="Réduire">−</button></div></div>
+<p class="hint" aria-live="polite"></p>
+<div class="seg small" role="group" aria-label="Que regarder">
+<button type="button" data-go="all">Tout l'échantillon</button>
+<button type="button" data-go="glomerulus">Glomérule</button>
+<button type="button" data-go="tubules">Tubules</button>
+<button type="button" data-go="top">Vu de dessus</button>
+<button type="button" id="cv-spin">Rotation continue</button>
+</div></div>
+<div class="right">
+<button type="button" class="main wide" id="cv-count">Compter les noyaux en 3D</button>
+<p class="total" aria-live="off"><span class="big">–</span> noyaux</p>
+<dl class="rows"></dl>
+<p class="note why" hidden>Le même noyau se voit dans plusieurs plans : en additionnant les plans, on le compte plusieurs fois. En 3D, il compte une seule fois.</p>
+<p class="note why" hidden>Vous avez votre propre pile d'images ? <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-fr">Metriqa pour Windows</a> ouvre les fichiers TIFF, CZI, LIF et ND2 et les fait tourner en 3D, gratuitement.</p>
+<label class="box"><input type="checkbox" id="cv-labels" disabled>Une couleur par noyau</label>
+<div class="chs"><label class="box ch2"><input type="checkbox" data-ch="2" checked>Bleu : noyaux</label><label class="box ch1"><input type="checkbox" data-ch="1" checked>Vert</label><label class="box ch0"><input type="checkbox" data-ch="0" checked>Rouge</label></div>
+<label class="slide">Couper l'échantillon <output id="cv-cut-v"></output><input type="range" id="cv-cut" min="0" max="95" step="1" value="0"></label>
+<label class="slide">Profondeur agrandie <output id="cv-depth-v"></output><input type="range" id="cv-depth" min="1" max="8" step="1" value="2"></label>
+<div class="acts"><button type="button" id="cv-png">Enregistrer l'image</button><button type="button" id="cv-csv" disabled>Enregistrer le tableau (CSV)</button></div>
+<p class="note">Rein de souris au microscope confocal : 16 plans, 0,5 × 0,5 mm, 20 µm de profondeur. Image : Genevieve Buckley, Monash Micro Imaging (<a href="https://gitlab.com/scikit-image/data">CC0</a>).</p>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Comptage…", "failed": "L'exemple ne s'est pas chargé. Essayez de recharger la page.", "bad_file": "Ce navigateur ne peut pas ouvrir ce fichier. Utilisez un JPG ou un PNG. Les fichiers TIFF, CZI, LIF et ND2 s'ouvrent avec Metriqa pour Windows.", "nothing": "Rien n'a été trouvé. Augmentez la sensibilité, ou indiquez dans les réglages si les objets sont plus clairs ou plus sombres que le fond.", "n_chamber": "cellules", "n_colonies": "colonies", "n_nuclei": "noyaux", "n_drops": "gouttes", "viability": "Viabilité", "livedead": "Vivantes / mortes", "permL": "Cellules par mL", "need_area": "indiquez la surface comptée", "cfu": "UFC par mL", "need_volume": "indiquez le volume", "diameter": "Diamètre moyen", "histo": "Nombre d'objets pour chaque diamètre", "cls": "classe", "live": "vivante", "dead": "morte", "auto": "automatique", "h_fix": "Une erreur ? Cliquez sur un objet pour le retirer, ou sur un endroit vide pour en ajouter un.", "h_flip": "Cliquez sur une cellule pour la passer de vivante à morte, ou l'inverse.", "h_area": "Faites glisser sur l'image pour dessiner la zone à compter.", "h_plate": "Seul l'intérieur du cercle est compté. Faites glisser sur l'image pour en dessiner un autre, juste à l'intérieur du bord de la boîte.", "c_hint": "Cliquez sur toutes les cellules que vous voyez.", "c_hint_end": "Réessayez avec une nouvelle image, ou envoyez le lien à un ami.", "c_orange": "Les cellules oubliées sont entourées en orange.", "c_you": "Vous", "c_true": "Les vraies", "c_auto": "Le compteur", "c_perfect": "Comptage parfait : aucune oubliée, aucune en trop.", "c_miss": "Oubliées : {a}. Clics en trop : {b}.", "copied": "Lien copié", "c_link": "Lien vers cette image", "v_load": "Chargement de l'échantillon…", "v_wait": "Comptage en trois dimensions…", "v_hint": "Faites glisser pour le tourner. Double-cliquez sur un point pour le voir de près.", "v_done": "Chaque couleur est un noyau. Allez au glomérule, ou coupez l'échantillon pour regarder dedans.", "v_flat": "Ce navigateur ne peut pas dessiner en 3D : voici l'échantillon vu de dessus. Le comptage fonctionne quand même.", "v_sum": "En additionnant les 16 plans", "v_3d": "Comptés en 3D", "v_mid": "Diamètre médian"}</script>
 </section>
 <noscript><p>Le compteur a besoin de JavaScript. Les guides ci-dessous restent lisibles.</p></noscript>
 <p class="note">Votre photo reste sur votre appareil : elle n'est envoyée nulle part.</p>
 <h2>À essayer</h2>
 <ul>
+<li><b>Tissu en 3D</b> : comptez les noyaux, puis allez au glomérule, la pelote de petits vaisseaux où le sang est filtré. Déplacez « Couper l'échantillon » pour regarder dedans.</li>
 <li><b>Cellules en chambre</b> : les lignes de la grille traversent les cellules, et pourtant elles ne sont pas comptées. Les cellules bleues sont mortes, la viabilité se calcule donc toute seule.</li>
 <li><b>Noyaux</b> : décochez « Séparer les objets en contact » et regardez combien se perdent. L'image en contient 140 : ceux qui se chevauchent sont la partie difficile.</li>
 <li><b>Gouttes</b> : déplacez le diamètre minimal et regardez comment change le D50.</li>
@@ -113,7 +140,8 @@
 <h2>Pour les enseignants</h2>
 <p>Dans le défi, appuyez sur « Copier le lien » : tous ceux qui l'ouvrent trouvent la même image, avec un nombre de cellules connu. C'est un moyen rapide de voir l'écart entre deux personnes qui comptent le même champ.</p>
 <h2>Ce qu'il fait</h2>
-<p>Il retire le fond irrégulier, trouve le seuil avec la méthode d'Otsu, remplit les anneaux, sépare les objets en contact par une ligne de partage des eaux sur les distances et les mesure un par un. Les photos de plus de 1300 pixels sont d'abord réduites. Les quatre exemples et les images du défi sont dessinés par ordinateur : le bon nombre est donc connu.</p>
+<p>Il retire le fond irrégulier, trouve le seuil avec la méthode d'Otsu, remplit les anneaux, sépare les objets en contact par une ligne de partage des eaux sur les distances et les mesure un par un. Les photos de plus de 1300 pixels sont d'abord réduites. Les quatre autres exemples et les images du défi sont dessinés par ordinateur : le bon nombre est donc connu.</p>
+<p>Dans le tissu, les noyaux sont cherchés dans les 16 plans à la fois : contraste local, séparation de ceux qui se touchent et vérification que chacun ressort dans toutes les directions. Ici, le bon nombre n'est pas connu : c'est une estimation, et des noyaux très proches peuvent compter pour un.</p>
 <p>C'est un petit outil pour essayer et pour enseigner. Cheveux, bulles, saletés et champs très denses peuvent le tromper.</p>
 <h2>Le programme complet</h2>
 <p>Metriqa propose 31 comptages déjà prêts, ouvre les piles TIFF et les fichiers des microscopes ZEISS, Leica, Nikon et Olympus, reconnaît la grille de la chambre, affiche les piles en 3D et exporte vers Excel. Il fonctionne sous Windows 10 et 11 : il n'y a pas de version Mac, donc sur un Mac cette page est la façon de l'essayer.</p>
@@ -129,6 +157,7 @@
 <li><a href="precision.html">Quelle précision ?</a><span>Résultats sur des images publiques déjà analysées par des personnes.</span></li>
 </ul>
 <script src="../js/count.js" defer></script>
+<script src="../js/volume.js" defer></script>
 <script src="../js/counter.js" defer></script>
 </main>
 <footer><div class="wrap">

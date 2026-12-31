@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contador de células online gratis: colonias, núcleos, gotas</title>
-<meta name="description" content="Cuenta células, colonias, núcleos y gotas de una foto en el navegador, en Mac, Windows o móvil. Viabilidad, células/mL, UFC/mL, tamaños. La foto se queda en tu dispositivo.">
+<meta name="description" content="Gira un tejido real en 3D y cuenta sus núcleos. Cuenta células, colonias y gotas en tu foto, en Mac, Windows o móvil. La foto se queda en tu dispositivo.">
 <link rel="canonical" href="https://cammello98.github.io/Metriqa/es/contador-de-celulas-online.html">
 <link rel="alternate" hreflang="en" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <link rel="alternate" hreflang="it" href="https://cammello98.github.io/Metriqa/it/contacellule-online.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://cammello98.github.io/Metriqa/online-cell-counter.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contador de células en línea gratis">
-<meta property="og:description" content="Cuenta células, colonias, núcleos y gotas de una foto en el navegador, en Mac, Windows o móvil. Viabilidad, células/mL, UFC/mL, tamaños. La foto se queda en tu dispositivo.">
+<meta property="og:description" content="Gira un tejido real en 3D y cuenta sus núcleos. Cuenta células, colonias y gotas en tu foto, en Mac, Windows o móvil. La foto se queda en tu dispositivo.">
 <meta property="og:url" content="https://cammello98.github.io/Metriqa/es/contador-de-celulas-online.html">
 <meta property="og:image" content="https://cammello98.github.io/Metriqa/img/counter.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,9 +40,10 @@
 </div></header>
 <main class="wrap">
 <h1>Contador de células en línea gratis</h1>
-<p class=lead>Elige un ejemplo o abre tu propia foto. El recuento, los contornos y los tamaños aparecen aquí, también en Mac y en el móvil, sin instalar nada.</p>
-<section class="cc" id="cc" data-img="../img/samples/">
+<p class=lead>Gira un tejido real en 3D y cuenta sus núcleos, o abre tu propia foto de células, colonias o gotas. Funciona también en Mac y en el móvil, sin instalar nada.</p>
+<section class="cc" id="cc" data-img="../img/samples/" data-js="../js/">
 <div class="top"><div class="seg" role="group" aria-label="Qué contar">
+<button type="button" data-mode="3d">Tejido en 3D</button>
 <button type="button" data-mode="chamber">Células en cámara</button>
 <button type="button" data-mode="colonies">Colonias</button>
 <button type="button" data-mode="nuclei">Núcleos</button>
@@ -51,7 +52,7 @@
 <label class="file"><input type="file" id="cc-file" accept="image/*">Abrir tu foto</label>
 <button type="button" id="cc-go" class=go>Reto: cuenta tú</button>
 </div>
-<div class="work">
+<div class="work flat2" hidden>
 <div class="left"><div class="view"><canvas width="1200" height="900" role="img" aria-label="Imagen con los contornos de los objetos encontrados"></canvas></div>
 <p class="hint" aria-live="polite"></p></div>
 <div class="right">
@@ -92,12 +93,38 @@
 </div>
 </div>
 </div>
-<script type="application/json" id="cc-text">{"wait": "Contando…", "failed": "El ejemplo no se ha cargado. Prueba a recargar la página.", "bad_file": "Este navegador no puede abrir el archivo. Usa un JPG o un PNG. Los archivos TIFF, CZI, LIF y ND2 se abren con Metriqa para Windows.", "nothing": "No se ha encontrado nada. Aumenta la sensibilidad o indica en los ajustes si los objetos son más claros o más oscuros que el fondo.", "n_chamber": "células", "n_colonies": "colonias", "n_nuclei": "núcleos", "n_drops": "gotas", "viability": "Viabilidad", "livedead": "Vivas / muertas", "permL": "Células por mL", "need_area": "escribe el área contada", "cfu": "UFC por mL", "need_volume": "escribe el volumen", "diameter": "Diámetro medio", "histo": "Cuántos objetos hay de cada diámetro", "cls": "clase", "live": "viva", "dead": "muerta", "auto": "automático", "h_fix": "¿Algo no cuadra? Haz clic en un objeto para quitarlo o en un punto vacío para añadir uno.", "h_flip": "Haz clic en una célula para cambiarla de viva a muerta, o al revés.", "h_area": "Arrastra sobre la imagen para dibujar el área que quieres contar.", "h_plate": "Solo se cuenta dentro del círculo. Arrastra sobre la imagen para dibujar otro, justo dentro del borde de la placa.", "c_hint": "Haz clic en todas las células que veas.", "c_hint_end": "Prueba otra vez con una imagen nueva o envía el enlace a un amigo.", "c_orange": "Las células que te has saltado están rodeadas en naranja.", "c_you": "Tú", "c_true": "Las que hay", "c_auto": "El contador", "c_perfect": "Recuento perfecto: ninguna olvidada, ninguna de más.", "c_miss": "Olvidadas: {a}. Clics de más: {b}.", "copied": "Enlace copiado", "c_link": "Enlace a esta imagen"}</script>
+<div class="work vol" hidden>
+<div class="left"><div class="view"><canvas width="1200" height="900" tabindex="0" role="img" aria-label="Tejido de riñón en tres dimensiones: arrástralo, o usa las flechas, para girarlo"></canvas>
+<div class="zoom"><button type="button" id="cv-in" aria-label="Acercar">+</button><button type="button" id="cv-out" aria-label="Alejar">−</button></div></div>
+<p class="hint" aria-live="polite"></p>
+<div class="seg small" role="group" aria-label="Qué mirar">
+<button type="button" data-go="all">Toda la muestra</button>
+<button type="button" data-go="glomerulus">Glomérulo</button>
+<button type="button" data-go="tubules">Túbulos</button>
+<button type="button" data-go="top">Desde arriba</button>
+<button type="button" id="cv-spin">Girar solo</button>
+</div></div>
+<div class="right">
+<button type="button" class="main wide" id="cv-count">Contar los núcleos en 3D</button>
+<p class="total" aria-live="off"><span class="big">–</span> núcleos</p>
+<dl class="rows"></dl>
+<p class="note why" hidden>El mismo núcleo se ve en varios planos, así que al sumar los planos se cuenta muchas veces. En 3D cuenta una sola vez.</p>
+<p class="note why" hidden>¿Tienes tu propia pila de imágenes? <a href="https://apps.microsoft.com/detail/9PJLX7JDWPC7?cid=metriqa-site-es">Metriqa para Windows</a> abre archivos TIFF, CZI, LIF y ND2 y los gira en 3D, gratis.</p>
+<label class="box"><input type="checkbox" id="cv-labels" disabled>Un color para cada núcleo</label>
+<div class="chs"><label class="box ch2"><input type="checkbox" data-ch="2" checked>Azul: núcleos</label><label class="box ch1"><input type="checkbox" data-ch="1" checked>Verde</label><label class="box ch0"><input type="checkbox" data-ch="0" checked>Rojo</label></div>
+<label class="slide">Cortar la muestra <output id="cv-cut-v"></output><input type="range" id="cv-cut" min="0" max="95" step="1" value="0"></label>
+<label class="slide">Profundidad ampliada <output id="cv-depth-v"></output><input type="range" id="cv-depth" min="1" max="8" step="1" value="2"></label>
+<div class="acts"><button type="button" id="cv-png">Guardar la imagen</button><button type="button" id="cv-csv" disabled>Guardar la tabla (CSV)</button></div>
+<p class="note">Riñón de ratón en el microscopio confocal: 16 planos, 0,5 × 0,5 mm, 20 µm de profundidad. Imagen: Genevieve Buckley, Monash Micro Imaging (<a href="https://gitlab.com/scikit-image/data">CC0</a>).</p>
+</div>
+</div>
+<script type="application/json" id="cc-text">{"wait": "Contando…", "failed": "El ejemplo no se ha cargado. Prueba a recargar la página.", "bad_file": "Este navegador no puede abrir el archivo. Usa un JPG o un PNG. Los archivos TIFF, CZI, LIF y ND2 se abren con Metriqa para Windows.", "nothing": "No se ha encontrado nada. Aumenta la sensibilidad o indica en los ajustes si los objetos son más claros o más oscuros que el fondo.", "n_chamber": "células", "n_colonies": "colonias", "n_nuclei": "núcleos", "n_drops": "gotas", "viability": "Viabilidad", "livedead": "Vivas / muertas", "permL": "Células por mL", "need_area": "escribe el área contada", "cfu": "UFC por mL", "need_volume": "escribe el volumen", "diameter": "Diámetro medio", "histo": "Cuántos objetos hay de cada diámetro", "cls": "clase", "live": "viva", "dead": "muerta", "auto": "automático", "h_fix": "¿Algo no cuadra? Haz clic en un objeto para quitarlo o en un punto vacío para añadir uno.", "h_flip": "Haz clic en una célula para cambiarla de viva a muerta, o al revés.", "h_area": "Arrastra sobre la imagen para dibujar el área que quieres contar.", "h_plate": "Solo se cuenta dentro del círculo. Arrastra sobre la imagen para dibujar otro, justo dentro del borde de la placa.", "c_hint": "Haz clic en todas las células que veas.", "c_hint_end": "Prueba otra vez con una imagen nueva o envía el enlace a un amigo.", "c_orange": "Las células que te has saltado están rodeadas en naranja.", "c_you": "Tú", "c_true": "Las que hay", "c_auto": "El contador", "c_perfect": "Recuento perfecto: ninguna olvidada, ninguna de más.", "c_miss": "Olvidadas: {a}. Clics de más: {b}.", "copied": "Enlace copiado", "c_link": "Enlace a esta imagen", "v_load": "Cargando la muestra…", "v_wait": "Contando en tres dimensiones…", "v_hint": "Arrastra para girarlo. Doble clic en un punto para verlo de cerca.", "v_done": "Cada color es un núcleo. Ve al glomérulo, o corta la muestra para mirar dentro.", "v_flat": "Este navegador no puede dibujar en 3D: aquí está la muestra vista desde arriba. El recuento funciona igual.", "v_sum": "Sumando los 16 planos", "v_3d": "Contados en 3D", "v_mid": "Diámetro mediano"}</script>
 </section>
 <noscript><p>El contador necesita JavaScript. Las guías de abajo se pueden leer igualmente.</p></noscript>
 <p class="note">Tu foto se queda en tu dispositivo: no se envía a ningún sitio.</p>
 <h2>Para probar</h2>
 <ul>
+<li><b>Tejido en 3D</b>: cuenta los núcleos y ve al glomérulo, el ovillo de pequeños vasos donde se filtra la sangre. Mueve «Cortar la muestra» para mirar dentro.</li>
 <li><b>Células en cámara</b>: las líneas de la cuadrícula cruzan las células y aun así no se cuentan. Las células azules están muertas, así que la viabilidad se calcula sola.</li>
 <li><b>Núcleos</b>: desactiva «Separar los objetos en contacto» y mira cuántos se pierden. En la imagen hay 140: los que se superponen son la parte difícil.</li>
 <li><b>Gotas</b>: mueve el diámetro mínimo y observa cómo cambia el D50.</li>
@@ -113,7 +140,8 @@
 <h2>Para docentes</h2>
 <p>En el reto pulsa «Copiar el enlace»: quien lo abra encontrará la misma imagen, con un número de células conocido. Es una forma rápida de ver cuánto difieren dos personas que cuentan el mismo campo.</p>
 <h2>Qué hace</h2>
-<p>Quita el fondo irregular, busca el umbral con el método de Otsu, rellena los anillos, separa los objetos en contacto con un watershed sobre las distancias y los mide uno a uno. Las fotos de más de 1300 píxeles se reducen antes. Los cuatro ejemplos y las imágenes del reto están dibujados por ordenador, así que se conoce el número correcto.</p>
+<p>Quita el fondo irregular, busca el umbral con el método de Otsu, rellena los anillos, separa los objetos en contacto con un watershed sobre las distancias y los mide uno a uno. Las fotos de más de 1300 píxeles se reducen antes. Los otros cuatro ejemplos y las imágenes del reto están dibujados por ordenador, así que se conoce el número correcto.</p>
+<p>En el tejido los núcleos se buscan en los 16 planos a la vez: contraste local, separación de los que se tocan y una comprobación de que cada uno destaca en todas las direcciones. Aquí no se conoce el número correcto: es una estimación, y los núcleos muy juntos pueden contar como uno.</p>
 <p>Es una herramienta pequeña para probar y para enseñar. Pelos, burbujas, suciedad y campos muy llenos pueden engañarla.</p>
 <h2>El programa completo</h2>
 <p>Metriqa tiene 31 recuentos ya preparados, abre pilas TIFF y los archivos de los microscopios ZEISS, Leica, Nikon y Olympus, reconoce la cuadrícula de la cámara, muestra las pilas en 3D y exporta a Excel. Funciona en Windows 10 y 11: no hay versión para Mac, así que en un Mac la forma de probarlo es esta página.</p>
@@ -129,6 +157,7 @@
 <li><a href="precision.html">¿Qué precisión tiene?</a><span>Resultados con imágenes públicas ya analizadas por personas.</span></li>
 </ul>
 <script src="../js/count.js" defer></script>
+<script src="../js/volume.js" defer></script>
 <script src="../js/counter.js" defer></script>
 </main>
 <footer><div class="wrap">
